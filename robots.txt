@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /projects/
+
+Sitemap: https://prioriza.duriup.com.br/sitemap.xml
