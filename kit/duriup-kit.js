@@ -1,10 +1,11 @@
 /* Duriup 웹앱 공용 부품 v1.1 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시]
- * 한 파일로 다섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
+ * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
  *  3) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128]
+ *  6) 뒤로 가기 = 바로 전 단계(창 닫기 → 전 탭), 앱이 바로 닫히지 않게 (init 의 nav) [1130]
  * 쓰는 법: README.md. 원본은 AppDev\_공용\웹부품\ — 앱에는 복사해 쓰고, 고칠 것은 원본에 고쳐 다시 복사.
  */
 (function(){
@@ -24,6 +25,12 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(C.storePrefix+
 function tr(ev,p){try{C.track(ev,p||{});}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function line(a){return (a.line&&(a.line[L()]||a.line.pt))||'';}
+/* 보내기(POST JSON) — 시간 제한 [기획부 1130]: 망이 멈춰도 TIMEOUT 뒤 실패로 끝나 버튼이 다시 눌림 */
+var TIMEOUT=12000;
+function postJ(url,body){var ac=null,tm=null;try{ac=new AbortController();}catch(e){}
+ var p=fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ac?ac.signal:undefined});
+ var to=new Promise(function(_,rej){tm=setTimeout(function(){var er=new Error('timeout');er.timeout=true;rej(er);try{ac&&ac.abort();}catch(e){}},C.sendTimeout||TIMEOUT);});
+ return Promise.race([p,to]).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error(r.status);return r;},function(e){clearTimeout(tm);throw e;});}
 function okUrl(u){return typeof u==='string'&&/^https:\/\//.test(u);}
 
 /* ── 모양: 앱의 색 변수가 있으면 따르고, 없으면 기본값 ── */
@@ -69,11 +76,11 @@ var IC_OK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="c
 function sheet(html,onOpen){
  var ov=document.createElement('div');ov.className='dk-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
  ov.innerHTML='<div class="dk-sh">'+html+'</div>';
- function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);document.removeEventListener('keydown',key);}
+ function close(){if(!ov.parentNode)return;ov.parentNode.removeChild(ov);document.removeEventListener('keydown',key);ovClosed(ov);}
  function key(e){if(e.key==='Escape')close();}
  ov.addEventListener('click',function(e){if(e.target===ov||e.target.hasAttribute('data-dk-close'))close();});
  document.addEventListener('keydown',key);
- document.body.appendChild(ov);
+ document.body.appendChild(ov);ovOpened(ov,close); // 뒤로 가기 = 이 창만 닫기
  if(onOpen)onOpen(ov.firstChild,close);
  return close;
 }
@@ -151,10 +158,10 @@ function openFeedback(from){
   if(sb)sb.onclick=function(){
    var v=cur();if(v.length<3){msg.textContent=t('fbEmpty');ta.focus();return;}
    sb.disabled=true;msg.textContent='…';
-   fetch(C.formUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({_subject:(C.appName||C.app)+' — opinião / feedback',tipo:'feedback',app:C.app,mensagem:v,idioma:L(),pagina:location.pathname+location.search,instalado:standalone()?'sim':'nao'})})
-   .then(function(r){if(!r.ok)throw new Error(r.status);msg.textContent=t('fbOk');ta.value='';ta.disabled=true;sb.style.display='none';tr('feedback_sent',{lang:L()});})
-   .catch(function(){msg.textContent=t('fbFail');sb.disabled=false;tr('feedback_fail',{});});
+   postJ(C.formUrl,
+    {_subject:(C.appName||C.app)+' — opinião / feedback',tipo:'feedback',app:C.app,mensagem:v,idioma:L(),pagina:location.pathname+location.search,instalado:standalone()?'sim':'nao'})
+   .then(function(){msg.textContent=t('fbOk');ta.value='';ta.disabled=true;sb.style.display='none';tr('feedback_sent',{lang:L()});})
+   .catch(function(e){msg.textContent=t('fbFail');sb.disabled=false;tr('feedback_fail',{why:e&&e.timeout?'timeout':'error'});});
   };
  });
 }
@@ -327,9 +334,9 @@ function bindMais(m){
   var send=function(){var mail=(inp.value||'').trim();
    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)){mtoast(tm('ntBad'),true);inp.focus();return;}
    btn.disabled=true;
-   fetch(MC.notifyUrl||C.formUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:mail,_subject:(C.appName||C.app)+' — avisos de novidades',origem:'app',app:C.app,idioma:L()})})
-   .then(function(r){if(!r.ok)throw new Error(r.status);setNotified();box.classList.add('done');tr('notify_signup',{lang:L()});if(MC.onNotify)try{MC.onNotify();}catch(e){}})
-   .catch(function(){mtoast(tm('ntFail'),true);}).then(function(){btn.disabled=false;});};
+   postJ(MC.notifyUrl||C.formUrl,{email:mail,_subject:(C.appName||C.app)+' — avisos de novidades',origem:'app',app:C.app,idioma:L()})
+   .then(function(){setNotified();box.classList.add('done');tr('notify_signup',{lang:L()});if(MC.onNotify)try{MC.onNotify();}catch(e){}})
+   .catch(function(e){mtoast(tm('ntFail'),true);tr('notify_fail',{why:e&&e.timeout?'timeout':'error'});}).then(function(){btn.disabled=false;});};
   btn.onclick=send;inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
   var show=function(){var v=(inp.value||'').trim().replace(/\s/g,''),at=v.indexOf('@'),lo=at<0?v:v.slice(0,at),dom=at<0?'':v.slice(at+1).toLowerCase();
    sug.innerHTML='';if(!lo||DOMS.indexOf(dom)>=0){sug.classList.remove('on');return;}
@@ -360,7 +367,7 @@ function maisNotifyDone(){var b=MC.mount&&MC.mount.querySelector('.dk-m-ntf');if
  * 링크 끝 ?src=yt-duriup 처럼 오면 GA 의 "세션 소스"에 그 이름이 찍히게 utm 으로 바꿔 보내고, src_visit 이벤트도 남김.
  * 켜는 법: init({stats:true}) 또는 더 일찍 잡으려면 <head> 에서 kit 를 defer 없이 읽고 DuriupKit.stats({app:'…'}). 앱 처리방침에 GA 한 줄 필요. */
 var GA_DEFAULT='G-7KKRM14D7Y'; // 두리업 앱 공용(처음 SorteMax 에서 만든 속성). 바꿀 때는 여기 한 곳
-var SRC_MED={'yt-duriup':'video','yt-cine':'video','yt-sogno':'video','ig':'social','fb':'social','threads':'social','blog':'blog','wa':'whatsapp'};
+var SRC_MED={'yt-duriup':'video','yt-cine':'video','yt-sogno':'video','ig':'social','fb':'social','threads':'social','tiktok':'social','kwai':'social','blog':'blog','wa':'whatsapp'};
 var statsOn=false;
 function stats(opt){
  if(statsOn)return;opt=opt||{};statsOn=true;
@@ -378,14 +385,43 @@ function stats(opt){
  if(!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;(document.head||document.documentElement).appendChild(s);}
 }
 
+/* ── 6) 뒤로 가기 = 바로 전 단계 [KIL 1130] ──
+ * 휴대폰 뒤로 가기(안드로이드 버튼·몸짓, 설치 앱 포함)를 누르면 앱이 닫히지 않고 바로 전 화면으로:
+ *  열린 창(kit 시트·앱이 알려 준 창)이 있으면 그 창만 닫고, 없으면 바로 전 탭으로. 처음 화면에서만 앱을 나감.
+ * 앱이 넘기는 것: overlays(창 선택자 목록), showTab(탭 id 로 바꾸는 함수), tab(지금 탭 id). 탭을 사람이 바꿀 때 DuriupKit.navTab(id). */
+var NAV={on:false,skip:0,cur:null,inPop:false,opt:{}},OPEN=[];
+function ovVis(e,spec){if(spec&&spec.openClass)return e.classList.contains(spec.openClass);var hc=(spec&&spec.hiddenClass)||NAV.opt.hiddenClass||'hidden';return !e.classList.contains(hc)&&!e.hidden;}
+function ovCloseFn(e,spec){return function(){if(spec&&spec.openClass)e.classList.remove(spec.openClass);else e.classList.add((spec&&spec.hiddenClass)||NAV.opt.hiddenClass||'hidden');};}
+function ovOpened(el,close){if(!NAV.on)return;for(var i=0;i<OPEN.length;i++)if(OPEN[i].el===el)return;
+ OPEN.push({el:el,close:close});try{history.pushState({dkOv:1,dkTab:NAV.cur},'');}catch(e){}}
+function ovClosed(el){if(!NAV.on)return;var i=-1;for(var j=0;j<OPEN.length;j++)if(OPEN[j].el===el)i=j;if(i<0)return;OPEN.splice(i,1);
+ if(el._dkPop){el._dkPop=false;return;}NAV.skip++;try{history.back();}catch(e){NAV.skip--;}} // 단추로 닫으면 그 창 몫의 기록도 지움
+function watch(e,spec){var was=ovVis(e,spec);if(was)ovOpened(e,ovCloseFn(e,spec));
+ new MutationObserver(function(){var now=ovVis(e,spec);if(now===was)return;was=now;if(now)ovOpened(e,ovCloseFn(e,spec));else ovClosed(e);}).observe(e,{attributes:true,attributeFilter:['class','hidden']});}
+function onPop(ev){
+ if(NAV.skip>0){NAV.skip--;return;}
+ if(OPEN.length){var o=OPEN[OPEN.length-1];o.el._dkPop=true;o.close();tr('back_close',{});return;}
+ var t=ev.state&&ev.state.dkTab;
+ if(t&&t!==NAV.cur&&NAV.opt.showTab){NAV.inPop=true;NAV.cur=t;try{NAV.opt.showTab(t);}catch(e){}NAV.inPop=false;tr('back_tab',{tab:t});}
+}
+function navInit(opt){
+ if(NAV.on)return;NAV.on=true;NAV.opt=opt||{};NAV.cur=NAV.opt.tab||null;
+ try{var s=history.state||{};if(!s.dkTab&&NAV.cur){s=Object.assign({},s,{dkTab:NAV.cur});history.replaceState(s,'');}}catch(e){}
+ (NAV.opt.overlays||[]).forEach(function(spec){var sel=typeof spec==='string'?spec:spec.sel,sp=typeof spec==='string'?null:spec;
+  document.querySelectorAll(sel).forEach(function(e){watch(e,sp);});});
+ window.addEventListener('popstate',onPop);
+}
+function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;NAV.cur=t;try{history.pushState({dkTab:t},'');}catch(e){}}
+
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.2.0',
+ version:'1.3.2',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
   if(typeof C.fbMount==='string')C.fbMount=document.querySelector(C.fbMount);
   if(C.stats)stats(typeof C.stats==='object'?C.stats:{app:C.app});
+  if(C.nav!==false)navInit(typeof C.nav==='object'?C.nav:{});
   css();loadAds();renderFbButton();iosNudge();
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
@@ -395,7 +431,7 @@ window.DuriupKit={
   });
  },
  relang:function(){renderStrip();renderFbButton();renderMais();},
- mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,
+ mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
  isIOS:isIOS,isStandalone:standalone,strings:T
 };
