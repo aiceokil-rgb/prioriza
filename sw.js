@@ -2,7 +2,9 @@
 // - 화면(주소 이동)·화면 조각(.txt): 먼저 인터넷, 안 되면 담아 둔 것 → 새 판은 늘 바로 보임
 // - /_next/static·아이콘·로고·kit: 담아 둔 것 먼저(이름에 판 표시가 있어 바뀌면 새 이름)
 // - 다른 주소(GA·광고 목록·글꼴 등)는 건드리지 않음
-const CACHE = "pz-v1";
+// 1206 새 버전 알림: CACHE 이름은 빌드 때 scripts/fix-export.mjs 가 판마다 바꿈 → 판마다 sw.js 가 달라져 브라우저가 새 판을 알아챔.
+// 새 판은 바로 바꾸지 않고 기다림 → 화면 아래 띠 "지금 업데이트" 를 누르면 "skip" 메시지로 바꿈 [앱-원칙 3번, 기획부 1206].
+const CACHE = "pz-mxclv4ko";
 const PAGES = ["/", "/hoje/", "/mais/", "/privacidade/"];
 
 self.addEventListener("install", (e) => {
@@ -10,8 +12,11 @@ self.addEventListener("install", (e) => {
     caches
       .open(CACHE)
       .then((c) => Promise.all(PAGES.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
-      .then(() => self.skipWaiting()),
   );
+});
+
+self.addEventListener("message", (e) => {
+  if (e.data === "skip") self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {
