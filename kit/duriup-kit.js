@@ -1,10 +1,12 @@
-/* Duriup 웹앱 공용 부품 v1.1 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시]
+/* Duriup 웹앱 공용 부품 v1.4.2 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
- *  3) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
+ *  3) 설치(1.4) — 첫 화면 띠(installMount) + 더 보기 맨 위 줄. 크롬 신호→설치 창 / 인앱·유튜브→크롬으로 열기·주소 복사 / 아이폰 안내. installMount 가 없으면 옛 아이폰 안내만
+ *     1.4.1 [1208]: "설치됨" 판별(아이콘 열기 표시 appStart·playPackage, 크롬 신호면 지움) · install:false · storeUrl:{android} → Play 스토어 · 설치 직후 "설치 중" 안내
+ *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
- *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128]
+ *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
  *  6) 뒤로 가기 = 바로 전 단계(창 닫기 → 전 탭), 앱이 바로 닫히지 않게 (init 의 nav) [1130]
  * 쓰는 법: README.md. 원본은 AppDev\_공용\웹부품\ — 앱에는 복사해 쓰고, 고칠 것은 원본에 고쳐 다시 복사.
  */
@@ -176,7 +178,7 @@ function renderFbButton(){
 function isIOS(){var u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function standalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){return false;}}
 function isSafari(){var u=navigator.userAgent||'';return /Safari/.test(u)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|Line\//.test(u);}
-function openInstall(from){
+function iosGuide(from){
  tr('ios_guide_open',{from:from||''});
  var h='<h3>'+esc(t('insTitle'))+'</h3><p class="dk-sub">'+esc(t('insSub'))+'</p>';
  if(isIOS()&&!isSafari())h+='<p class="dk-msg" style="margin:0 0 12px">'+esc(t('insSafari'))+'</p>';
@@ -197,7 +199,7 @@ function iosNudge(){
   b.querySelector('[data-x]').textContent=t('later');b.querySelector('[data-go]').textContent=t('how');
   function done(){ls('ios_seen',String(Date.now()));if(b.parentNode)b.parentNode.removeChild(b);}
   b.querySelector('[data-x]').onclick=function(){done();tr('ios_guide_later',{});};
-  b.querySelector('[data-go]').onclick=function(){done();openInstall('nudge');};
+  b.querySelector('[data-go]').onclick=function(){done();iosGuide('nudge');};
   document.body.appendChild(b);tr('ios_guide_shown',{});
  },4000);
 }
@@ -280,7 +282,7 @@ function cssMais(){
  '.dk-m-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:'+T1+';color:var(--bg,#fff);font-size:.84rem;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:all .3s;z-index:9999;max-width:90vw;text-align:center}.dk-m-toast.on{opacity:1;transform:translate(-50%,0)}';
  document.head.appendChild(s);
 }
-function renderMais(){
+function renderMaisBox(){ // 1.3 큰 상자 모양(남겨 둠)
  var m=MC.mount;if(!m)return;
  // 언어를 바꿔 다시 그릴 때 적던 글은 남김
  var keep={};m.querySelectorAll('[data-k]').forEach(function(e){keep[e.getAttribute('data-k')]=e.value;});
@@ -358,6 +360,7 @@ function bindMais(m){
 function mountMais(opt){
  for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))MC[k]=opt[k];
  if(typeof MC.mount==='string')MC.mount=document.querySelector(MC.mount);
+ if(!MC._nw){MC._nw=1;var on=MC.onNotify;MC.onNotify=function(){if(on)try{on();}catch(e){}setTimeout(renderMais,1200);};}
  css();cssMais();renderMais();
 }
 function maisNotifyDone(){var b=MC.mount&&MC.mount.querySelector('.dk-m-ntf');if(b)b.classList.add('done');}
@@ -367,7 +370,11 @@ function maisNotifyDone(){var b=MC.mount&&MC.mount.querySelector('.dk-m-ntf');if
  * 링크 끝 ?src=yt-duriup 처럼 오면 GA 의 "세션 소스"에 그 이름이 찍히게 utm 으로 바꿔 보내고, src_visit 이벤트도 남김.
  * 켜는 법: init({stats:true}) 또는 더 일찍 잡으려면 <head> 에서 kit 를 defer 없이 읽고 DuriupKit.stats({app:'…'}). 앱 처리방침에 GA 한 줄 필요. */
 var GA_DEFAULT='G-7KKRM14D7Y'; // 두리업 앱 공용(처음 SorteMax 에서 만든 속성). 바꿀 때는 여기 한 곳
+// yt- 로 시작하는 꼬리표(yt-duriup-desc·yt-cine-cmt 등)는 표에 없어도 video [기획부·홍보실 1208, kit 1.4.2]
 var SRC_MED={'yt-duriup':'video','yt-cine':'video','yt-sogno':'video','ig':'social','fb':'social','threads':'social','tiktok':'social','kwai':'social','blog':'blog','wa':'whatsapp'};
+// 페이지가 열릴 때 처음 ?src 값 — stats() 가 주소에서 지우기 전에 kit 를 읽는 순간 잡아 둔다. 없으면 null [기획부 1206]
+var SRC0=null;try{var q0=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30);if(q0)SRC0=q0;}catch(e){}
+function src(){return SRC0;}
 var statsOn=false;
 function stats(opt){
  if(statsOn)return;opt=opt||{};statsOn=true;
@@ -377,7 +384,7 @@ function stats(opt){
  if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};}
  window.gtag('js',new Date());
  var cfg={app_name:app};
- if(src){try{var u=new URL(location.href);u.searchParams.delete('src');u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',SRC_MED[src]||'link');u.searchParams.set('utm_campaign','duriup-'+app);cfg.page_location=u.toString();}catch(e){}
+ if(src){try{var u=new URL(location.href);u.searchParams.delete('src');u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',SRC_MED[src]||(/^yt-/.test(src)?'video':'link'));u.searchParams.set('utm_campaign','duriup-'+app);cfg.page_location=u.toString();}catch(e){}
   try{localStorage.setItem('dk_src_last',src);if(!localStorage.getItem('dk_src_first'))localStorage.setItem('dk_src_first',src);}catch(e){}}
  window.gtag('config',id,cfg);
  if(src){window.gtag('event','src_visit',{src:src,app:app});
@@ -413,16 +420,211 @@ function navInit(opt){
 }
 function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;NAV.cur=t;try{history.pushState({dkTab:t},'');}catch(e){}}
 
+/* ── 6) kit 1.4 설치 부품 + 더 보기 줄 목록 [기획부 1207 · KIL 1207 (가) 줄 목록, 제목 없음] ──
+ * 시험: 주소에 ?dkenv=chrome|inapp|nosig|ios|iosin|installed 를 붙이면 그 휴대폰 상태로 보임(견본 확인용). */
+var TI={
+ pt:{ingT:'Instalando…',ingS:'O ícone aparece na tela inicial em alguns segundos (às vezes 1 minuto). Não precisa tocar de novo — depois é só abrir pelo ícone.',inst:'Instalar o app',instSub:'Fica um ícone no celular para abrir de novo',barT:'Instale o {app}',barS:'Para abrir de novo depois, sem procurar o link',barGo:'Instalar',done:'O app já está instalado ✅',
+  gThis:'Este app',lang:'Idioma',theme:'Tema',gData:'Seus dados',bk:'Fazer cópia de segurança',bkIn:'Restaurar cópia',wipe:'Apagar tudo',gHelp:'Ajuda',guide:'Como usar (ver de novo)',about:'Sobre o app',aboutSub:'O que faz, perguntas e vídeos',fbSub:'Uma frase já ajuda muito',ct:'Fale conosco',gShare:'Compartilhar',sh:'Indicar a um amigo',shSub:'QR code, WhatsApp ou outro app',nt:'Avisos de novidades',ntSub:'Deixe seu e-mail uma vez só',ntOn:'Ativado ✅',gDuriup:'Duriup',apps:'Mais apps da Duriup',appsSub:'Grátis, feitos para o dia a dia',ch:'Nossos canais',chSub:'YouTube: Duriup · Sogno d’Argento · Cinema Ballad',ver:'versão',
+  cT:'Instalar o app',cS:'Toque em "Instalar" na janela que abrir.',
+  aT:'Abra no Chrome para instalar',aS:'Este link abriu dentro de outro app (YouTube, Instagram, TikTok…), que não deixa instalar. No Chrome dá certo.',aGo:'Abrir no Chrome',copy:'Copiar endereço',copied:'Endereço copiado! Cole no Chrome.',
+  mT:'Ou pelo menu',m1:'Toque em ⋮ (canto de cima)',m2:'Se aparecer, toque em "Abrir no Chrome"',m3:'Toque em "Instalar app" ou "Adicionar à tela inicial"',
+  iT:'Abra no Safari para instalar',iS:'No iPhone só o Safari instala. Toque em ⋯ ou na bússola e escolha "Abrir no Safari". Ou copie o endereço e cole no Safari.',
+  dT:'Instalar no computador',dS:'No Chrome, clique no ícone de instalar no fim da barra de endereço (ou ⋮ → "Instalar").'},
+ es:{ingT:'Instalando…',ingS:'El ícono aparece en la pantalla de inicio en unos segundos (a veces 1 minuto). No hace falta tocar de nuevo; luego ábrela desde el ícono.',inst:'Instalar la app',instSub:'Queda un ícono en el celular para abrir de nuevo',barT:'Instala {app}',barS:'Para abrirla de nuevo, sin buscar el enlace',barGo:'Instalar',done:'La app ya está instalada ✅',
+  gThis:'Esta app',lang:'Idioma',theme:'Tema',gData:'Tus datos',bk:'Hacer copia de seguridad',bkIn:'Restaurar copia',wipe:'Borrar todo',gHelp:'Ayuda',guide:'Cómo usar (ver de nuevo)',about:'Sobre la app',aboutSub:'Qué hace, preguntas y videos',fbSub:'Una frase ya ayuda mucho',ct:'Contáctanos',gShare:'Compartir',sh:'Recomendar a un amigo',shSub:'Código QR, WhatsApp u otra app',nt:'Avisos de novedades',ntSub:'Deja tu correo una sola vez',ntOn:'Activado ✅',gDuriup:'Duriup',apps:'Más apps de Duriup',appsSub:'Gratis, para el día a día',ch:'Nuestros canales',chSub:'YouTube: Duriup · Sogno d’Argento · Cinema Ballad',ver:'versión',
+  cT:'Instalar la app',cS:'Toca "Instalar" en la ventana que se abre.',
+  aT:'Abre en Chrome para instalar',aS:'Este enlace se abrió dentro de otra app (YouTube, Instagram, TikTok…), que no deja instalar. En Chrome sí funciona.',aGo:'Abrir en Chrome',copy:'Copiar dirección',copied:'¡Dirección copiada! Pégala en Chrome.',
+  mT:'O desde el menú',m1:'Toca ⋮ (arriba)',m2:'Si aparece, toca "Abrir en Chrome"',m3:'Toca "Instalar app" o "Agregar a inicio"',
+  iT:'Abre en Safari para instalar',iS:'En el iPhone solo Safari instala. Toca ⋯ o la brújula y elige "Abrir en Safari". O copia la dirección y pégala en Safari.',
+  dT:'Instalar en la computadora',dS:'En Chrome, haz clic en el ícono de instalar al final de la barra de direcciones (o ⋮ → "Instalar").'},
+ en:{ingT:'Installing…',ingS:'The icon shows up on your home screen in a few seconds (sometimes a minute). No need to tap again — then just open it from the icon.',inst:'Install the app',instSub:'Get an icon on your phone to open it again',barT:'Install {app}',barS:'Open it again later without hunting for the link',barGo:'Install',done:'The app is already installed ✅',
+  gThis:'This app',lang:'Language',theme:'Theme',gData:'Your data',bk:'Back up',bkIn:'Restore backup',wipe:'Erase everything',gHelp:'Help',guide:'How to use (see again)',about:'About the app',aboutSub:'What it does, FAQ and videos',fbSub:'One sentence already helps a lot',ct:'Contact us',gShare:'Share',sh:'Share with a friend',shSub:'QR code, WhatsApp or another app',nt:'Update notices',ntSub:'Leave your email just once',ntOn:'On ✅',gDuriup:'Duriup',apps:'More Duriup apps',appsSub:'Free, made for everyday life',ch:'Our channels',chSub:'YouTube: Duriup · Sogno d’Argento · Cinema Ballad',ver:'version',
+  cT:'Install the app',cS:'Tap "Install" in the window that opens.',
+  aT:'Open in Chrome to install',aS:'This link opened inside another app (YouTube, Instagram, TikTok…), which does not allow installing. It works in Chrome.',aGo:'Open in Chrome',copy:'Copy address',copied:'Address copied! Paste it in Chrome.',
+  mT:'Or use the menu',m1:'Tap ⋮ (top corner)',m2:'If you see it, tap "Open in Chrome"',m3:'Tap "Install app" or "Add to Home screen"',
+  iT:'Open in Safari to install',iS:'On iPhone only Safari can install. Tap ⋯ or the compass and choose "Open in Safari". Or copy the address and paste it in Safari.',
+  dT:'Install on your computer',dS:'In Chrome, click the install icon at the end of the address bar (or ⋮ → "Install").'},
+ ko:{ingT:'설치 중이에요',ingS:'잠시 뒤(길면 1분) 홈 화면에 아이콘이 생겨요. 다시 누르지 않아도 돼요. 그다음엔 아이콘으로 여세요.',inst:'앱 설치',instSub:'휴대폰에 아이콘이 생겨 다시 열 수 있어요',barT:'{app} 설치하기',barS:'링크를 다시 찾지 않고 바로 열 수 있어요',barGo:'설치',done:'이미 설치되어 있어요 ✅',
+  gThis:'이 앱',lang:'언어',theme:'화면 테마',gData:'내 자료',bk:'백업 만들기',bkIn:'백업 되살리기',wipe:'모두 지우기',gHelp:'도움말',guide:'사용법 다시 보기',about:'앱 소개',aboutSub:'하는 일, 자주 묻는 질문, 영상',fbSub:'한 줄이면 큰 도움이 돼요',ct:'문의하기',gShare:'알리기',sh:'친구에게 알려주기',shSub:'QR 코드, 왓츠앱, 다른 앱',nt:'새 소식 알림',ntSub:'이메일을 한 번만 남겨 주세요',ntOn:'켜짐 ✅',gDuriup:'Duriup',apps:'Duriup 의 다른 앱',appsSub:'무료, 매일 쓰는 앱',ch:'우리 채널',chSub:'유튜브: Duriup · Sogno d’Argento · Cinema Ballad',ver:'버전',
+  cT:'앱 설치',cS:'열리는 창에서 [설치]를 누르세요.',
+  aT:'크롬에서 열어 설치하세요',aS:'이 링크가 다른 앱(유튜브·인스타·틱톡 등) 안에서 열려서 설치가 안 돼요. 크롬에서는 돼요.',aGo:'크롬으로 열기',copy:'주소 복사',copied:'주소를 복사했어요. 크롬에 붙여 넣으세요.',
+  mT:'또는 메뉴로',m1:'위쪽 ⋮ 누르기',m2:'보이면 "크롬에서 열기" 누르기',m3:'"앱 설치" 또는 "홈 화면에 추가" 누르기',
+  iT:'사파리에서 열어 설치하세요',iS:'아이폰은 사파리에서만 설치돼요. ⋯ 또는 나침반을 눌러 "Safari로 열기"를 고르거나, 주소를 복사해 사파리에 붙여 넣으세요.',
+  dT:'컴퓨터에 설치',dS:'크롬 주소창 오른쪽 끝의 설치 아이콘(또는 ⋮ → "설치")을 누르세요.'},
+ zh:{ingT:'正在安装…',ingS:'几秒后（有时要 1 分钟）主屏幕上会出现图标。不用再点一次，之后从图标打开就行。',inst:'安装应用',instSub:'手机上会有图标，随时再打开',barT:'安装 {app}',barS:'以后不用再找链接就能打开',barGo:'安装',done:'应用已经安装好了 ✅',
+  gThis:'本应用',lang:'语言',theme:'主题',gData:'我的数据',bk:'备份',bkIn:'恢复备份',wipe:'全部清除',gHelp:'帮助',guide:'使用方法（再看一次）',about:'关于本应用',aboutSub:'功能、常见问题和视频',fbSub:'一句话就很有帮助',ct:'联系我们',gShare:'分享',sh:'推荐给朋友',shSub:'二维码、WhatsApp 或其他应用',nt:'新消息通知',ntSub:'留一次邮箱就行',ntOn:'已开启 ✅',gDuriup:'Duriup',apps:'Duriup 的更多应用',appsSub:'免费，日常好用',ch:'我们的频道',chSub:'YouTube：Duriup · Sogno d’Argento · Cinema Ballad',ver:'版本',
+  cT:'安装应用',cS:'在打开的窗口里点"安装"。',
+  aT:'用 Chrome 打开来安装',aS:'这个链接是在别的应用（YouTube、Instagram、TikTok 等）里打开的，不能安装。用 Chrome 就可以。',aGo:'用 Chrome 打开',copy:'复制网址',copied:'网址已复制！粘贴到 Chrome 里。',
+  mT:'或者用菜单',m1:'点右上角 ⋮',m2:'如果看到，点"在 Chrome 中打开"',m3:'点"安装应用"或"添加到主屏幕"',
+  iT:'用 Safari 打开来安装',iS:'iPhone 只能在 Safari 里安装。点 ⋯ 或指南针，选"在 Safari 中打开"；或复制网址粘贴到 Safari。',
+  dT:'安装到电脑',dS:'在 Chrome 地址栏右端点安装图标（或 ⋮ → "安装"）。'}
+};
+function ti(k){var s=(TI[L()]&&TI[L()][k]);if(s===undefined)s=TI.pt[k];return String(s===undefined?k:s).split('{app}').join(C.appName||C.app);}
+var BIP=null;
+/* 1.4.1 "이 폰에 앱이 있다" 표시 [SorteMax 1207 KIL 휴대폰 실측 → kit 한 곳으로, 기획부 1208]
+ * 앱이 깔린 폰은 유튜브 등의 링크가 앱 화면으로 열리는데 그 안에서는 standalone 이 안 잡혀 설치 띠가 떴다.
+ * → 아이콘으로 열 때(standalone · 앱 시작 주소 표시 appStart · Play 앱 안 playPackage) 30일 표시를 남기고, 표시가 있으면 "설치됨".
+ *   크롬 설치 신호가 오면(= 웹 앱이 없음, 앱을 지운 폰) 표시를 지우고, 설치 끝(appinstalled)이면 표시를 남긴다. */
+function inPlayApp(){var p=C.playPackage,t=false;if(!p)return false;
+ try{t=document.referrer.indexOf('android-app://'+p)===0;if(t)sessionStorage.setItem(C.storePrefix+'twa','1');else t=!!sessionStorage.getItem(C.storePrefix+'twa');}catch(e){}return t;}
+function startHit(){var s=C.appStart;if(!s)return false;
+ try{if(typeof s==='function')return !!s();if(s instanceof RegExp)return s.test(location.href);
+  var q=location.search;return [].concat(s).some(function(x){x=String(x).replace(/^\?/,'');return !!x&&q.indexOf(x)>=0;});}catch(e){return false;}}
+function appMark(kind){ls('app',kind+'|'+Date.now());}
+function appMarkKind(){var v=String(ls('app')||'').split('|');return (v[0]&&Date.now()-(+v[1]||0)<30*864e5)?v[0]:'';}
+function appUnmark(){try{localStorage.removeItem(C.storePrefix+'app');}catch(e){}}
+function appCheck(){if(/[?&]dkenv=/.test(location.search))return;var k=inPlayApp()?'play':(standalone()||startHit())?'pwa':'';if(k)appMark(k);}
+function hasApp(){return standalone()||inPlayApp()||!!appMarkKind();}
+function storeFor(){var s=C.storeUrl;if(!s)return '';if(typeof s==='string')s={android:s};var u=navigator.userAgent||'';
+ if(/Android/i.test(u))return s.android||'';if(isIOS())return s.ios||'';return '';}
+var ING=0; // 설치 직후 안내를 한 번만
+function installing(){if(ING&&Date.now()-ING<5000)return;ING=Date.now();if(document.querySelector('.dk-ing'))return;
+ sheet('<div class="dk-ing"><h3>📲 '+esc(ti('ingT'))+'</h3><p class="dk-sub">'+esc(ti('ingS'))+'</p></div><div class="dk-row" style="margin-top:12px"><button type="button" class="dk-p" data-dk-close style="width:100%">'+esc(t('ok'))+'</button></div>');}
+function installedNow(){BIP=null;appMark('pwa');ls('inst_at',String(Date.now()));renderInstallBits();installing();}
+try{
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;tr('install_signal',{});
+  if(!(appMarkKind()==='play'&&storeFor())&&!inPlayApp())appUnmark(); // 웹 앱이 없는 폰 → "앱 있음" 표시 지움(Play 앱 표시는 Play 공개 뒤 그대로)
+  renderInstallBits();
+  if(/[?&]dkinst=1/.test(location.search)&&!document.querySelector('.dk-ov')&&envKind()==='chrome')openInstall('chrome_return');}); // 크롬으로 넘어온 직후: 버튼 한 번이면 설치
+ window.addEventListener('appinstalled',function(){tr('install_done',{});installedNow();});
+}catch(e){}
+var INAPP=/; wv\)|FBAN|FBAV|FB_IAB|Instagram|musical_ly|Bytedance|TikTok|Line\/|KAKAOTALK|Snapchat|Twitter|Pinterest/;
+function envKind(){
+ var q=(location.search.match(/[?&]dkenv=(\w+)/)||[])[1];if(q)return q; // 견본 확인용 (off·store 도 됨)
+ if(C.install===false||inPlayApp())return 'off'; // 설치 끔 · Play 앱 안
+ if(hasApp())return 'installed';
+ if(storeFor())return 'store'; // Play 공개 뒤: 안드로이드는 Play 스토어로
+ var u=navigator.userAgent||'';
+ if(isIOS())return (isSafari()&&!INAPP.test(u))?'ios':'iosin';
+ if(/Android/i.test(u)){if(INAPP.test(u))return 'inapp';return BIP?'chrome':'nosig';}
+ return BIP?'chrome':'desk';
+}
+function cleanUrl(extra){var u;try{u=new URL(location.href);u.searchParams.delete('dkenv');u.searchParams.delete('dkinst');if(extra)for(var k in extra)u.searchParams.set(k,extra[k]);return u.toString();}catch(e){return location.href;}}
+function chromeIntent(){var u=new URL(cleanUrl({dkinst:'1'}));return 'intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(cleanUrl())+';end';}
+function menuSteps(){return '<p class="dk-sub" style="margin:14px 0 6px"><b>'+esc(ti('mT'))+'</b></p><ol class="dk-steps"><li><span class="dk-ic dk-ict">⋮</span><div><b>1. '+esc(ti('m1'))+'</b></div></li><li><span class="dk-ic dk-ict">↗</span><div><b>2. '+esc(ti('m2'))+'</b></div></li><li><span class="dk-ic">📲</span><div><b>3. '+esc(ti('m3'))+'</b></div></li></ol>';}
+function openInstall(from){
+ var k=envKind();if(k==='off')return;tr('install_open',{kind:k,from:from||''});
+ if(k==='installed'){if(Date.now()-(+(ls('inst_at')||0))<10*60000){ING=0;installing();}else mtoast(ti('done'));return;} // 막 설치했으면 "설치 중" 안내 다시
+ if(k==='store'){var su=storeFor()||(C.storeUrl&&(C.storeUrl.android||C.storeUrl))||'';tr('install_store',{from:from||''});if(su)location.href=su;return;}
+ if(BIP&&(k==='chrome'||k==='desk'||k==='nosig')){var ev=BIP;
+  if(from==='chrome_return'){sheet('<h3>'+esc(ti('cT'))+'</h3><p class="dk-sub">'+esc(ti('cS'))+'</p><div class="dk-row"><button type="button" class="dk-p" data-go>'+esc(ti('barGo'))+'</button></div>',function(b,close){b.querySelector('[data-go]').onclick=function(){close();prompt1(ev);};});return;}
+  prompt1(ev);return;}
+ if(k==='ios'){iosGuide(from);return;}
+ var h,copyBtn='<button type="button" class="dk-btn" data-copy style="width:100%;margin-top:8px">'+esc(ti('copy'))+'</button>';
+ if(k==='iosin')h='<h3>'+esc(ti('iT'))+'</h3><p class="dk-sub">'+esc(ti('iS'))+'</p>'+copyBtn;
+ else if(k==='desk')h='<h3>'+esc(ti('dT'))+'</h3><p class="dk-sub">'+esc(ti('dS'))+'</p>';
+ else if(k==='chrome')h='<h3>'+esc(ti('cT'))+'</h3>'+menuSteps(); // 견본에서 신호 없이 chrome 을 고른 경우
+ else h='<h3>'+esc(ti('aT'))+'</h3><p class="dk-sub">'+esc(ti('aS'))+'</p><div class="dk-row"><button type="button" class="dk-p" data-go>'+esc(ti('aGo'))+'</button></div>'+copyBtn+menuSteps();
+ h+='<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>';
+ sheet(h,function(b){
+  var g=b.querySelector('[data-go]');if(g)g.onclick=function(){tr('install_to_chrome',{kind:k});location.href=chromeIntent();};
+  var c=b.querySelector('[data-copy]');if(c)c.onclick=function(){copyT(cleanUrl(),function(){mtoast(ti('copied'),true);});tr('install_copy',{kind:k});};
+ });
+}
+function prompt1(ev){try{ev.prompt();ev.userChoice.then(function(r){tr('install_choice',{outcome:r&&r.outcome});if(r&&r.outcome==='accepted')installedNow();else renderInstallBits();});}catch(e){}}
+/* 첫 화면 작은 띠: 설치 안 된 사람에게만, ✕ 면 3일 쉼 */
+function renderInstallBits(){
+ var m=C.installMount;if(typeof m==='string')m=C.installMount=document.querySelector(m);
+ var k=envKind(),hid=+(ls('ibar_hide')||0),show=k!=='installed'&&k!=='off'&&(Date.now()-hid>3*864e5||/[?&]dkenv=/.test(location.search));
+ if(m){if(!show){m.innerHTML='';}else if(!m.firstChild){
+  m.innerHTML='<div class="dk-ibar"><img alt="" src="'+esc(C.icon||'icons/icon-192.png')+'"><div><b></b><span></span></div><button type="button" class="dk-p" data-go></button><button type="button" class="dk-ix" aria-label="✕">✕</button></div>';
+  m.querySelector('b').textContent=ti('barT');m.querySelector('span').textContent=ti('barS');m.querySelector('[data-go]').textContent=ti('barGo');
+  m.querySelector('[data-go]').onclick=function(){openInstall('bar');};
+  m.querySelector('.dk-ix').onclick=function(){ls('ibar_hide',String(Date.now()));m.innerHTML='';tr('install_bar_close',{});};
+  tr('install_bar_shown',{kind:k});}}
+ if(MC.mount&&MC.mount.querySelector)renderMais();
+}
+function cssInst(){
+ if(document.getElementById('dk-css-i'))return;var s=document.createElement('style');s.id='dk-css-i';
+ var G='var(--green,#00a85a)',BD='var(--bd,rgba(127,127,127,.18))',S2='var(--surf2,rgba(127,127,127,.06))',S3='var(--surf3,rgba(127,127,127,.12))',T1='var(--t1,inherit)',T2='var(--t2,inherit)',T3='var(--t3,#8aa197)',GT='var(--greenT,rgba(0,168,90,.10))',GB='var(--greenB,rgba(0,168,90,.35))';
+ s.textContent=
+ '.dk-ibar{display:flex;align-items:center;gap:10px;background:var(--surf,#fff);border:1px solid '+GB+';border-radius:16px;padding:9px 10px;margin:0 0 10px;box-shadow:var(--sh,0 6px 18px rgba(0,0,0,.08))}'+
+ '.dk-ibar img{width:38px;height:38px;border-radius:10px;flex:none}.dk-ibar div{flex:1;min-width:0}.dk-ibar b{display:block;font-size:.9rem;color:'+T1+'}.dk-ibar span{display:block;font-size:.74rem;color:'+T2+'}'+
+ '.dk-ibar .dk-p{flex:none;width:auto;padding:9px 14px;min-height:40px;border-radius:12px;font-size:.85rem}.dk-ix{background:none;border:none;color:'+T3+';font-size:1.05rem;min-width:36px;min-height:40px;cursor:pointer}'+
+ '.dk-ict{font-size:1.7rem;font-weight:800;line-height:1;color:'+T1+'}.dk-ing h3{margin-bottom:6px}'+
+ '.dk-l{display:flex;flex-direction:column;gap:16px}.dk-l-g{display:flex;flex-direction:column}'+
+ '.dk-l-h{font-size:.72rem;font-weight:700;color:'+T2+';text-transform:uppercase;letter-spacing:.06em;margin:0 6px 6px}'+
+ '.dk-l-box{background:var(--surf,rgba(127,127,127,.04));border:1px solid '+BD+';border-radius:18px;overflow:hidden}'+
+ '.dk-l-r{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;min-height:58px;background:none;border:none;border-bottom:1px solid '+BD+';color:'+T1+';text-align:left;text-decoration:none;font:inherit;cursor:pointer}'+
+ '.dk-l-r:last-child{border-bottom:none}.dk-l-r:active{background:'+S3+'}'+
+ '.dk-l-r .dk-m-ic{width:38px;height:38px}.dk-l-r strong{display:block;font-size:.92rem;font-weight:600}.dk-l-r small{display:block;font-size:.75rem;color:'+T2+'}'+
+ '.dk-l-r .dk-l-v{margin-left:auto;color:'+T2+';font-size:.8rem;white-space:nowrap}.dk-l-r .dk-l-go{margin-left:auto;color:'+T3+';font-size:1.1rem}'+
+ '.dk-l-inst .dk-l-box{border:none;background:linear-gradient(135deg,'+G+',var(--green2,#008549))}.dk-l-inst .dk-l-r{color:#fff}.dk-l-inst .dk-l-r small{color:rgba(255,255,255,.85)}.dk-l-inst .dk-m-ic{background:rgba(255,255,255,.2)}.dk-l-inst .dk-l-go{color:#fff}'+
+ '.dk-l-foot{text-align:center;font-size:.76rem;color:'+T2+'}.dk-l-foot a{color:'+T2+';display:inline-flex;align-items:center;min-height:40px;padding:0 6px}'+
+ '.dk-sh .dk-m{margin-top:2px}.dk-sh .dk-m-box{border:none;padding:0;background:none}';
+ document.head.appendChild(s);
+}
+/* 더 보기 = 줄 목록. 칸 순서 고정: 설치 · 이 앱(언어·테마·자리 A) · 내 자료(자리 B) · 도움말 · 알리기 · Duriup · (자리 C) · 바닥 */
+function lrow(ic,title,sub,act,opt){opt=opt||{};var tag=opt.href?'a':'button',at=opt.href?' href="'+esc(opt.href)+'"'+(opt.ext?' target="_blank" rel="noopener"':''):' type="button"';
+ return '<'+tag+' class="dk-l-r"'+at+' data-l="'+esc(act)+'"><span class="dk-m-ic">'+esc(ic)+'</span><span><strong>'+esc(title)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+(opt.val?'<span class="dk-l-v">'+esc(opt.val)+'</span>':'<span class="dk-l-go">›</span>')+'</'+tag+'>';}
+function lgrp(h,rows,cls){return rows.length?'<div class="dk-l-g '+(cls||'')+'">'+(h?'<div class="dk-l-h">'+esc(h)+'</div>':'')+'<div class="dk-l-box">'+rows.join('')+'</div></div>':'';}
+var LN={pt:'Português',es:'Español',en:'English',ko:'한국어',zh:'中文'};
+function renderMais(){
+ var m=MC.mount;if(!m)return;if(MC.layout==='box')return renderMaisBox(); // 옛 큰 상자 모양이 꼭 필요할 때만
+ cssInst();
+ var h='<div class="dk-m dk-l">',k=envKind();
+ if(k!=='installed'&&k!=='off')h+=lgrp('',[lrow('📲',ti('inst'),ti('instSub'),'install')],'dk-l-inst');
+ var g1=[];if(MC.lang)g1.push(lrow('🌐',ti('lang'),'','lang',{val:LN[L()]}));
+ if(MC.theme)g1.push(lrow('🌓',ti('theme'),'','theme',{val:MC.theme.value?MC.theme.value():''}));
+ (MC.settings||[]).forEach(function(x,i){g1.push(lrow(x.icon||'⚙️',lab(x.label),x.sub?lab(x.sub):'','set'+i,{href:x.href}));});
+ h+=lgrp(ti('gThis'),g1);
+ if(MC.data){var d=[];if(MC.data.backup)d.push(lrow('💾',ti('bk'),'','bk'));if(MC.data.restore)d.push(lrow('📥',ti('bkIn'),'','bkIn'));if(MC.data.wipe)d.push(lrow('🗑️',ti('wipe'),'','wipe'));h+=lgrp(ti('gData'),d);}
+ var g3=[];if(MC.guide)g3.push(lrow('🧭',ti('guide'),'','guide'));
+ if(MC.aboutUrl)g3.push(lrow('ℹ️',ti('about'),ti('aboutSub'),'about',{href:MC.aboutUrl,ext:true}));
+ g3.push(lrow('💬',t('fb'),ti('fbSub'),'fb'));if(C.email)g3.push(lrow('✉️',ti('ct'),C.email,'ct'));
+ h+=lgrp(ti('gHelp'),g3);
+ var g4=[];if(MC.shareUrl)g4.push(lrow('📤',ti('sh'),ti('shSub'),'share'));
+ if(MC.notifyUrl||C.formUrl)g4.push(lrow('🔔',ti('nt'),ti('ntSub'),'notify',notified()?{val:ti('ntOn')}:null));
+ h+=lgrp(ti('gShare'),g4);
+ h+=lgrp(ti('gDuriup'),[lrow('📱',ti('apps'),ti('appsSub'),'apps'),lrow('▶️',ti('ch'),ti('chSub'),'ch')]);
+ if(MC.card)h+='<div data-l-card></div>';
+ h+='<p class="dk-l-foot">'+(MC.privacyUrl?'<a href="'+esc(MC.privacyUrl)+'">'+esc(tm('priv'))+'</a> · ':'')+(MC.version?esc(ti('ver'))+' '+esc(MC.version)+' · ':'')+'Duriup</p></div>';
+ m.innerHTML=h;
+ if(MC.card){var cd=typeof MC.card==='string'?document.querySelector(MC.card):MC.card;if(cd)m.querySelector('[data-l-card]').appendChild(cd);}
+ m.querySelectorAll('[data-l]').forEach(function(b){b.addEventListener('click',function(e){var a=b.getAttribute('data-l');tr('mais_row',{row:a});
+  if(a==='about')return;if(a.indexOf('set')===0){var x=MC.settings[+a.slice(3)];if(x&&x.onClick){e.preventDefault();x.onClick();}return;}
+  e.preventDefault();maisAct(a);});});
+}
+function boxSheet(inner){return sheet('<div class="dk-m">'+inner+'</div><div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>',function(b){bindMais(b);});}
+function maisAct(a){
+ if(a==='install')return openInstall('mais');
+ if(a==='lang'&&MC.lang&&MC.lang.onClick)return MC.lang.onClick();
+ if(a==='theme'&&MC.theme&&MC.theme.onClick)return MC.theme.onClick();
+ if(a==='bk')return MC.data.backup();if(a==='bkIn')return MC.data.restore();if(a==='wipe')return MC.data.wipe();
+ if(a==='guide')return MC.guide();
+ if(a==='fb')return openFeedback('mais');
+ if(a==='apps')return openApps();
+ if(a==='share'){var su=MC.shareUrl.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  return boxSheet('<div class="dk-m-box dk-m-share"><h3>'+esc(tm('shTitle'))+'</h3><p class="dk-m-sub" style="margin-bottom:4px">'+esc(tm('shSub'))+'</p>'+
+  (MC.shareQr?'<img class="dk-m-qr" src="'+esc(MC.shareQr)+'" alt="QR code" width="168" height="168">':'')+
+  '<a class="dk-m-link" href="'+esc(MC.shareUrl)+'" target="_blank" rel="noopener">'+esc(su)+'</a>'+
+  '<p class="dk-m-sub" style="margin:12px 0 0">'+esc(tm('shOr'))+'</p><div class="dk-m-msg" data-m-smsg></div>'+
+  '<div class="dk-m-acts"><button class="dk-m-p" data-m-scopy><span>'+esc(tm('shCopy'))+'</span></button><a class="dk-m-wa" data-m-swa href="#" target="_blank" rel="noopener"><span>'+esc(tm('shWa'))+'</span></a><button class="dk-m-s" style="min-height:46px" data-m-snat><span>'+esc(tm('shMore'))+'</span></button></div></div>');}
+ if(a==='notify'){var oldOn=MC.onNotify;
+  return boxSheet('<div class="dk-m-box dk-m-ntf'+(notified()?' done':'')+'"><h3>'+esc(tm('ntTitle'))+'</h3><p class="dk-m-sub" style="margin-bottom:0">'+esc(tm('ntSub'))+'</p>'+
+  '<div class="dk-m-nrow"><input type="email" class="dk-m-fi" data-k="nmail" placeholder="'+esc(tm('ntPh'))+'" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="dk-m-sug"></div><button class="dk-m-p" data-m-nbtn><span>'+esc(tm('ntBtn'))+'</span></button></div>'+
+  '<p class="dk-m-nnote">'+esc(tm('ntNote'))+'</p><p class="dk-m-ndone">'+esc(tm('ntDone'))+'</p></div>');}
+ if(a==='ct'){
+  return boxSheet('<h3 style="margin-bottom:10px">'+esc(ti('ct'))+'</h3><div class="dk-m-col"><div class="dk-m-mail"><div><small>'+esc(tm('mailLbl'))+'</small><a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a></div><button class="dk-m-copy" data-m-mcopy>'+esc(tm('copy'))+'</button></div>'+
+  '<div class="dk-m-form"><div class="dk-m-fg"><label for="dkmTipo">'+esc(tm('tipo'))+'</label><select class="dk-m-fi" id="dkmTipo" data-k="tipo"><option value="sugestao">'+esc(tm('ctSug'))+'</option><option value="bug">'+esc(tm('ctBug'))+'</option><option value="parceria">'+esc(tm('ctPar'))+'</option><option value="outro">'+esc(tm('ctOut'))+'</option></select></div>'+
+  '<div class="dk-m-fg"><label for="dkmNome">'+esc(tm('nome'))+'</label><input type="text" class="dk-m-fi" id="dkmNome" data-k="nome" placeholder="'+esc(tm('nomePh'))+'" autocomplete="name"></div>'+
+  '<div class="dk-m-fg"><label for="dkmMsg">'+esc(tm('msg'))+'</label><textarea class="dk-m-fi" id="dkmMsg" data-k="msg" placeholder="'+esc(tm('msgPh'))+'"></textarea></div>'+
+  '<button class="dk-m-p" data-m-send><span>'+esc(tm('send'))+'</span></button><p class="dk-m-fnote">'+esc(tm('note'))+'</p></div></div>');}
+ if(a==='ch'){var ch=MC.channels||CH,r='<h3 style="margin-bottom:10px">'+esc(ti('ch'))+'</h3><div class="dk-m-list">';
+  ch.forEach(function(c){r+='<a class="dk-m-row" href="'+esc(c.url)+'" target="_blank" rel="noopener"><img src="'+esc(c.icon)+'" alt="'+esc(c.name)+'" width="40" height="40"><div><strong>'+esc(c.name)+'</strong><span>'+esc(c.d?tm(c.d):lab(c.desc))+'</span></div></a>';});
+  return boxSheet(r+'</div>');}
+}
+
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.3.2',
+ version:'1.4.2',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
   if(typeof C.fbMount==='string')C.fbMount=document.querySelector(C.fbMount);
   if(C.stats)stats(typeof C.stats==='object'?C.stats:{app:C.app});
   if(C.nav!==false)navInit(typeof C.nav==='object'?C.nav:{});
-  css();loadAds();renderFbButton();iosNudge();
+  css();cssInst();loadAds();renderFbButton();appCheck();if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
    var x=e.target.closest&&e.target.closest('[data-dk-feedback],[data-dk-install],[data-dk-apps]');if(!x)return;
@@ -430,9 +632,9 @@ window.DuriupKit={
    if(x.hasAttribute('data-dk-feedback'))openFeedback('link');else if(x.hasAttribute('data-dk-install'))openInstall('link');else openApps();
   });
  },
- relang:function(){renderStrip();renderFbButton();renderMais();},
- mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,navTab:navTab,
+ relang:function(){renderStrip();renderFbButton();renderMais();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
+ mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
- isIOS:isIOS,isStandalone:standalone,strings:T
+ isIOS:isIOS,isStandalone:standalone,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
 };
 })();
