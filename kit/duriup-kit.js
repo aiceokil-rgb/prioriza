@@ -1,10 +1,11 @@
-/* Duriup 웹앱 공용 부품 v1.4.3 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.4 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
  *  3) 설치(1.4) — 첫 화면 띠(installMount) + 더 보기 맨 위 줄. 크롬 신호→설치 창 / 인앱·유튜브→크롬으로 열기·주소 복사 / 아이폰 안내. installMount 가 없으면 옛 아이폰 안내만
  *     1.4.1 [1208]: "설치됨" 판별(아이콘 열기 표시 appStart·playPackage, 크롬 신호면 지움) · install:false · storeUrl:{android} → Play 스토어 · 설치 직후 "설치 중" 안내
  *     1.4.3 [1208]: 처음 주소(?src·?dkenv)를 이 탭에 남김(appStart·src()·시험) · 창 hidden 속성도 뒤로 가기로 닫힘 · 스토어 주소 없으면 웹 설치 안내 · 누르는 칸 44px · 더 보기에서 fbMount·hideOnMais 숨김
+ *     1.4.4 [1208]: 아이폰 안내를 브라우저·판마다(사파리 26 은 ⋯→공유, 크롬·엣지·파이어폭스 iOS 는 그 자리, 앱 안만 "사파리로") · 아이폰 단추 "홈 화면에 추가" · 안내 끝 "아이콘으로 여세요" + 본 뒤 띠 7일 쉼 · 새 ?src 가 오면 src() 도 그 값
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
@@ -179,15 +180,29 @@ function renderFbButton(){
 function isIOS(){var u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function standalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){return false;}}
 function isSafari(){var u=navigator.userAgent||'';return /Safari/.test(u)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|Line\//.test(u);}
-function iosGuide(from){
- tr('ios_guide_open',{from:from||''});
- var h='<h3>'+esc(t('insTitle'))+'</h3><p class="dk-sub">'+esc(t('insSub'))+'</p>';
- if(isIOS()&&!isSafari())h+='<p class="dk-msg" style="margin:0 0 12px">'+esc(t('insSafari'))+'</p>';
- h+='<ol class="dk-steps"><li><span class="dk-ic">'+IC_SHARE+'</span><div><b>1. '+esc(t('ins1'))+'</b><small>'+esc(t('ins1b'))+'</small></div></li>'+
-  '<li><span class="dk-ic">'+IC_ADD+'</span><div><b>2. '+esc(t('ins2'))+'</b><small>'+esc(t('ins2b'))+'</small></div></li>'+
-  '<li><span class="dk-ic">'+IC_OK+'</span><div><b>3. '+esc(t('ins3'))+'</b><small>'+esc(t('ins3b'))+'</small></div></li></ol>'+
-  '<div class="dk-row"><button type="button" class="dk-p" data-dk-close>'+esc(t('ok'))+'</button></div>';
- sheet(h);
+// 1.4.4 [기획부·KIL 1208]: 아이폰은 한 번에 설치하는 단추가 없다 → 브라우저·판마다 맞는 3단계.
+// 사파리 26 은 이름표의 iOS 숫자를 18_6 에 묶어 둠 → 판은 Version/26 으로 가린다(WebKit 버그 298260). 사파리 26 기본(Compact) 화면은 공유가 ⋯ 안.
+// iOS 16.4 부터 크롬·엣지·파이어폭스 iOS 도 공유 → 홈 화면에 추가가 됨(WebKit 블로그 13878). 앱 안 브라우저만 "사파리로 열기".
+var IOSK={ios:1,ios26:1,ios18:1,iosbr:1,iosin:1};
+var IC_MORE='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+function safariVer(){var m=/Version\/(\d+)/.exec(navigator.userAgent||'');return m?+m[1]:0;}
+function iosKind(){var u=navigator.userAgent||'';if(INAPP.test(u)||/GSA\/|OPiOS|DuckDuckGo/.test(u))return 'iosin';if(/CriOS|EdgiOS|FxiOS/.test(u))return 'iosbr';return isSafari()?'ios':'iosin';}
+function iosGuide(from,k){
+ k=k||(DKENV&&IOSK[DKENV]?DKENV:iosKind());
+ tr('ios_guide_open',{from:from||'',kind:k});ls('ios_seen',String(Date.now())); // 안내를 본 사람은 첫 화면 띠 7일 쉼
+ var fin='<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-p" data-dk-close style="width:100%">'+esc(t('ok'))+'</button></div>';
+ if(k==='iosin'){
+  sheet('<h3>'+esc(ti('iT'))+'</h3><p class="dk-sub">'+esc(ti('iS'))+'</p><button type="button" class="dk-btn" data-copy style="width:100%;margin-top:8px">'+esc(ti('copy'))+'</button>'+
+   '<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>',function(b){
+   var c=b.querySelector('[data-copy]');if(c)c.onclick=function(){copyT(cleanUrl(),function(){mtoast(ti('copiedI'),true);});tr('install_copy',{kind:k});};});
+  renderInstallBits();return;}
+ var br=k==='iosbr',v26=k==='ios26'||(k==='ios'&&safariVer()>=26);
+ function st(ic,n,b,sm){return '<li><span class="dk-ic'+(ic.length>1?' dk-ic2':'')+'">'+ic.join('')+'</span><div><b>'+n+'. '+esc(ti(b))+'</b><small>'+esc(ti(sm))+'</small></div></li>';}
+ var h='<h3>'+esc(ti('gT'))+'</h3><p class="dk-sub">'+esc(ti(br?'gSb':'gS'))+'</p><ol class="dk-steps">'+
+  (br?st([IC_SHARE],1,'b1','b1b'):v26?st([IC_MORE,IC_SHARE],1,'g1','g1b'):st([IC_SHARE],1,'g1o','g1ob'))+
+  st([IC_ADD],2,'g2','g2b')+st([IC_OK],3,v26?'g3':'g3o',br?'b3b':'g3b')+'</ol>'+
+  '<p class="dk-after">'+esc(ti('after'))+'</p>'+fin;
+ sheet(h);renderInstallBits();
 }
 function iosNudge(){
  if(!C.iosGuide||!isIOS()||standalone())return;
@@ -386,11 +401,12 @@ var SRC_MED={'yt-duriup':'video','yt-cine':'video','yt-sogno':'video','ig':'soci
 var Q0=location.search,H0=location.href,SRCN=null,SRC0=null,DKENV=null;
 try{var p0=new URLSearchParams(Q0),q0=(p0.get('src')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30);if(q0)SRCN=q0;
  var e0=p0.get('dkenv');
- try{var SS=sessionStorage;if(SRCN&&!SS.getItem('dk_src0'))SS.setItem('dk_src0',SRCN);SRC0=SS.getItem('dk_src0')||SRCN;
+ try{var SS=sessionStorage;if(SRCN)SS.setItem('dk_src0',SRCN); // 1.4.4: 같은 탭에서 새 ?src 로 넘어오면 그 값으로 [OrçaPix 1208]
+ SRC0=SS.getItem('dk_src0')||SRCN;
   if(e0!==null){e0=e0.replace(/\W/g,'');if(e0&&e0!=='real')SS.setItem('dk_env',e0);else SS.removeItem('dk_env');} // ?dkenv=real 이면 시험 끝
   DKENV=SS.getItem('dk_env')||null;}catch(e){SRC0=SRCN;DKENV=(e0||'').replace(/\W/g,'')||null;}
 }catch(e){}
-function src(){return SRC0;} // 이 탭에서 처음 들어온 ?src (없으면 null)
+function src(w){return w==='page'?SRCN:SRC0;} // 이 탭에서 가장 최근에 주소로 들어온 ?src (없으면 null) · src('page') = 이 페이지 주소의 ?src 만
 var statsOn=false;
 function stats(opt){
  if(statsOn)return;opt=opt||{};statsOn=true;
@@ -441,42 +457,42 @@ function navInit(opt){
 function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;NAV.cur=t;try{history.pushState({dkTab:t},'');}catch(e){}}
 
 /* ── 6) kit 1.4 설치 부품 + 더 보기 줄 목록 [기획부 1207 · KIL 1207 (가) 줄 목록, 제목 없음] ──
- * 시험: 주소에 ?dkenv=chrome|inapp|nosig|ios|iosin|installed|off|store 를 붙이면 그 휴대폰 상태로 보임(견본 확인용). 1.4.3 부터 그 탭에 남고 ?dkenv=real 로 끝. */
+ * 시험: 주소에 ?dkenv=chrome|inapp|nosig|ios|ios26|ios18|iosbr|iosin|installed|off|store 를 붙이면 그 휴대폰 상태로 보임(견본 확인용). 1.4.3 부터 그 탭에 남고 ?dkenv=real 로 끝. */
 var TI={
  pt:{ingT:'Instalando…',ingS:'O ícone aparece na tela inicial em alguns segundos (às vezes 1 minuto). Não precisa tocar de novo — depois é só abrir pelo ícone.',inst:'Instalar o app',instSub:'Fica um ícone no celular para abrir de novo',barT:'Instale o {app}',barS:'Para abrir de novo depois, sem procurar o link',barGo:'Instalar',done:'O app já está instalado ✅',
   gThis:'Este app',lang:'Idioma',theme:'Tema',gData:'Seus dados',bk:'Fazer cópia de segurança',bkIn:'Restaurar cópia',wipe:'Apagar tudo',gHelp:'Ajuda',guide:'Como usar (ver de novo)',about:'Sobre o app',aboutSub:'O que faz, perguntas e vídeos',fbSub:'Uma frase já ajuda muito',ct:'Fale conosco',gShare:'Compartilhar',sh:'Indicar a um amigo',shSub:'QR code, WhatsApp ou outro app',nt:'Avisos de novidades',ntSub:'Deixe seu e-mail uma vez só',ntOn:'Ativado ✅',gDuriup:'Duriup',apps:'Mais apps da Duriup',appsSub:'Grátis, feitos para o dia a dia',ch:'Nossos canais',chSub:'YouTube: Duriup · Sogno d’Argento · Cinema Ballad',ver:'versão',
   cT:'Instalar o app',cS:'Toque em "Instalar" na janela que abrir.',
   aT:'Abra no Chrome para instalar',aS:'Este link abriu dentro de outro app (YouTube, Instagram, TikTok…), que não deixa instalar. No Chrome dá certo.',aGo:'Abrir no Chrome',copy:'Copiar endereço',copied:'Endereço copiado! Cole no Chrome.',
   mT:'Ou pelo menu',m1:'Toque em ⋮ (canto de cima)',m2:'Se aparecer, toque em "Abrir no Chrome"',m3:'Toque em "Instalar app" ou "Adicionar à tela inicial"',
-  iT:'Abra no Safari para instalar',iS:'No iPhone só o Safari instala. Toque em ⋯ ou na bússola e escolha "Abrir no Safari". Ou copie o endereço e cole no Safari.',
+  iT:'Abra no Safari para adicionar',iS:'Este link abriu dentro de outro app (Instagram, Facebook, leitor de QR…), que não deixa adicionar à tela de início. Toque em ⋯ ou na bússola e escolha "Abrir no Safari" — ou copie o endereço e cole no Safari.',copiedI:'Endereço copiado! Cole no Safari.',barTI:'{app} na tela de início',barGoI:'Adicionar',instI:'Adicionar à tela de início',instSubI:'Fica um ícone para abrir como app',gT:'Adicionar à tela de início',gS:'No iPhone não existe botão de instalar: são 3 toques no Safari.',gSb:'No iPhone não existe botão de instalar: são 3 toques neste navegador.',g1:'Toque em ⋯ e depois em Compartilhar',g1b:'Se o botão Compartilhar ⬆︎ já aparecer na barra, toque nele direto.',g1o:'Toque em Compartilhar ⬆︎',g1ob:'O quadrado com a seta, embaixo ou no topo do Safari.',g2:'Escolha "Adicionar à Tela de Início"',g2b:'Role a lista para baixo se não aparecer.',g3:'Deixe "Abrir como app web" ligado e toque em "Adicionar"',g3o:'Toque em "Adicionar"',g3b:'O ícone aparece na tela de início.',b1:'Toque em Compartilhar ⬆︎',b1b:'Na barra de endereço (em cima) ou no menu ⋯ → Compartilhar.',b3b:'O ícone abre neste navegador.',after:'Pronto? Abra sempre pelo ícone na tela de início. Links e QR codes continuam abrindo no navegador.',
   dT:'Instalar no computador',dS:'No Chrome, clique no ícone de instalar no fim da barra de endereço (ou ⋮ → "Instalar").'},
  es:{ingT:'Instalando…',ingS:'El ícono aparece en la pantalla de inicio en unos segundos (a veces 1 minuto). No hace falta tocar de nuevo; luego ábrela desde el ícono.',inst:'Instalar la app',instSub:'Queda un ícono en el celular para abrir de nuevo',barT:'Instala {app}',barS:'Para abrirla de nuevo, sin buscar el enlace',barGo:'Instalar',done:'La app ya está instalada ✅',
   gThis:'Esta app',lang:'Idioma',theme:'Tema',gData:'Tus datos',bk:'Hacer copia de seguridad',bkIn:'Restaurar copia',wipe:'Borrar todo',gHelp:'Ayuda',guide:'Cómo usar (ver de nuevo)',about:'Sobre la app',aboutSub:'Qué hace, preguntas y videos',fbSub:'Una frase ya ayuda mucho',ct:'Contáctanos',gShare:'Compartir',sh:'Recomendar a un amigo',shSub:'Código QR, WhatsApp u otra app',nt:'Avisos de novedades',ntSub:'Deja tu correo una sola vez',ntOn:'Activado ✅',gDuriup:'Duriup',apps:'Más apps de Duriup',appsSub:'Gratis, para el día a día',ch:'Nuestros canales',chSub:'YouTube: Duriup · Sogno d’Argento · Cinema Ballad',ver:'versión',
   cT:'Instalar la app',cS:'Toca "Instalar" en la ventana que se abre.',
   aT:'Abre en Chrome para instalar',aS:'Este enlace se abrió dentro de otra app (YouTube, Instagram, TikTok…), que no deja instalar. En Chrome sí funciona.',aGo:'Abrir en Chrome',copy:'Copiar dirección',copied:'¡Dirección copiada! Pégala en Chrome.',
   mT:'O desde el menú',m1:'Toca ⋮ (arriba)',m2:'Si aparece, toca "Abrir en Chrome"',m3:'Toca "Instalar app" o "Agregar a inicio"',
-  iT:'Abre en Safari para instalar',iS:'En el iPhone solo Safari instala. Toca ⋯ o la brújula y elige "Abrir en Safari". O copia la dirección y pégala en Safari.',
+  iT:'Abre en Safari para agregar',iS:'Este enlace se abrió dentro de otra app (Instagram, Facebook, lector de QR…), que no deja agregar a la pantalla de inicio. Toca ⋯ o la brújula y elige "Abrir en Safari", o copia la dirección y pégala en Safari.',copiedI:'¡Dirección copiada! Pégala en Safari.',barTI:'{app} en tu pantalla de inicio',barGoI:'Agregar',instI:'Agregar a pantalla de inicio',instSubI:'Queda un ícono para abrirla como app',gT:'Agregar a pantalla de inicio',gS:'En el iPhone no hay botón de instalar: son 3 toques en Safari.',gSb:'En el iPhone no hay botón de instalar: son 3 toques en este navegador.',g1:'Toca ⋯ y luego Compartir',g1b:'Si el botón Compartir ⬆︎ ya aparece en la barra, tócalo directo.',g1o:'Toca Compartir ⬆︎',g1ob:'El cuadrado con flecha, abajo o arriba en Safari.',g2:'Elige "Agregar a pantalla de inicio"',g2b:'Desliza la lista hacia abajo si no aparece.',g3:'Deja "Abrir como app web" activado y toca "Agregar"',g3o:'Toca "Agregar"',g3b:'El ícono aparece en la pantalla de inicio.',b1:'Toca Compartir ⬆︎',b1b:'En la barra de direcciones (arriba) o en el menú ⋯ → Compartir.',b3b:'El ícono abre en este navegador.',after:'¿Listo? Ábrela siempre desde el ícono de la pantalla de inicio. Los enlaces y códigos QR siguen abriendo en el navegador.',
   dT:'Instalar en la computadora',dS:'En Chrome, haz clic en el ícono de instalar al final de la barra de direcciones (o ⋮ → "Instalar").'},
  en:{ingT:'Installing…',ingS:'The icon shows up on your home screen in a few seconds (sometimes a minute). No need to tap again — then just open it from the icon.',inst:'Install the app',instSub:'Get an icon on your phone to open it again',barT:'Install {app}',barS:'Open it again later without hunting for the link',barGo:'Install',done:'The app is already installed ✅',
   gThis:'This app',lang:'Language',theme:'Theme',gData:'Your data',bk:'Back up',bkIn:'Restore backup',wipe:'Erase everything',gHelp:'Help',guide:'How to use (see again)',about:'About the app',aboutSub:'What it does, FAQ and videos',fbSub:'One sentence already helps a lot',ct:'Contact us',gShare:'Share',sh:'Share with a friend',shSub:'QR code, WhatsApp or another app',nt:'Update notices',ntSub:'Leave your email just once',ntOn:'On ✅',gDuriup:'Duriup',apps:'More Duriup apps',appsSub:'Free, made for everyday life',ch:'Our channels',chSub:'YouTube: Duriup · Sogno d’Argento · Cinema Ballad',ver:'version',
   cT:'Install the app',cS:'Tap "Install" in the window that opens.',
   aT:'Open in Chrome to install',aS:'This link opened inside another app (YouTube, Instagram, TikTok…), which does not allow installing. It works in Chrome.',aGo:'Open in Chrome',copy:'Copy address',copied:'Address copied! Paste it in Chrome.',
   mT:'Or use the menu',m1:'Tap ⋮ (top corner)',m2:'If you see it, tap "Open in Chrome"',m3:'Tap "Install app" or "Add to Home screen"',
-  iT:'Open in Safari to install',iS:'On iPhone only Safari can install. Tap ⋯ or the compass and choose "Open in Safari". Or copy the address and paste it in Safari.',
+  iT:'Open in Safari to add it',iS:'This link opened inside another app (Instagram, Facebook, a QR reader…), which can’t add it to the Home Screen. Tap ⋯ or the compass and choose "Open in Safari" — or copy the address and paste it in Safari.',copiedI:'Address copied! Paste it in Safari.',barTI:'{app} on your Home Screen',barGoI:'Add',instI:'Add to Home Screen',instSubI:'Get an icon to open it like an app',gT:'Add to Home Screen',gS:'iPhone has no install button: it takes 3 taps in Safari.',gSb:'iPhone has no install button: it takes 3 taps in this browser.',g1:'Tap ⋯, then Share',g1b:'If the Share button ⬆︎ is already on the bar, tap it directly.',g1o:'Tap Share ⬆︎',g1ob:'The square with an arrow, at the bottom or top of Safari.',g2:'Choose "Add to Home Screen"',g2b:'Scroll down the list if you don’t see it.',g3:'Keep "Open as Web App" on and tap "Add"',g3o:'Tap "Add"',g3b:'The icon appears on your Home Screen.',b1:'Tap Share ⬆︎',b1b:'In the address bar (top) or in the ⋯ menu → Share.',b3b:'The icon opens in this browser.',after:'Done? Always open it from the Home Screen icon. Links and QR codes still open in the browser.',
   dT:'Install on your computer',dS:'In Chrome, click the install icon at the end of the address bar (or ⋮ → "Install").'},
  ko:{ingT:'설치 중이에요',ingS:'잠시 뒤(길면 1분) 홈 화면에 아이콘이 생겨요. 다시 누르지 않아도 돼요. 그다음엔 아이콘으로 여세요.',inst:'앱 설치',instSub:'휴대폰에 아이콘이 생겨 다시 열 수 있어요',barT:'{app} 설치하기',barS:'링크를 다시 찾지 않고 바로 열 수 있어요',barGo:'설치',done:'이미 설치되어 있어요 ✅',
   gThis:'이 앱',lang:'언어',theme:'화면 테마',gData:'내 자료',bk:'백업 만들기',bkIn:'백업 되살리기',wipe:'모두 지우기',gHelp:'도움말',guide:'사용법 다시 보기',about:'앱 소개',aboutSub:'하는 일, 자주 묻는 질문, 영상',fbSub:'한 줄이면 큰 도움이 돼요',ct:'문의하기',gShare:'알리기',sh:'친구에게 알려주기',shSub:'QR 코드, 왓츠앱, 다른 앱',nt:'새 소식 알림',ntSub:'이메일을 한 번만 남겨 주세요',ntOn:'켜짐 ✅',gDuriup:'Duriup',apps:'Duriup 의 다른 앱',appsSub:'무료, 매일 쓰는 앱',ch:'우리 채널',chSub:'유튜브: Duriup · Sogno d’Argento · Cinema Ballad',ver:'버전',
   cT:'앱 설치',cS:'열리는 창에서 [설치]를 누르세요.',
   aT:'크롬에서 열어 설치하세요',aS:'이 링크가 다른 앱(유튜브·인스타·틱톡 등) 안에서 열려서 설치가 안 돼요. 크롬에서는 돼요.',aGo:'크롬으로 열기',copy:'주소 복사',copied:'주소를 복사했어요. 크롬에 붙여 넣으세요.',
   mT:'또는 메뉴로',m1:'위쪽 ⋮ 누르기',m2:'보이면 "크롬에서 열기" 누르기',m3:'"앱 설치" 또는 "홈 화면에 추가" 누르기',
-  iT:'사파리에서 열어 설치하세요',iS:'아이폰은 사파리에서만 설치돼요. ⋯ 또는 나침반을 눌러 "Safari로 열기"를 고르거나, 주소를 복사해 사파리에 붙여 넣으세요.',
+  iT:'사파리에서 열어 추가하세요',iS:'이 링크가 다른 앱(인스타그램·페이스북·QR 앱 등) 안에서 열려서 홈 화면에 추가할 수 없어요. ⋯ 또는 나침반을 눌러 "Safari로 열기"를 고르거나, 주소를 복사해 사파리에 붙여 넣으세요.',copiedI:'주소를 복사했어요. 사파리에 붙여 넣으세요.',barTI:'{app} 홈 화면에 추가',barGoI:'추가',instI:'홈 화면에 추가',instSubI:'아이콘이 생겨 앱처럼 열 수 있어요',gT:'홈 화면에 추가',gS:'아이폰에는 설치 단추가 없어요. 사파리에서 세 번만 누르면 돼요.',gSb:'아이폰에는 설치 단추가 없어요. 이 브라우저에서 세 번만 누르면 돼요.',g1:'⋯ 를 누른 뒤 공유 누르기',g1b:'막대에 공유 ⬆︎ 단추가 보이면 바로 누르세요.',g1o:'공유 ⬆︎ 누르기',g1ob:'네모에 화살표 단추예요. 사파리 아래나 위에 있어요.',g2:'"홈 화면에 추가" 고르기',g2b:'안 보이면 목록을 아래로 내리세요.',g3:'"웹 앱으로 열기"를 켠 채로 "추가" 누르기',g3o:'"추가" 누르기',g3b:'홈 화면에 아이콘이 생겨요.',b1:'공유 ⬆︎ 누르기',b1b:'위쪽 주소창에 있어요. 없으면 ⋯ 메뉴 → 공유.',b3b:'아이콘을 누르면 이 브라우저로 열려요.',after:'다 됐으면 늘 홈 화면 아이콘으로 여세요. 링크나 QR 코드로 열면 브라우저로 열려요.',
   dT:'컴퓨터에 설치',dS:'크롬 주소창 오른쪽 끝의 설치 아이콘(또는 ⋮ → "설치")을 누르세요.'},
  zh:{ingT:'正在安装…',ingS:'几秒后（有时要 1 分钟）主屏幕上会出现图标。不用再点一次，之后从图标打开就行。',inst:'安装应用',instSub:'手机上会有图标，随时再打开',barT:'安装 {app}',barS:'以后不用再找链接就能打开',barGo:'安装',done:'应用已经安装好了 ✅',
   gThis:'本应用',lang:'语言',theme:'主题',gData:'我的数据',bk:'备份',bkIn:'恢复备份',wipe:'全部清除',gHelp:'帮助',guide:'使用方法（再看一次）',about:'关于本应用',aboutSub:'功能、常见问题和视频',fbSub:'一句话就很有帮助',ct:'联系我们',gShare:'分享',sh:'推荐给朋友',shSub:'二维码、WhatsApp 或其他应用',nt:'新消息通知',ntSub:'留一次邮箱就行',ntOn:'已开启 ✅',gDuriup:'Duriup',apps:'Duriup 的更多应用',appsSub:'免费，日常好用',ch:'我们的频道',chSub:'YouTube：Duriup · Sogno d’Argento · Cinema Ballad',ver:'版本',
   cT:'安装应用',cS:'在打开的窗口里点"安装"。',
   aT:'用 Chrome 打开来安装',aS:'这个链接是在别的应用（YouTube、Instagram、TikTok 等）里打开的，不能安装。用 Chrome 就可以。',aGo:'用 Chrome 打开',copy:'复制网址',copied:'网址已复制！粘贴到 Chrome 里。',
   mT:'或者用菜单',m1:'点右上角 ⋮',m2:'如果看到，点"在 Chrome 中打开"',m3:'点"安装应用"或"添加到主屏幕"',
-  iT:'用 Safari 打开来安装',iS:'iPhone 只能在 Safari 里安装。点 ⋯ 或指南针，选"在 Safari 中打开"；或复制网址粘贴到 Safari。',
+  iT:'用 Safari 打开来添加',iS:'这个链接是在别的应用（Instagram、Facebook、扫码应用等）里打开的，不能添加到主屏幕。点 ⋯ 或指南针，选"在 Safari 中打开"；或复制网址粘贴到 Safari。',copiedI:'网址已复制！粘贴到 Safari 里。',barTI:'把 {app} 放到主屏幕',barGoI:'添加',instI:'添加到主屏幕',instSubI:'会有图标，像应用一样打开',gT:'添加到主屏幕',gS:'iPhone 没有安装按钮：在 Safari 里点 3 下就好。',gSb:'iPhone 没有安装按钮：在这个浏览器里点 3 下就好。',g1:'点 ⋯，再点"共享"',g1b:'如果栏上已经有共享按钮 ⬆︎，直接点它。',g1o:'点共享 ⬆︎',g1ob:'方框加箭头，在 Safari 底部或顶部。',g2:'选"添加到主屏幕"',g2b:'看不到就把列表往下滑。',g3:'保持"作为网页 App 打开"开启，点"添加"',g3o:'点"添加"',g3b:'主屏幕上会出现图标。',b1:'点共享 ⬆︎',b1b:'在地址栏（上方），或 ⋯ 菜单 → 共享。',b3b:'图标会用这个浏览器打开。',after:'好了吗？以后都从主屏幕图标打开。链接和二维码还是会在浏览器里打开。',
   dT:'安装到电脑',dS:'在 Chrome 地址栏右端点安装图标（或 ⋮ → "安装"）。'}
 };
 function ti(k){var s=(TI[L()]&&TI[L()][k]);if(s===undefined)s=TI.pt[k];return String(s===undefined?k:s).split('{app}').join(C.appName||C.app);}
@@ -515,7 +531,7 @@ function envKind(skipStore){
  if(hasApp())return 'installed';
  if(!skipStore&&storeFor())return 'store'; // Play 공개 뒤: 안드로이드는 Play 스토어로
  var u=navigator.userAgent||'';
- if(isIOS())return (isSafari()&&!INAPP.test(u))?'ios':'iosin';
+ if(isIOS())return iosKind(); // ios(사파리) · iosbr(크롬·엣지·파이어폭스 iOS) · iosin(앱 안)
  if(/Android/i.test(u)){if(INAPP.test(u))return 'inapp';return BIP?'chrome':'nosig';}
  return BIP?'chrome':'desk';
 }
@@ -530,10 +546,9 @@ function openInstall(from){
  if(BIP&&(k==='chrome'||k==='desk'||k==='nosig')){var ev=BIP;
   if(from==='chrome_return'){sheet('<h3>'+esc(ti('cT'))+'</h3><p class="dk-sub">'+esc(ti('cS'))+'</p><div class="dk-row"><button type="button" class="dk-p" data-go>'+esc(ti('barGo'))+'</button></div>',function(b,close){b.querySelector('[data-go]').onclick=function(){close();prompt1(ev);};});return;}
   prompt1(ev);return;}
- if(k==='ios'){iosGuide(from);return;}
+ if(IOSK[k]){iosGuide(from,k);return;}
  var h,copyBtn='<button type="button" class="dk-btn" data-copy style="width:100%;margin-top:8px">'+esc(ti('copy'))+'</button>';
- if(k==='iosin')h='<h3>'+esc(ti('iT'))+'</h3><p class="dk-sub">'+esc(ti('iS'))+'</p>'+copyBtn;
- else if(k==='desk')h='<h3>'+esc(ti('dT'))+'</h3><p class="dk-sub">'+esc(ti('dS'))+'</p>';
+ if(k==='desk')h='<h3>'+esc(ti('dT'))+'</h3><p class="dk-sub">'+esc(ti('dS'))+'</p>';
  else if(k==='chrome')h='<h3>'+esc(ti('cT'))+'</h3>'+menuSteps(); // 견본에서 신호 없이 chrome 을 고른 경우
  else h='<h3>'+esc(ti('aT'))+'</h3><p class="dk-sub">'+esc(ti('aS'))+'</p><div class="dk-row"><button type="button" class="dk-p" data-go>'+esc(ti('aGo'))+'</button></div>'+copyBtn+menuSteps();
  h+='<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>';
@@ -546,10 +561,11 @@ function prompt1(ev){try{ev.prompt();ev.userChoice.then(function(r){tr('install_
 /* 첫 화면 작은 띠: 설치 안 된 사람에게만, ✕ 면 3일 쉼 */
 function renderInstallBits(){
  var m=C.installMount;if(typeof m==='string')m=C.installMount=document.querySelector(m);
- var k=envKind(),hid=+(ls('ibar_hide')||0),show=k!=='installed'&&k!=='off'&&(Date.now()-hid>3*864e5||!!DKENV);
+ var k=envKind(),io=!!IOSK[k],hid=+(ls('ibar_hide')||0),show=k!=='installed'&&k!=='off'&&(Date.now()-hid>3*864e5||!!DKENV)
+  &&!(io&&!DKENV&&Date.now()-(+(ls('ios_seen')||0))<7*864e5); // 1.4.4: 아이폰 안내를 본 사람은 7일 쉼
  if(m){if(!show){m.innerHTML='';}else if(!m.firstChild){
   m.innerHTML='<div class="dk-ibar"><img alt="" src="'+esc(C.icon||'icons/icon-192.png')+'"><div><b></b><span></span></div><button type="button" class="dk-p" data-go></button><button type="button" class="dk-ix" aria-label="✕">✕</button></div>';
-  m.querySelector('b').textContent=ti('barT');m.querySelector('span').textContent=ti('barS');m.querySelector('[data-go]').textContent=ti('barGo');
+  m.querySelector('b').textContent=ti(io?'barTI':'barT');m.querySelector('span').textContent=ti('barS');m.querySelector('[data-go]').textContent=ti(io?'barGoI':'barGo'); // 아이폰: "홈 화면에 추가"
   m.querySelector('[data-go]').onclick=function(){openInstall('bar');};
   m.querySelector('.dk-ix').onclick=function(){ls('ibar_hide',String(Date.now()));m.innerHTML='';tr('install_bar_close',{});};
   tr('install_bar_shown',{kind:k});}}
@@ -562,6 +578,7 @@ function cssInst(){
  '.dk-ibar{display:flex;align-items:center;gap:10px;background:var(--surf,#fff);border:1px solid '+GB+';border-radius:16px;padding:9px 10px;margin:0 0 10px;box-shadow:var(--sh,0 6px 18px rgba(0,0,0,.08))}'+
  '.dk-ibar img{width:38px;height:38px;border-radius:10px;flex:none}.dk-ibar div{flex:1;min-width:0}.dk-ibar b{display:block;font-size:.9rem;color:'+T1+'}.dk-ibar span{display:block;font-size:.74rem;color:'+T2+'}'+
  '.dk-ibar .dk-p{flex:none;width:auto;padding:9px 14px;min-height:44px;border-radius:12px;font-size:.85rem}.dk-ix{background:none;border:none;color:'+T3+';font-size:1.05rem;min-width:44px;min-height:44px;cursor:pointer}'+
+ '.dk-ic2{gap:1px}.dk-ic2 svg{width:20px;height:20px}.dk-after{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:'+GT+';color:'+T1+';font-size:.82rem;line-height:1.45}'+
  '.dk-ict{font-size:1.7rem;font-weight:800;line-height:1;color:'+T1+'}.dk-ing h3{margin-bottom:6px}'+
  '.dk-l{display:flex;flex-direction:column;gap:16px}.dk-l-g{display:flex;flex-direction:column}'+
  '.dk-l-h{font-size:.72rem;font-weight:700;color:'+T2+';text-transform:uppercase;letter-spacing:.06em;margin:0 6px 6px}'+
@@ -584,7 +601,7 @@ function renderMais(){
  var m=MC.mount;if(!m)return;if(MC.layout==='box')return renderMaisBox(); // 옛 큰 상자 모양이 꼭 필요할 때만
  cssInst();
  var h='<div class="dk-m dk-l">',k=envKind();
- if(k!=='installed'&&k!=='off')h+=lgrp('',[lrow('📲',ti('inst'),ti('instSub'),'install')],'dk-l-inst');
+ if(k!=='installed'&&k!=='off'){var io=!!IOSK[k];h+=lgrp('',[lrow('📲',ti(io?'instI':'inst'),ti(io?'instSubI':'instSub'),'install')],'dk-l-inst');}
  var g1=[];if(MC.lang)g1.push(lrow('🌐',ti('lang'),'','lang',{val:LN[L()]}));
  if(MC.theme)g1.push(lrow('🌓',ti('theme'),'','theme',{val:MC.theme.value?MC.theme.value():''}));
  (MC.settings||[]).forEach(function(x,i){g1.push(lrow(x.icon||'⚙️',lab(x.label),x.sub?lab(x.sub):'','set'+i,{href:x.href}));});
@@ -638,7 +655,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.3',
+ version:'1.4.4',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
