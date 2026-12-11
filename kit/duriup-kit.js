@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.6 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.7 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -8,6 +8,7 @@
  *     1.4.4 [1208]: 아이폰 안내를 브라우저·판마다(사파리 26 은 ⋯→공유, 크롬·엣지·파이어폭스 iOS 는 그 자리, 앱 안만 "사파리로") · 아이폰 단추 "홈 화면에 추가" · 안내 끝 "아이콘으로 여세요" + 본 뒤 띠 7일 쉼 · 새 ?src 가 오면 src() 도 그 값
  *     1.4.5 [기획부 1210, Xapp 실기기]: kit 가 만드는 단추·칸의 속성 이름을 모두 data-dk-* 로(옛 data-go·data-x·data-copy·data-k·data-i·data-set·data-l·data-m-*) — 앱이 [data-go] 같은 흔한 이름을 잡아 설치 때 화면이 비던 충돌. 앱 쪽 설정·API 는 그대로
  *     1.4.6 [기획부·KIL 1210]: 안드로이드에서 설치 안내("설치 중" 창·크롬 메뉴 안내)에 "아이콘이 안 보이면 앱 목록에서" 한 줄 — 안드로이드 10 은 홈 화면에 아이콘이 저절로 안 생김
+ *     1.4.7 [KIL 1211]: 의견 보내기 창 닫기 단추를 맨 아래 한 곳(가로 전체폭, Mais apps 창과 같은 모양) · "Mais apps" 목록에서 유튜브 채널(id yt-*) 뺌 — "Nossos canais" 와 겹침. 광고 띠는 그대로
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
@@ -120,12 +121,13 @@ function rotate(){
 }
 function openApps(){
  tr('house_more_open',{});
+ var LS=ADS.filter(function(a){return !/^yt-/.test(a.id||'');}); // 유튜브 채널은 "Nossos canais" 에 있음 [KIL 1211, 1.4.7]
  var h='<h3>'+esc(t('moreTitle'))+'</h3><p class="dk-sub"></p><div class="dk-list">';
- ADS.forEach(function(a,i){h+='<a class="dk-item" data-dk-i="'+i+'" target="_blank" rel="noopener"><img alt="" loading="lazy"><div><b></b><span></span></div><em>'+esc(t('open'))+' ›</em></a>';});
+ LS.forEach(function(a,i){h+='<a class="dk-item" data-dk-i="'+i+'" target="_blank" rel="noopener"><img alt="" loading="lazy"><div><b></b><span></span></div><em>'+esc(t('open'))+' ›</em></a>';});
  h+='</div><div class="dk-row"><button type="button" class="dk-s" style="flex:1" data-dk-close>'+esc(t('close'))+'</button></div>';
  sheet(h,function(box){
   box.querySelectorAll('.dk-item').forEach(function(it){
-   var a=ADS[+it.getAttribute('data-dk-i')];it.href=adHref(a);
+   var a=LS[+it.getAttribute('data-dk-i')];it.href=adHref(a);
    var im=it.querySelector('img');if(a.icon)im.src=a.icon;else im.style.visibility='hidden';im.alt=a.name;
    it.querySelector('b').textContent=a.name;it.querySelector('span').textContent=line(a);
    it.onclick=function(){tr('house_ad_click',{ad_id:a.id,place:'more'});};
@@ -147,11 +149,12 @@ function mailHref(text){return C.email?'mailto:'+C.email+'?subject='+encodeURICo
 function openFeedback(from){
  tr('feedback_open',{from:from||''});
  var h='<h3>'+esc(t('fbTitle'))+'</h3><p class="dk-sub">'+esc(t('fbSub'))+'</p>';
- if(C.formUrl)h+='<textarea maxlength="2000" placeholder="'+esc(t('fbPh'))+'"></textarea><div class="dk-row"><button type="button" class="dk-s" data-dk-close>'+esc(t('close'))+'</button><button type="button" class="dk-p" data-dk-send>'+esc(t('fbSend'))+'</button></div><div class="dk-msg" aria-live="polite"></div>';
+ if(C.formUrl)h+='<textarea maxlength="2000" placeholder="'+esc(t('fbPh'))+'"></textarea><div class="dk-row"><button type="button" class="dk-p" data-dk-send>'+esc(t('fbSend'))+'</button></div><div class="dk-msg" aria-live="polite"></div>';
  var alt='';
  if(C.whatsapp)alt+='<a class="dk-s" data-dk-wa target="_blank" rel="noopener">'+esc(t('fbWa'))+'</a>';
  if(C.email)alt+='<a class="dk-s" data-dk-mail>'+esc(t('fbMail'))+'</a>';
- if(alt)h+=(C.formUrl?'<p class="dk-or">'+esc(t('fbOr'))+'</p>':'')+'<div class="dk-row" style="margin-top:6px">'+alt+(C.formUrl?'':'<button type="button" class="dk-s" data-dk-close>'+esc(t('close'))+'</button>')+'</div>';
+ if(alt)h+=(C.formUrl?'<p class="dk-or">'+esc(t('fbOr'))+'</p>':'')+'<div class="dk-row" style="margin-top:6px">'+alt+'</div>';
+ h+='<div class="dk-row"><button type="button" class="dk-s" style="flex:1" data-dk-close>'+esc(t('close'))+'</button></div>'; // 닫기는 맨 아래 한 곳 [KIL 1211, 1.4.7]
  sheet(h,function(box,close){
   var ta=box.querySelector('textarea'),msg=box.querySelector('.dk-msg');
   function cur(){return ta?ta.value.trim():'';}
@@ -658,7 +661,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.6',
+ version:'1.4.7',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
