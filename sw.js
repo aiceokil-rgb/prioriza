@@ -4,7 +4,7 @@
 // - 다른 주소(GA·광고 목록·글꼴 등)는 건드리지 않음
 // 1206 새 버전 알림: CACHE 이름은 빌드 때 scripts/fix-export.mjs 가 판마다 바꿈 → 판마다 sw.js 가 달라져 브라우저가 새 판을 알아챔.
 // 새 판은 바로 바꾸지 않고 기다림 → 화면 아래 띠 "지금 업데이트" 를 누르면 "skip" 메시지로 바꿈 [앱-원칙 3번, 기획부 1206].
-const CACHE = "pz-mxjarvgk";
+const CACHE = "pz-mxjocce3";
 const PAGES = ["/", "/hoje/", "/mais/", "/privacidade/"];
 
 self.addEventListener("install", (e) => {

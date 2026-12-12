@@ -2,34 +2,35 @@
 2:"/_next/static/chunks/3qfy96eoyh-ek.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-:HL["/_next/static/chunks/35l5cj9xafq1k.css","style"]
+:HL["/_next/static/chunks/1sjg203wz1_by.css","style"]
 :HL["https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css","style"]
-6:X
-a:X
-a:C
-b:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$Lc","p":"$@d","v":null,"s":"$6"}}]]
-7:[["children",{"s":"mais","h":96,"d":{"r":"$L8","p":"$@9","v":"$a","s":"$6"},"c":"$Qb"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/35l5cj9xafq1k.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"pt-BR","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem(\"prioriza:theme\")===\"dark\")document.documentElement.dataset.theme=\"dark\"}catch(e){}"}}],["$","script",null,{"defer":true,"src":"/kit/duriup-kit.js?v=9"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){function lg(){try{var l=localStorage.getItem(\"prioriza:lang\");if([\"pt\",\"es\",\"en\",\"ko\",\"zh\"].indexOf(l)>=0)return l}catch(e){}var n=(navigator.language||\"pt\").slice(0,2).toLowerCase();return [\"pt\",\"es\",\"en\",\"ko\",\"zh\"].indexOf(n)>=0?n:\"pt\"}var p=location.pathname;var tab=p.indexOf(\"/hoje\")===0?\"today\":p.indexOf(\"/mais\")===0?\"more\":\"board\";window.__pzTab=tab;var im=document.createElement(\"div\");im.id=\"dkInstall\";window.__pzInstallEl=im;document.addEventListener(\"DOMContentLoaded\",function(){try{DuriupKit.init({app:\"prioriza\",appName:\"Prioriza\",lang:lg,houseUrl:\"https://sortemax.duriup.com.br/house-ads.json\",email:\"contato@duriup.com.br\",storePrefix:\"pz_dk_\",stats:true,installMount:im,icon:\"/icons/icon-192.png\",appStart:\"src=pwa\",nav:{tab:tab,showTab:function(id){if(window.__pzShowTab)window.__pzShowTab(id)}}});window.__pzKitReady=true}catch(e){}})})()"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"if(\"serviceWorker\"in navigator)window.addEventListener(\"load\",function(){var sw=navigator.serviceWorker,had=!!sw.controller;function show(){window.__pzUpdate=true;window.dispatchEvent(new Event(\"pz-update\"))}sw.register(\"/sw.js\").then(function(r){if(r.waiting&&sw.controller)show();r.addEventListener(\"updatefound\",function(){var w=r.installing;if(w)w.addEventListener(\"statechange\",function(){if(w.state===\"installed\"&&sw.controller)show()})});function chk(){r.update().catch(function(){})}document.addEventListener(\"visibilitychange\",function(){if(document.visibilityState===\"visible\")chk()});setInterval(chk,18e5);window.__pzApplyUpdate=function(){window.__pzApplying=true;if(r.waiting)r.waiting.postMessage(\"skip\");else location.reload()}}).catch(function(){});sw.addEventListener(\"controllerchange\",function(){if(window.__pzApplying)location.reload();else if(had)show();had=true})})"}}],["$","link",null,{"rel":"stylesheet","href":"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"}]]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":"$Le","p":"$@f","v":null,"s":"$6"}},"a":"$@10","u":"$@11","b":"mRZSIfQep0WNTPP4fL53F"}
-12:"/_next/static/chunks/3_37389w6vp19.js"
-13:"/_next/static/chunks/33ci_zt9t6z1_.js"
-14:"/_next/static/chunks/0futtll4wp2lo.js"
-15:I[63141,["$2","$12","$13","$14"],"AppShell"]
-16:I[97367,["$2"],"OutletBoundary"]
-17:"$Sreact.suspense"
-19:"ViewportBoundary"
-1a:I[97367,["$2"],"$19"]
-1b:"MetadataBoundary"
-1c:I[97367,["$2"],"$1b"]
-1d:I[27201,["$2"],"IconMark"]
-8:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}]
-c:["$","$1","c",{"children":[["$","$L15",null,{"tab":"more"}],[["$","script","script-0",{"src":"/_next/static/chunks/3_37389w6vp19.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/33ci_zt9t6z1_.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0futtll4wp2lo.js","async":true}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}]
-e:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Mais · Prioriza"}],["$","meta","1",{"name":"description","content":"Organize o que precisa fazer e foque no mais importante. Grátis, sem cadastro."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","4",{"rel":"icon","href":"/logo/prioriza-symbol.svg"}],["$","link","5",{"rel":"apple-touch-icon","href":"/icons/apple-touch-icon.png"}],["$","$L1d","6",{}]]}]}],null]}],null]}]
-6:300
-18:null
-11:true
-6:C
-10:0
-9:"$undefined"
-5:"$undefined"
-f:"$undefined"
-d:"$undefined"
+7:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$Ld","p":"$@e","v":null,"s":"$7"}}]]
+8:[["children",{"s":"mais","h":96,"d":{"r":"$L9","p":"$@a","v":"$b","s":"$7"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1sjg203wz1_by.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"pt-BR","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(localStorage.getItem(\"prioriza:theme\")===\"dark\")document.documentElement.dataset.theme=\"dark\"}catch(e){}"}}],["$","script",null,{"defer":true,"src":"/kit/duriup-kit.js?v=9"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){function lg(){try{var l=localStorage.getItem(\"prioriza:lang\");if([\"pt\",\"es\",\"en\",\"ko\",\"zh\"].indexOf(l)>=0)return l}catch(e){}var n=(navigator.language||\"pt\").slice(0,2).toLowerCase();return [\"pt\",\"es\",\"en\",\"ko\",\"zh\"].indexOf(n)>=0?n:\"pt\"}var p=location.pathname;var tab=p.indexOf(\"/hoje\")===0?\"today\":p.indexOf(\"/mais\")===0?\"more\":\"board\";window.__pzTab=tab;var im=document.createElement(\"div\");im.id=\"dkInstall\";window.__pzInstallEl=im;document.addEventListener(\"DOMContentLoaded\",function(){try{var hs=history.state;if(hs&&hs.dkTab&&hs.dkTab!==tab)history.replaceState(Object.assign({},hs,{dkTab:tab}),\"\")}catch(e){}try{DuriupKit.init({app:\"prioriza\",appName:\"Prioriza\",lang:lg,houseUrl:\"https://sortemax.duriup.com.br/house-ads.json\",email:\"contato@duriup.com.br\",storePrefix:\"pz_dk_\",stats:true,installMount:im,icon:\"/icons/icon-192.png\",appStart:\"src=pwa\",nav:{tab:tab,showTab:function(id){if(window.__pzShowTab)window.__pzShowTab(id)}}});window.__pzKitReady=true}catch(e){}})})()"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"if(\"serviceWorker\"in navigator)window.addEventListener(\"load\",function(){var sw=navigator.serviceWorker,had=!!sw.controller;function show(){window.__pzUpdate=true;window.dispatchEvent(new Event(\"pz-update\"))}sw.register(\"/sw.js\").then(function(r){function ww(w){if(w)w.addEventListener(\"statechange\",function(){if(w.state===\"installed\"&&sw.controller)show()})}if(r.waiting&&sw.controller)show();ww(r.installing);r.addEventListener(\"updatefound\",function(){ww(r.installing)});function chk(){r.update().catch(function(){})}document.addEventListener(\"visibilitychange\",function(){if(document.visibilityState===\"visible\")chk()});setInterval(chk,18e5);window.__pzApplyUpdate=function(){window.__pzApplying=true;if(r.waiting)r.waiting.postMessage(\"skip\");else location.reload()}}).catch(function(){});sw.addEventListener(\"controllerchange\",function(){if(window.__pzApplying)location.reload();else if(had)show();had=true})})"}}],["$","link",null,{"rel":"stylesheet","href":"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"}]]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],"$L5"]}]}]],[]]}]}]]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":"$Lf","p":"$@10","v":null,"s":"$7"}},"a":"$@11","u":"$@12","b":"7aYZeXuKP6LHJYQJMwws4"}
+13:"/_next/static/chunks/3_37389w6vp19.js"
+14:"/_next/static/chunks/2tbpisluye820.js"
+15:"/_next/static/chunks/2brehh4kjblxv.js"
+16:I[63141,["$2","$13","$14","$15"],"AppShell"]
+17:I[97367,["$2"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[97367,["$2"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:I[27201,["$2"],"IconMark"]
+5:["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]
+9:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}]
+d:["$","$1","c",{"children":[["$","$L16",null,{"tab":"more"}],[["$","script","script-0",{"src":"/_next/static/chunks/3_37389w6vp19.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2tbpisluye820.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/2brehh4kjblxv.js","async":true}]],["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]]}]
+f:["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Mais · Prioriza"}],["$","meta","1",{"name":"description","content":"Organize o que precisa fazer e foque no mais importante. Grátis, sem cadastro."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","4",{"rel":"icon","href":"/logo/prioriza-symbol.svg"}],["$","link","5",{"rel":"apple-touch-icon","href":"/icons/apple-touch-icon.png"}],["$","$L1e","6",{}]]}]}],null]}],null]}]
+19:null
+12:true
+7:300
+7:C
+11:0
+a:"$undefined"
+10:"$undefined"
+e:"$undefined"
+6:"$undefined"
