@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.8 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.9 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -10,6 +10,8 @@
  *     1.4.6 [기획부·KIL 1210]: 안드로이드에서 설치 안내("설치 중" 창·크롬 메뉴 안내)에 "아이콘이 안 보이면 앱 목록에서" 한 줄 — 안드로이드 10 은 홈 화면에 아이콘이 저절로 안 생김
  *     1.4.7 [KIL 1211]: 의견 보내기 창 닫기 단추를 맨 아래 한 곳(가로 전체폭, Mais apps 창과 같은 모양) · "Mais apps" 목록에서 유튜브 채널(id yt-*) 뺌 — "Nossos canais" 와 겹침. 광고 띠는 그대로
  *     1.4.8 [기획부 1212, OrcaPix 아이폰 QR 시험]: 앱 안 브라우저(QR 읽기 앱·인스타 등) — 복사가 막히면 "복사했어요" 대신 글 상자(길게 눌러 복사) · kit 의 새 창 링크(다른 앱·채널·초대 WhatsApp)는 앱 안이면 같은 탭으로 · 아이폰 17 이상 앱 안 설치 안내에 "사파리로 열기"(x-safari-) 단추
+ *     1.4.9 [KIL 1213]: 더 보기 '이 앱' — 언어 창은 kit 가 그림(언어만, 고르면 바로 적용·닫힘, SorteMax 방식) `lang:{set:fn}` · 테마 줄 = 그 자리 켜고 끄기 스위치(창 없음, Prioriza 방식) `theme:{get:fn,set:fn}` · 도움말 '사용법' 줄 + 넘겨 보기 화면(큰 그림 + 짧은 글) `howto:{steps:[…]}`. 옛 `onClick`·`guide` 도 그대로 됨
+ *            + 머리줄 단추 `mountHead({mount,help})` = (?) 도움말 · 테마(☀️/🌙 두 가지, 시스템 없음) · 🌐 언어 — 모든 앱 같은 모양 [KIL 1213]
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
@@ -517,6 +519,12 @@ var TI={
   iT:'用 Safari 打开来添加',iS:'这个链接是在别的应用（Instagram、Facebook、扫码应用等）里打开的，不能添加到主屏幕。点 ⋯ 或指南针，选"在 Safari 中打开"；或复制网址粘贴到 Safari。',copiedI:'网址已复制！粘贴到 Safari 里。',barTI:'把 {app} 放到主屏幕',barGoI:'添加',instI:'添加到主屏幕',instSubI:'会有图标，像应用一样打开',gT:'添加到主屏幕',gS:'iPhone 没有安装按钮：在 Safari 里点 3 下就好。',gSb:'iPhone 没有安装按钮：在这个浏览器里点 3 下就好。',g1:'点 ⋯，再点"共享"',g1b:'如果栏上已经有共享按钮 ⬆︎，直接点它。',g1o:'点共享 ⬆︎',g1ob:'方框加箭头，在 Safari 底部或顶部。',g2:'选"添加到主屏幕"',g2b:'看不到就把列表往下滑。',g3:'保持"作为网页 App 打开"开启，点"添加"',g3o:'点"添加"',g3b:'主屏幕上会出现图标。',b1:'点共享 ⬆︎',b1b:'在地址栏（上方），或 ⋯ 菜单 → 共享。',b3b:'图标会用这个浏览器打开。',after:'好了吗？以后都从主屏幕图标打开。链接和二维码还是会在浏览器里打开。',
   dT:'安装到电脑',dS:'在 Chrome 地址栏右端点安装图标（或 ⋮ → "安装"）。'}
 };
+// 1.4.9 문구: 테마 스위치 · 사용법
+Object.assign(TI.pt,{dark:'Tema escuro',howto:'Como usar',hwSub:'Passo a passo com imagens',hwNext:'Próximo',hwPrev:'Voltar',hwDone:'Entendi'});
+Object.assign(TI.es,{dark:'Tema oscuro',howto:'Cómo usar',hwSub:'Paso a paso con imágenes',hwNext:'Siguiente',hwPrev:'Atrás',hwDone:'Entendido'});
+Object.assign(TI.en,{dark:'Dark theme',howto:'How to use',hwSub:'Step by step with pictures',hwNext:'Next',hwPrev:'Back',hwDone:'Got it'});
+Object.assign(TI.ko,{dark:'어두운 화면',howto:'사용법',hwSub:'그림으로 한 단계씩',hwNext:'다음',hwPrev:'이전',hwDone:'알겠어요'});
+Object.assign(TI.zh,{dark:'深色模式',howto:'使用方法',hwSub:'看图一步一步来',hwNext:'下一步',hwPrev:'上一步',hwDone:'知道了'});
 // 1.4.8 문구: 복사 글 상자 · 사파리로 열기
 Object.assign(TI.pt,{cpT:'Copie aqui',cpS:'Este navegador não deixou copiar. Toque e segure no texto abaixo e escolha "Copiar".',sf:'Abrir no Safari'});
 Object.assign(TI.es,{cpT:'Copia aquí',cpS:'Este navegador no dejó copiar. Mantén pulsado el texto de abajo y elige "Copiar".',sf:'Abrir en Safari'});
@@ -618,7 +626,24 @@ function cssInst(){
  '.dk-l-r .dk-l-v{margin-left:auto;color:'+T2+';font-size:.8rem;white-space:nowrap}.dk-l-r .dk-l-go{margin-left:auto;color:'+T3+';font-size:1.1rem}'+
  '.dk-l-inst .dk-l-box{border:none;background:linear-gradient(135deg,'+G+',var(--green2,#008549))}.dk-l-inst .dk-l-r{color:#fff}.dk-l-inst .dk-l-r small{color:rgba(255,255,255,.85)}.dk-l-inst .dk-m-ic{background:rgba(255,255,255,.2)}.dk-l-inst .dk-l-go{color:#fff}'+
  '.dk-l-foot{text-align:center;font-size:.76rem;color:'+T2+'}.dk-l-foot a{color:'+T2+';display:inline-flex;align-items:center;min-height:44px;padding:0 6px}'+
- '.dk-sh .dk-m{margin-top:2px}.dk-sh .dk-m-box{border:none;padding:0;background:none}';
+ '.dk-sh .dk-m{margin-top:2px}.dk-sh .dk-m-box{border:none;padding:0;background:none}'+
+ /* 1.4.9 머리줄 단추(SorteMax .icon-btn 모양) */
+ '.dk-hd{display:inline-flex;align-items:center;gap:6px;flex:none}.dk-hb{min-width:40px;height:40px;padding:0 10px;border-radius:14px;background:'+S2+';border:1px solid '+BD+';color:'+T1+';font:inherit;font-size:.8rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap}.dk-hb:active{transform:scale(.94)}.dk-hb-q{font-size:1rem;font-weight:800}'+
+ /* 1.4.9 언어 창(SorteMax 방식) */
+ '.dk-lg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.dk-lg button{min-height:52px;border-radius:14px;background:'+S2+';border:1.5px solid '+BD+';color:'+T1+';font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}'+
+ '.dk-lg button.on{border-color:'+G+';background:'+GT+';color:'+G+'}'+
+ /* 테마 스위치(Prioriza 방식) */
+ '.dk-sw{position:relative;flex:none;width:44px;height:26px;margin-left:auto;border-radius:99px;background:var(--bd2,rgba(127,127,127,.38));transition:background .2s}.dk-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}'+
+ '.dk-l-r[aria-checked=true] .dk-sw{background:'+G+'}.dk-l-r[aria-checked=true] .dk-sw i{left:21px}'+
+ /* 사용법 넘겨 보기 */
+ '.dk-hw{display:flex;flex-direction:column;max-height:calc(100vh - 40px)}.dk-hw-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dk-hw-hd h3{flex:1;margin:0}.dk-hw-n{color:'+T2+';font-size:.82rem;font-weight:600}'+
+ '.dk-hw-x{background:none;border:none;color:'+T2+';font-size:1.5rem;min-width:44px;min-height:44px;cursor:pointer}'+
+ '.dk-hw-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;flex:1;min-height:0}.dk-hw-tr::-webkit-scrollbar{display:none}'+
+ '.dk-hw-s{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0}'+
+ '.dk-hw-s img{display:block;width:auto;max-width:100%;max-height:52vh;border-radius:16px;border:1px solid '+BD+';box-shadow:0 4px 16px rgba(0,0,0,.12);background:'+S2+'}'+
+ '.dk-hw-s b{display:block;font-size:1.08rem;margin:14px 0 4px}.dk-hw-s p{margin:0;color:'+T2+';font-size:.92rem;line-height:1.5;max-width:340px}'+
+ '.dk-hw-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 10px}.dk-hw-dots i{width:7px;height:7px;border-radius:99px;background:'+BD+';transition:all .2s}.dk-hw-dots i.on{width:20px;background:'+G+'}'+
+ '.dk-hw-ft{display:flex;gap:8px}.dk-hw-ft .dk-btn{flex:1;font-size:.9rem}.dk-hw-ft .dk-p{flex:2}';
  document.head.appendChild(s);
 }
 /* 더 보기 = 줄 목록. 칸 순서 고정: 설치 · 이 앱(언어·테마·자리 A) · 내 자료(자리 B) · 도움말 · 알리기 · Duriup · (자리 C) · 바닥 */
@@ -632,11 +657,11 @@ function renderMais(){
  var h='<div class="dk-m dk-l">',k=envKind();
  if(k!=='installed'&&k!=='off'){var io=!!IOSK[k];h+=lgrp('',[lrow('📲',ti(io?'instI':'inst'),ti(io?'instSubI':'instSub'),'install')],'dk-l-inst');}
  var g1=[];if(MC.lang)g1.push(lrow('🌐',ti('lang'),'','lang',{val:LN[L()]}));
- if(MC.theme)g1.push(lrow('🌓',ti('theme'),'','theme',{val:MC.theme.value?MC.theme.value():''}));
+ if(MC.theme&&MC.theme.set)g1.push(swRow());else if(MC.theme)g1.push(lrow('🌓',ti('theme'),'','theme',{val:MC.theme.value?MC.theme.value():''}));
  (MC.settings||[]).forEach(function(x,i){g1.push(lrow(x.icon||'⚙️',lab(x.label),x.sub?lab(x.sub):'','set'+i,{href:x.href}));});
  h+=lgrp(ti('gThis'),g1);
  if(MC.data){var d=[];if(MC.data.backup)d.push(lrow('💾',ti('bk'),'','bk'));if(MC.data.restore)d.push(lrow('📥',ti('bkIn'),'','bkIn'));if(MC.data.wipe)d.push(lrow('🗑️',ti('wipe'),'','wipe'));h+=lgrp(ti('gData'),d);}
- var g3=[];if(MC.guide)g3.push(lrow('🧭',ti('guide'),'','guide'));
+ var g3=[];if(hwSteps().length)g3.push(lrow('🧭',ti('howto'),ti('hwSub'),'howto'));else if(MC.guide)g3.push(lrow('🧭',ti('guide'),'','guide'));
  if(MC.aboutUrl)g3.push(lrow('ℹ️',ti('about'),ti('aboutSub'),'about',{href:MC.aboutUrl,ext:true}));
  g3.push(lrow('💬',t('fb'),ti('fbSub'),'fb'));if(C.email)g3.push(lrow('✉️',ti('ct'),C.email,'ct'));
  h+=lgrp(ti('gHelp'),g3);
@@ -652,11 +677,59 @@ function renderMais(){
   if(a==='about')return;if(a.indexOf('set')===0){var x=MC.settings[+a.slice(3)];if(x&&x.onClick){e.preventDefault();x.onClick();}return;}
   e.preventDefault();maisAct(a);});});
 }
+/* 1.4.9 [KIL 1213] 언어 창 = 언어만(SorteMax 언어 설정 방식). 앱은 lang:{set:function(코드){…}} 만 넘긴다 */
+var FLAG={pt:'🇧🇷',es:'🇪🇸',en:'🇺🇸',ko:'🇰🇷',zh:'🇨🇳'};
+function openLang(){
+ var o=MC.lang||{};if(!o.set){if(o.onClick)o.onClick();return;}
+ var ls=o.langs||['pt','es','en','ko','zh'],cur=L();
+ sheet('<h3>'+esc(ti('lang'))+'</h3><div class="dk-lg">'+ls.map(function(c){return '<button type="button" data-dk-lg="'+c+'"'+(c===cur?' class="on" aria-current="true"':'')+'><span aria-hidden="true">'+(FLAG[c]||'')+'</span>'+esc(LN[c]||c)+'</button>';}).join('')+'</div>',
+  function(b,close){b.querySelectorAll('[data-dk-lg]').forEach(function(x){x.onclick=function(){var c=x.getAttribute('data-dk-lg');close();if(c!==cur){o.set(c);tr('lang_switch',{lang:c,place:'mais'});}window.DuriupKit.relang();};});});
+}
+/* 테마 = 그 자리 켜고 끄기(Prioriza 화면 테마 방식, 창 없음). 앱은 theme:{get:fn→'dark'|'light', set:fn('dark'|'light')} */
+function isDark(){var o=MC.theme||{};var v=o.get?o.get():'';if(v==='dark'||v===true)return true;if(v==='light'||v===false)return false;return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
+function swRow(){var on=isDark();return '<button type="button" class="dk-l-r" role="switch" aria-checked="'+on+'" data-dk-l="theme"><span class="dk-m-ic">🌙</span><span><strong>'+esc(ti('dark'))+'</strong></span><span class="dk-sw" aria-hidden="true"><i></i></span></button>';}
+function toggleTheme(place){var o=MC.theme;var to=isDark()?'light':'dark';o.set(to);tr('theme_switch',{theme:to,place:place||'mais'});themeSync();}
+/* 테마가 바뀌면 더 보기 스위치·머리 단추 표시를 맞춤(앱이 다른 곳에서 바꿨을 때도 DuriupKit.themeSync()) */
+function themeSync(){var d=isDark();var r=MC.mount&&MC.mount.querySelector&&MC.mount.querySelector('[data-dk-l=theme]');if(r)r.setAttribute('aria-checked',String(d));
+ var h=HC.mount&&HC.mount.querySelector&&HC.mount.querySelector('[data-dk-h=theme]');if(h){h.setAttribute('aria-pressed',String(d));h.textContent=d?'🌙':'☀️';}}
+/* 머리줄 단추(SorteMax 모양) = (?) 도움말 · 테마 · 🌐 언어 [KIL 1213]. 앱은 머리줄 오른쪽에 빈 칸을 두고 mountHead({mount:'#dkHead', help:fn}) */
+var HC={};
+function mountHead(o){HC=o||{};HC.mount=typeof HC.mount==='string'?document.querySelector(HC.mount):HC.mount;renderHead();}
+function headHelp(){if(HC.help)return HC.help;if(hwSteps().length)return function(){openHowto(0);};return MC.guide||null;}
+function renderHead(){var m=HC.mount;if(!m)return;cssInst();
+ var help=headHelp(),th=MC.theme&&MC.theme.set,lg=MC.lang,h='';
+ if(help)h+='<button type="button" class="dk-hb dk-hb-q" data-dk-h="help" aria-label="'+esc(ti('howto'))+'" title="'+esc(ti('howto'))+'">?</button>';
+ if(th){var d=isDark();h+='<button type="button" class="dk-hb" data-dk-h="theme" aria-pressed="'+d+'" aria-label="'+esc(ti('dark'))+'" title="'+esc(ti('dark'))+'">'+(d?'🌙':'☀️')+'</button>';}
+ if(lg)h+='<button type="button" class="dk-hb" data-dk-h="lang" aria-label="'+esc(ti('lang'))+'" title="'+esc(ti('lang'))+'">🌐 <span>'+esc(L()==='zh'?'中文':L().toUpperCase())+'</span></button>';
+ m.classList.add('dk-hd');m.innerHTML=h;
+ m.querySelectorAll('[data-dk-h]').forEach(function(b){b.onclick=function(){var a=b.getAttribute('data-dk-h');tr('head_btn',{btn:a});
+  if(a==='help'){var f=headHelp();if(f)f();}else if(a==='theme')toggleTheme('head');else if(a==='lang')openLang();};});}
+/* 사용법 = 넘겨 보기(단계마다 큰 그림 + 짧은 글). 앱은 howto:{steps:[{img:'주소'|{pt:…}, t:{pt:…}, d:{pt:…}}]} — 내용은 앱마다 */
+function hwSteps(){var h=MC.howto;return (h&&h.steps)||[];}
+function openHowto(start){
+ var st=hwSteps();if(!st.length){if(MC.guide)MC.guide();return;}
+ var n=st.length,i=Math.max(0,Math.min(n-1,start||0));
+ var h='<div class="dk-hw"><div class="dk-hw-hd"><h3>'+esc(MC.howto.title?lab(MC.howto.title):ti('howto'))+'</h3><span class="dk-hw-n"></span><button type="button" class="dk-hw-x" data-dk-close aria-label="'+esc(t('close'))+'">×</button></div><div class="dk-hw-tr">'+
+  st.map(function(x,k){var im=lab(x.img);return '<div class="dk-hw-s">'+(im?'<img src="'+esc(im)+'" alt=""'+(k>1?' loading="lazy"':'')+'>':'')+'<b>'+esc(lab(x.t))+'</b>'+(x.d?'<p>'+esc(lab(x.d))+'</p>':'')+'</div>';}).join('')+
+  '</div><div class="dk-hw-dots">'+st.map(function(){return '<i></i>';}).join('')+'</div><div class="dk-hw-ft"><button type="button" class="dk-btn" data-dk-hw-p>'+esc(ti('hwPrev'))+'</button><button type="button" class="dk-p" data-dk-hw-n></button></div></div>';
+ tr('howto_open',{});
+ sheet(h,function(b,close){var tr_=b.querySelector('.dk-hw-tr'),dots=b.querySelectorAll('.dk-hw-dots i'),pv=b.querySelector('[data-dk-hw-p]'),nx=b.querySelector('[data-dk-hw-n]'),cnt=b.querySelector('.dk-hw-n');
+  b.style.maxHeight='calc(100vh - 24px)';
+  function show(k){i=k;dots.forEach(function(d,j){d.classList.toggle('on',j===i);});cnt.textContent=(i+1)+' / '+n;pv.style.visibility=i?'visible':'hidden';nx.textContent=i===n-1?ti('hwDone'):ti('hwNext')+' →';}
+  function go(k){tr_.scrollTo({left:k*tr_.clientWidth+k*12,behavior:'smooth'});show(k);}
+  var tmr;tr_.addEventListener('scroll',function(){clearTimeout(tmr);tmr=setTimeout(function(){var k=Math.round(tr_.scrollLeft/(tr_.clientWidth+12));if(k!==i)show(k);},80);});
+  pv.onclick=function(){if(i>0)go(i-1);};
+  nx.onclick=function(){if(i<n-1)go(i+1);else{tr('howto_done',{});close();}};
+  dots.forEach(function(d,j){d.onclick=function(){go(j);};});
+  show(i);if(i)setTimeout(function(){tr_.scrollLeft=i*(tr_.clientWidth+12);},0);});
+}
 function boxSheet(inner){return sheet('<div class="dk-m">'+inner+'</div><div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>',function(b){bindMais(b);});}
 function maisAct(a){
  if(a==='install')return openInstall('mais');
- if(a==='lang'&&MC.lang&&MC.lang.onClick)return MC.lang.onClick();
+ if(a==='lang'&&MC.lang)return openLang();
+ if(a==='theme'&&MC.theme&&MC.theme.set)return toggleTheme();
  if(a==='theme'&&MC.theme&&MC.theme.onClick)return MC.theme.onClick();
+ if(a==='howto')return openHowto(0);
  if(a==='bk')return MC.data.backup();if(a==='bkIn')return MC.data.restore();if(a==='wipe')return MC.data.wipe();
  if(a==='guide')return MC.guide();
  if(a==='fb')return openFeedback('mais');
@@ -684,7 +757,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.8',
+ version:'1.4.9',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
@@ -699,9 +772,9 @@ window.DuriupKit={
    if(x.hasAttribute('data-dk-feedback'))openFeedback('link');else if(x.hasAttribute('data-dk-install'))openInstall('link');else openApps();
   });
  },
- relang:function(){renderStrip();renderFbButton();renderMais();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
+ relang:function(){renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
  mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
- isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
+ isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,mountHead:mountHead,themeSync:themeSync,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
 };
 })();
