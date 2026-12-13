@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.7 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.8 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -9,6 +9,7 @@
  *     1.4.5 [기획부 1210, Xapp 실기기]: kit 가 만드는 단추·칸의 속성 이름을 모두 data-dk-* 로(옛 data-go·data-x·data-copy·data-k·data-i·data-set·data-l·data-m-*) — 앱이 [data-go] 같은 흔한 이름을 잡아 설치 때 화면이 비던 충돌. 앱 쪽 설정·API 는 그대로
  *     1.4.6 [기획부·KIL 1210]: 안드로이드에서 설치 안내("설치 중" 창·크롬 메뉴 안내)에 "아이콘이 안 보이면 앱 목록에서" 한 줄 — 안드로이드 10 은 홈 화면에 아이콘이 저절로 안 생김
  *     1.4.7 [KIL 1211]: 의견 보내기 창 닫기 단추를 맨 아래 한 곳(가로 전체폭, Mais apps 창과 같은 모양) · "Mais apps" 목록에서 유튜브 채널(id yt-*) 뺌 — "Nossos canais" 와 겹침. 광고 띠는 그대로
+ *     1.4.8 [기획부 1212, OrcaPix 아이폰 QR 시험]: 앱 안 브라우저(QR 읽기 앱·인스타 등) — 복사가 막히면 "복사했어요" 대신 글 상자(길게 눌러 복사) · kit 의 새 창 링크(다른 앱·채널·초대 WhatsApp)는 앱 안이면 같은 탭으로 · 아이폰 17 이상 앱 안 설치 안내에 "사파리로 열기"(x-safari-) 단추
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
@@ -197,7 +198,8 @@ function iosGuide(from,k){
  tr('ios_guide_open',{from:from||'',kind:k});ls('ios_seen',String(Date.now())); // 안내를 본 사람은 첫 화면 띠 7일 쉼
  var fin='<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-p" data-dk-close style="width:100%">'+esc(t('ok'))+'</button></div>';
  if(k==='iosin'){
-  sheet('<h3>'+esc(ti('iT'))+'</h3><p class="dk-sub">'+esc(ti('iS'))+'</p><button type="button" class="dk-btn" data-dk-copy style="width:100%;margin-top:8px">'+esc(ti('copy'))+'</button>'+
+  var sf=iosMajor()>=17?'<a class="dk-p" data-dk-safari href="'+esc('x-safari-'+cleanUrl())+'" style="display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin-top:8px;text-decoration:none">'+esc(ti('sf'))+'</a>':''; // 1.4.8: iOS 17+ 는 x-safari-https:// 로 사파리가 바로 열림
+  sheet('<h3>'+esc(ti('iT'))+'</h3><p class="dk-sub">'+esc(ti('iS'))+'</p>'+sf+'<button type="button" class="dk-btn" data-dk-copy style="width:100%;margin-top:8px">'+esc(ti('copy'))+'</button>'+
    '<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>',function(b){
    var c=b.querySelector('[data-dk-copy]');if(c)c.onclick=function(){copyT(cleanUrl(),function(){mtoast(ti('copiedI'),true);});tr('install_copy',{kind:k});};});
   renderInstallBits();return;}
@@ -250,9 +252,24 @@ function lab(x){return typeof x==='string'?x:(x&&(x[L()]||x.pt))||'';}
 function mtoast(m,long){if(MC.toast){try{MC.toast(m,long);return;}catch(e){}}
  var x=document.getElementById('dk-toast');if(!x){x=document.createElement('div');x.id='dk-toast';x.className='dk-m-toast';document.body.appendChild(x);}
  x.textContent=m;x.classList.add('on');clearTimeout(mtoast._t);mtoast._t=setTimeout(function(){x.classList.remove('on');},long?3500:1900);}
+// 1.4.8 [기획부 1212]: 복사 = clipboard → 아이폰도 되는 선택 복사 → 둘 다 막히면(앱 안 브라우저) "복사했어요" 없이 글 상자(길게 눌러 복사)
 function copyT(txt,done){var ok=function(){done&&done();};
- var fb=function(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);ok();};
+ var fb=function(){var ta=document.createElement('textarea'),r=false;ta.value=txt;ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';ta.contentEditable='true';ta.readOnly=false;document.body.appendChild(ta);ta.focus();
+  try{var rg=document.createRange();rg.selectNodeContents(ta);var sl=getSelection();sl.removeAllRanges();sl.addRange(rg);}catch(e){}
+  try{ta.setSelectionRange(0,txt.length);r=document.execCommand('copy');}catch(e){r=false;}document.body.removeChild(ta);
+  if(r)ok();else{tr('copy_box',{});copyBox(txt);}};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok).catch(fb);else fb();}
+function copyBox(txt){sheet('<h3>'+esc(ti('cpT'))+'</h3><p class="dk-sub">'+esc(ti('cpS'))+'</p><textarea data-dk-cpybox readonly rows="4" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;resize:none">'+esc(txt)+'</textarea>'+
+ '<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>',function(b){var ta=b.querySelector('textarea');setTimeout(function(){try{ta.focus();ta.setSelectionRange(0,txt.length);}catch(e){}},200);});}
+// 1.4.8: 앱 안 브라우저(아이폰 QR 앱·인스타 등 WKWebView, 안드로이드 wv) — 새 창이 안 열림. 홈 화면 앱·사파리·크롬은 아님
+function inApp(){if(DKENV)return DKENV==='inapp'||DKENV==='iosin';try{if(standalone())return false;}catch(e){}
+ var u=navigator.userAgent||'';if(isIOS())return iosKind()==='iosin';return /Android/i.test(u)&&INAPP.test(u);}
+function iosMajor(){var m=/OS (\d+)_/.exec(navigator.userAgent||'');return m?+m[1]:0;}
+function inAppLinks(){ // kit 가 만든 새 창 링크(다른 앱·채널·초대 WhatsApp·소개)만 같은 탭으로. 앱이 먼저 막았으면(defaultPrevented) 손대지 않음
+ document.addEventListener('click',function(e){if(e.defaultPrevented||!inApp())return;
+  var a=e.target.closest&&e.target.closest('a[target=_blank]');if(!a||!a.closest('.dk-ov,.dk-strip,.dk-m,.dk-l,.dk-ibar'))return;
+  var h=a.getAttribute('href')||'';if(!/^(https?:|mailto:|tel:)/.test(h))return;
+  e.preventDefault();tr('inapp_same_tab',{});location.href=a.href;});}
 function shareTxt(){var s=MC.shareText;return typeof s==='function'?String(s(L())||''):(s?lab(s):'');}
 function notified(){if(!MC.notifyKey)return ls('notify')==='1';try{return !!localStorage.getItem(MC.notifyKey);}catch(e){return false;}}
 function setNotified(){if(!MC.notifyKey)ls('notify','1');else try{localStorage.setItem(MC.notifyKey,'1');}catch(e){}}
@@ -500,6 +517,12 @@ var TI={
   iT:'用 Safari 打开来添加',iS:'这个链接是在别的应用（Instagram、Facebook、扫码应用等）里打开的，不能添加到主屏幕。点 ⋯ 或指南针，选"在 Safari 中打开"；或复制网址粘贴到 Safari。',copiedI:'网址已复制！粘贴到 Safari 里。',barTI:'把 {app} 放到主屏幕',barGoI:'添加',instI:'添加到主屏幕',instSubI:'会有图标，像应用一样打开',gT:'添加到主屏幕',gS:'iPhone 没有安装按钮：在 Safari 里点 3 下就好。',gSb:'iPhone 没有安装按钮：在这个浏览器里点 3 下就好。',g1:'点 ⋯，再点"共享"',g1b:'如果栏上已经有共享按钮 ⬆︎，直接点它。',g1o:'点共享 ⬆︎',g1ob:'方框加箭头，在 Safari 底部或顶部。',g2:'选"添加到主屏幕"',g2b:'看不到就把列表往下滑。',g3:'保持"作为网页 App 打开"开启，点"添加"',g3o:'点"添加"',g3b:'主屏幕上会出现图标。',b1:'点共享 ⬆︎',b1b:'在地址栏（上方），或 ⋯ 菜单 → 共享。',b3b:'图标会用这个浏览器打开。',after:'好了吗？以后都从主屏幕图标打开。链接和二维码还是会在浏览器里打开。',
   dT:'安装到电脑',dS:'在 Chrome 地址栏右端点安装图标（或 ⋮ → "安装"）。'}
 };
+// 1.4.8 문구: 복사 글 상자 · 사파리로 열기
+Object.assign(TI.pt,{cpT:'Copie aqui',cpS:'Este navegador não deixou copiar. Toque e segure no texto abaixo e escolha "Copiar".',sf:'Abrir no Safari'});
+Object.assign(TI.es,{cpT:'Copia aquí',cpS:'Este navegador no dejó copiar. Mantén pulsado el texto de abajo y elige "Copiar".',sf:'Abrir en Safari'});
+Object.assign(TI.en,{cpT:'Copy it here',cpS:'This browser didn’t allow copying. Touch and hold the text below and choose "Copy".',sf:'Open in Safari'});
+Object.assign(TI.ko,{cpT:'여기서 복사하세요',cpS:'이 브라우저가 복사를 막았어요. 아래 글을 길게 눌러 "복사"를 고르세요.',sf:'Safari로 열기'});
+Object.assign(TI.zh,{cpT:'在这里复制',cpS:'这个浏览器不允许复制。请长按下面的文字，选择"复制"。',sf:'在 Safari 中打开'});
 function ti(k){var s=(TI[L()]&&TI[L()][k]);if(s===undefined)s=TI.pt[k];return String(s===undefined?k:s).split('{app}').join(C.appName||C.app);}
 var BIP=null;
 /* 1.4.1 "이 폰에 앱이 있다" 표시 [SorteMax 1207 KIL 휴대폰 실측 → kit 한 곳으로, 기획부 1208]
@@ -661,14 +684,14 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.7',
+ version:'1.4.8',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
   if(typeof C.fbMount==='string')C.fbMount=document.querySelector(C.fbMount);
   if(C.stats)stats(typeof C.stats==='object'?C.stats:{app:C.app});
   if(C.nav!==false)navInit(typeof C.nav==='object'?C.nav:{});
-  css();cssInst();loadAds();renderFbButton();appCheck();if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
+  css();cssInst();loadAds();renderFbButton();appCheck();if(!inAppLinks.on){inAppLinks.on=true;inAppLinks();}if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
    var x=e.target.closest&&e.target.closest('[data-dk-feedback],[data-dk-install],[data-dk-apps]');if(!x)return;
@@ -679,6 +702,6 @@ window.DuriupKit={
  relang:function(){renderStrip();renderFbButton();renderMais();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
  mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
- isIOS:isIOS,isStandalone:standalone,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
+ isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
 };
 })();
