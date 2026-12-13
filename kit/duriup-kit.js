@@ -692,8 +692,9 @@ function inkFix(){try{var W={r:255,g:255,b:255},D={r:13,g:23,b:18};
   if(!cs.length)return;
   var w=Math.min.apply(null,cs.map(function(c){return _cr(W,c);})),d=Math.min.apply(null,cs.map(function(c){return _cr(D,c);}));
   var dk=d>w;e.classList.toggle('dk-ink-d',dk);
-  if(Math.max(w,d)<4.5&&cs.length>1){var ink=dk?D:W,best=cs[0];cs.forEach(function(c){if(_cr(ink,c)>_cr(ink,best))best=c;}); // 그라데이션 어느 쪽도 4.5 못 넘으면 대비 좋은 끝 색 하나로
-   e.style.background='rgb('+best.r+','+best.g+','+best.b+')';e.dataset.dkInkBg='1';}});}catch(x){}}
+  if(Math.max(w,d)<4.5){var ink=dk?D:W,best=cs[0];cs.forEach(function(c){if(_cr(ink,c)>_cr(ink,best))best=c;}); // 어느 쪽도 4.5 못 넘으면: 대비 좋은 끝 색 하나로, 그래도 모자라면 그 색을 조금씩 짙게(흰 글)·옅게(짙은 글)
+   var c={r:best.r,g:best.g,b:best.b};for(var i=0;i<20&&_cr(ink,c)<4.6;i++){c=dk?{r:c.r+(255-c.r)*.08,g:c.g+(255-c.g)*.08,b:c.b+(255-c.b)*.08}:{r:c.r*.94,g:c.g*.94,b:c.b*.94};}
+   e.style.background='rgb('+Math.round(c.r)+','+Math.round(c.g)+','+Math.round(c.b)+')';e.dataset.dkInkBg='1';}});}catch(x){}}
 var _inkT=0;function inkSoon(){if(_inkT)return;_inkT=setTimeout(function(){_inkT=0;inkFix();},60);}
 function inkWatch(){if(inkWatch.on||!window.MutationObserver)return;inkWatch.on=1;
  new MutationObserver(inkSoon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
