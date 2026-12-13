@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.9 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.10 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -12,6 +12,7 @@
  *     1.4.8 [기획부 1212, OrcaPix 아이폰 QR 시험]: 앱 안 브라우저(QR 읽기 앱·인스타 등) — 복사가 막히면 "복사했어요" 대신 글 상자(길게 눌러 복사) · kit 의 새 창 링크(다른 앱·채널·초대 WhatsApp)는 앱 안이면 같은 탭으로 · 아이폰 17 이상 앱 안 설치 안내에 "사파리로 열기"(x-safari-) 단추
  *     1.4.9 [KIL 1213]: 더 보기 '이 앱' — 언어 창은 kit 가 그림(언어만, 고르면 바로 적용·닫힘, SorteMax 방식) `lang:{set:fn}` · 테마 줄 = 그 자리 켜고 끄기 스위치(창 없음, Prioriza 방식) `theme:{get:fn,set:fn}` · 도움말 '사용법' 줄 + 넘겨 보기 화면(큰 그림 + 짧은 글) `howto:{steps:[…]}`. 옛 `onClick`·`guide` 도 그대로 됨
  *            + 머리줄 단추 `mountHead({mount,help})` = (?) 도움말 · 테마(☀️/🌙 두 가지, 시스템 없음) · 🌐 언어 — 모든 앱 같은 모양 [KIL 1213]
+ *     1.4.10 [기획부 1213, Quantinho 실측]: 색 바탕 위 글(초록 '앱 설치' 줄·Instalar·복사 단추·사용법 다음)을 kit 가 바탕 밝기를 재서 흰 글/짙은 글 중 대비 큰 쪽으로 — 어두운 화면 설치 줄 1.7→4.5 이상. 테마가 바뀌어도 다시 잼
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
@@ -58,7 +59,7 @@ function css(){
  '.dk-fbbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--greenB,var(--bd2,rgba(127,127,127,.3)));background:var(--greenT,transparent);color:inherit;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}'+
  '.dk-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}'+
  '@media(min-width:600px){.dk-ov{align-items:center}}'+
- '.dk-sh{width:100%;max-width:440px;max-height:86vh;overflow:auto;background:var(--bg2,#fff);color:var(--t1,#111);border-radius:20px;padding:18px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.45}'+
+ '.dk-sh{width:100%;max-width:440px;max-height:86vh;overflow:auto;background:var(--bg2,var(--surf,#fff));color:var(--t1,#111);border-radius:20px;padding:18px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.45}'+
  '.dk-sh h3{margin:0 0 4px;font-size:18px}.dk-sh p.dk-sub{margin:0 0 12px;color:var(--t2,inherit);opacity:.9}'+
  '.dk-sh textarea{width:100%;box-sizing:border-box;min-height:110px;border:1px solid var(--dk-fi-bd,rgba(128,128,128,.55));border-radius:12px;padding:10px;font:inherit;background:var(--surf2,transparent);color:inherit;resize:vertical}'+
  '.dk-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}'+
@@ -74,7 +75,7 @@ function css(){
  '.dk-steps li{display:flex;gap:12px;align-items:flex-start}'+
  '.dk-ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--surf2,rgba(127,127,127,.08));border:1px solid var(--bd,rgba(127,127,127,.22));display:flex;align-items:center;justify-content:center;color:#0a84ff}'+
  '.dk-steps b{display:block}.dk-steps small{display:block;opacity:.75;font-size:12px}'+
- '.dk-ios{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:440px;margin:0 auto;background:var(--bg2,#fff);color:var(--t1,#111);border:1px solid var(--bd2,rgba(127,127,127,.3));border-radius:16px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-size:13px}'+
+ '.dk-ios{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:440px;margin:0 auto;background:var(--bg2,var(--surf,#fff));color:var(--t1,#111);border:1px solid var(--bd2,rgba(127,127,127,.3));border-radius:16px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-size:13px}'+
  '.dk-ios div{flex:1}.dk-ios b{display:block;font-size:14px}';
  document.head.appendChild(s);
 }
@@ -300,7 +301,7 @@ function cssMais(){
  '.dk-m-s{background:'+S2+';border:1px solid '+BD+';color:'+T1+';font-size:.82rem;font-weight:600;min-height:44px;padding:6px 12px;border-radius:10px;cursor:pointer;transition:'+TF+'}.dk-m-s:active{background:'+S3+'}'+
  '.dk-m-wa{background:#25d366;color:#04140b;border:none;font-weight:700;min-height:46px;border-radius:13px;font-size:.92rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}'+
  '.dk-m-fi{width:100%;background:'+S2+';border:1px solid '+FB+';border-radius:12px;color:'+T1+';font-size:16px;padding:11px 13px;outline:none;transition:'+TF+'}.dk-m-fi:focus{border-color:'+G+';box-shadow:0 0 0 3px '+GT+'}'+ // 1128 OrcaPix 건의: 테두리가 바탕과 구분되게
- '.dk-m-fi option{background:var(--bg2,#fff);color:'+T1+'}textarea.dk-m-fi{resize:vertical;min-height:96px}'+
+ '.dk-m-fi option{background:var(--bg2,var(--surf,#fff));color:'+T1+'}textarea.dk-m-fi{resize:vertical;min-height:96px}'+
  '.dk-m-nrow{display:flex;flex-direction:column;gap:8px;margin-top:12px}.dk-m-nrow .dk-m-fi{width:100%;min-height:54px;font-size:1.05rem;padding:12px 14px}.dk-m-nrow .dk-m-p{min-height:52px}'+
  '.dk-m-sug{display:none;flex-direction:column;background:var(--surf,#fff);border:1px solid '+GB+';border-radius:12px;overflow:hidden;margin-top:-4px}.dk-m-sug.on{display:flex}'+
  '.dk-m-sug button{border:none;border-bottom:1px solid '+BD+';background:transparent;color:'+T1+';text-align:left;padding:12px 14px;font-size:1rem;min-height:46px;cursor:pointer}.dk-m-sug button:last-child{border-bottom:none}.dk-m-sug button b{color:'+G+'}'+
@@ -627,6 +628,8 @@ function cssInst(){
  '.dk-l-inst .dk-l-box{border:none;background:linear-gradient(135deg,'+G+',var(--green2,#008549))}.dk-l-inst .dk-l-r{color:#fff}.dk-l-inst .dk-l-r small{color:rgba(255,255,255,.85)}.dk-l-inst .dk-m-ic{background:rgba(255,255,255,.2)}.dk-l-inst .dk-l-go{color:#fff}'+
  '.dk-l-foot{text-align:center;font-size:.76rem;color:'+T2+'}.dk-l-foot a{color:'+T2+';display:inline-flex;align-items:center;min-height:44px;padding:0 6px}'+
  '.dk-sh .dk-m{margin-top:2px}.dk-sh .dk-m-box{border:none;padding:0;background:none}'+
+ /* 1.4.10 색 바탕 위 짙은 글 */
+ '.dk-ink-d,.dk-ink-d .dk-l-r,.dk-ink-d .dk-l-r small,.dk-ink-d .dk-l-go,.dk-l-inst .dk-ink-d .dk-l-r,.dk-l-inst .dk-ink-d .dk-l-r small,.dk-l-inst .dk-ink-d .dk-l-go{color:#0d1712!important}.dk-l-inst .dk-ink-d .dk-m-ic{background:rgba(0,0,0,.12)!important}'+
  /* 1.4.9 머리줄 단추(SorteMax .icon-btn 모양) */
  '.dk-hd{display:inline-flex;align-items:center;gap:6px;flex:none}.dk-hb{min-width:40px;height:40px;padding:0 10px;border-radius:14px;background:'+S2+';border:1px solid '+BD+';color:'+T1+';font:inherit;font-size:.8rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap}.dk-hb:active{transform:scale(.94)}.dk-hb-q{font-size:1rem;font-weight:800}'+
  /* 1.4.9 언어 창(SorteMax 방식) */
@@ -669,7 +672,7 @@ function renderMais(){
  if(MC.notifyUrl||C.formUrl)g4.push(lrow('🔔',ti('nt'),ti('ntSub'),'notify',notified()?{val:ti('ntOn')}:null));
  h+=lgrp(ti('gShare'),g4);
  h+=lgrp(ti('gDuriup'),[lrow('📱',ti('apps'),ti('appsSub'),'apps'),lrow('▶️',ti('ch'),ti('chSub'),'ch')]);
- if(MC.card)h+='<div data-dk-l-card></div>';
+ if(MC.card){if(typeof MC.card==='string'){var cq=document.querySelector(MC.card);if(cq)MC.card=cq;}h+='<div data-dk-l-card></div>';} /* 카드는 요소로 기억 — 다시 그릴 때 innerHTML 로 지워져도 다시 붙임 [Cine 1213] */
  h+='<p class="dk-l-foot">'+(MC.privacyUrl?'<a href="'+esc(MC.privacyUrl)+'">'+esc(tm('priv'))+'</a> · ':'')+(MC.version?esc(ti('ver'))+' '+esc(MC.version)+' · ':'')+'Duriup</p></div>';
  m.innerHTML=h;
  if(MC.card){var cd=typeof MC.card==='string'?document.querySelector(MC.card):MC.card;if(cd)m.querySelector('[data-dk-l-card]').appendChild(cd);}
@@ -677,6 +680,26 @@ function renderMais(){
   if(a==='about')return;if(a.indexOf('set')===0){var x=MC.settings[+a.slice(3)];if(x&&x.onClick){e.preventDefault();x.onClick();}return;}
   e.preventDefault();maisAct(a);});});
 }
+/* 1.4.10 [기획부 1213] 색 바탕 위 글 대비: 바탕(그라데이션이면 가장 나쁜 칸)과 흰 글·짙은 글 대비를 재서 큰 쪽(.dk-ink-d = 짙은 글). 앱 색·테마가 무엇이든 4.5:1 쪽으로 */
+var INK_SEL='.dk-l-inst .dk-l-box,.dk-p,.dk-m-p,.dk-hw-ft .dk-p';
+function _rgb(x){var m=String(x).match(/rgba?\(([^)]+)\)/);if(!m)return null;var a=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return {r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1};}
+function _lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b);}
+function _cr(a,b){var x=_lum(a),y=_lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function inkFix(){try{var W={r:255,g:255,b:255},D={r:13,g:23,b:18};
+ document.querySelectorAll(INK_SEL).forEach(function(e){if(e.dataset.dkInkBg){e.style.background='';delete e.dataset.dkInkBg;}var st=getComputedStyle(e),cs=[];
+  if(st.backgroundImage&&st.backgroundImage.indexOf('gradient')>=0){(st.backgroundImage.match(/rgba?\([^)]+\)/g)||[]).forEach(function(x){var c=_rgb(x);if(c)cs.push(c);});}
+  if(!cs.length){var c=_rgb(st.backgroundColor);if(c&&c.a>.5)cs.push(c);}
+  if(!cs.length)return;
+  var w=Math.min.apply(null,cs.map(function(c){return _cr(W,c);})),d=Math.min.apply(null,cs.map(function(c){return _cr(D,c);}));
+  var dk=d>w;e.classList.toggle('dk-ink-d',dk);
+  if(Math.max(w,d)<4.5&&cs.length>1){var ink=dk?D:W,best=cs[0];cs.forEach(function(c){if(_cr(ink,c)>_cr(ink,best))best=c;}); // 그라데이션 어느 쪽도 4.5 못 넘으면 대비 좋은 끝 색 하나로
+   e.style.background='rgb('+best.r+','+best.g+','+best.b+')';e.dataset.dkInkBg='1';}});}catch(x){}}
+var _inkT=0;function inkSoon(){if(_inkT)return;_inkT=setTimeout(function(){_inkT=0;inkFix();},60);}
+function inkWatch(){if(inkWatch.on||!window.MutationObserver)return;inkWatch.on=1;
+ new MutationObserver(inkSoon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.closest&&(t.closest('.dk-l,.dk-ov,.dk-ibar,[data-dk-l]')||t===document.body)){inkSoon();return;}}}).observe(document.body,{childList:true,subtree:true});
+ if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',inkSoon);}
+ inkSoon();}
 /* 1.4.9 [KIL 1213] 언어 창 = 언어만(SorteMax 언어 설정 방식). 앱은 lang:{set:function(코드){…}} 만 넘긴다 */
 var FLAG={pt:'🇧🇷',es:'🇪🇸',en:'🇺🇸',ko:'🇰🇷',zh:'🇨🇳'};
 function openLang(){
@@ -690,7 +713,7 @@ function isDark(){var o=MC.theme||{};var v=o.get?o.get():'';if(v==='dark'||v===t
 function swRow(){var on=isDark();return '<button type="button" class="dk-l-r" role="switch" aria-checked="'+on+'" data-dk-l="theme"><span class="dk-m-ic">🌙</span><span><strong>'+esc(ti('dark'))+'</strong></span><span class="dk-sw" aria-hidden="true"><i></i></span></button>';}
 function toggleTheme(place){var o=MC.theme;var to=isDark()?'light':'dark';o.set(to);tr('theme_switch',{theme:to,place:place||'mais'});themeSync();}
 /* 테마가 바뀌면 더 보기 스위치·머리 단추 표시를 맞춤(앱이 다른 곳에서 바꿨을 때도 DuriupKit.themeSync()) */
-function themeSync(){var d=isDark();var r=MC.mount&&MC.mount.querySelector&&MC.mount.querySelector('[data-dk-l=theme]');if(r)r.setAttribute('aria-checked',String(d));
+function themeSync(){inkSoon();var d=isDark();var r=MC.mount&&MC.mount.querySelector&&MC.mount.querySelector('[data-dk-l=theme]');if(r)r.setAttribute('aria-checked',String(d));
  var h=HC.mount&&HC.mount.querySelector&&HC.mount.querySelector('[data-dk-h=theme]');if(h){h.setAttribute('aria-pressed',String(d));h.textContent=d?'🌙':'☀️';}}
 /* 머리줄 단추(SorteMax 모양) = (?) 도움말 · 테마 · 🌐 언어 [KIL 1213]. 앱은 머리줄 오른쪽에 빈 칸을 두고 mountHead({mount:'#dkHead', help:fn}) */
 var HC={};
@@ -757,14 +780,14 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.9',
+ version:'1.4.10',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
   if(typeof C.fbMount==='string')C.fbMount=document.querySelector(C.fbMount);
   if(C.stats)stats(typeof C.stats==='object'?C.stats:{app:C.app});
   if(C.nav!==false)navInit(typeof C.nav==='object'?C.nav:{});
-  css();cssInst();loadAds();renderFbButton();appCheck();if(!inAppLinks.on){inAppLinks.on=true;inAppLinks();}if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
+  css();cssInst();loadAds();renderFbButton();appCheck();if(!inAppLinks.on){inAppLinks.on=true;inAppLinks();}if(document.body)inkWatch();else document.addEventListener("DOMContentLoaded",inkWatch);if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
    var x=e.target.closest&&e.target.closest('[data-dk-feedback],[data-dk-install],[data-dk-apps]');if(!x)return;
@@ -775,6 +798,6 @@ window.DuriupKit={
  relang:function(){renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
  mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
- isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,mountHead:mountHead,themeSync:themeSync,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
+ isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,mountHead:mountHead,themeSync:themeSync,inkFix:inkFix,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
 };
 })();
