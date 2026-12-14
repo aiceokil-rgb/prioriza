@@ -2,7 +2,7 @@
 3:"/_next/static/chunks/3qfy96eoyh-ek.js"
 4:"/_next/static/chunks/3_37389w6vp19.js"
 5:"/_next/static/chunks/1j6uzc5c4r_3k.js"
-6:"/_next/static/chunks/3q_bw78f2_1ab.js"
+6:"/_next/static/chunks/3msjizbr_wutt.js"
 7:I[63141,["$3","$4","$5","$6"],"AppShell"]
 8:I[97367,["$3"],"OutletBoundary"]
 9:"$Sreact.suspense"
@@ -12,8 +12,8 @@ f:"MetadataBoundary"
 10:I[97367,["$3"],"$f"]
 11:I[27201,["$3"],"IconMark"]
 c:X
-1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[["$","$L7",null,{"tab":"board"}],[["$","script","script-0",{"src":"/_next/static/chunks/3_37389w6vp19.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1j6uzc5c4r_3k.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/3q_bw78f2_1ab.js","async":true}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],"p":"$@b","v":null,"s":"$c"}}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Le",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$9",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Prioriza"}],["$","meta","1",{"name":"description","content":"Organize o que precisa fazer e foque no mais importante. Grátis, sem cadastro."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","4",{"rel":"icon","href":"/logo/prioriza-symbol.svg"}],["$","link","5",{"rel":"apple-touch-icon","href":"/icons/apple-touch-icon.png"}],["$","$L11","6",{}]]}]}],null]}],null]}],"p":"$@12","v":null,"s":"$c"}},"a":"$@13","u":"$@14","b":"fX0tu669APk41HXhGK4HJ"}
+1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[["$","$L7",null,{"tab":"board"}],[["$","script","script-0",{"src":"/_next/static/chunks/3_37389w6vp19.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1j6uzc5c4r_3k.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/3msjizbr_wutt.js","async":true}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],"p":"$@b","v":null,"s":"$c"}}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Le",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$9",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Prioriza"}],["$","meta","1",{"name":"description","content":"Organize o que precisa fazer e foque no mais importante. Grátis, sem cadastro."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","4",{"rel":"icon","href":"/logo/prioriza-symbol.svg"}],["$","link","5",{"rel":"apple-touch-icon","href":"/icons/apple-touch-icon.png"}],["$","$L11","6",{}]]}]}],null]}],null]}],"p":"$@12","v":null,"s":"$c"}},"a":"$@13","u":"$@14","b":"Z_xiF7QkNbk8GJxah4FOU"}
 a:null
 14:true
 c:300
