@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.10 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.11 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -13,6 +13,7 @@
  *     1.4.9 [KIL 1213]: 더 보기 '이 앱' — 언어 창은 kit 가 그림(언어만, 고르면 바로 적용·닫힘, SorteMax 방식) `lang:{set:fn}` · 테마 줄 = 그 자리 켜고 끄기 스위치(창 없음, Prioriza 방식) `theme:{get:fn,set:fn}` · 도움말 '사용법' 줄 + 넘겨 보기 화면(큰 그림 + 짧은 글) `howto:{steps:[…]}`. 옛 `onClick`·`guide` 도 그대로 됨
  *            + 머리줄 단추 `mountHead({mount,help})` = (?) 도움말 · 테마(☀️/🌙 두 가지, 시스템 없음) · 🌐 언어 — 모든 앱 같은 모양 [KIL 1213]
  *     1.4.10 [기획부 1213, Quantinho 실측]: 색 바탕 위 글(초록 '앱 설치' 줄·Instalar·복사 단추·사용법 다음)을 kit 가 바탕 밝기를 재서 흰 글/짙은 글 중 대비 큰 쪽으로 — 어두운 화면 설치 줄 1.7→4.5 이상. 테마가 바뀌어도 다시 잼
+ *     1.4.11 [KIL 1214]: 의견 창은 폼 주소가 없어도 늘 글 칸 — WhatsApp·이메일은 글을 써야 열림(비면 '먼저 의견을 써 주세요'), 보내는 글 = [앱 이름] + 쓴 글
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
@@ -22,11 +23,11 @@
 (function(){
 'use strict';
 var T={
- pt:{how:'Ver como',more:'Mais apps',moreTitle:'Mais apps da Duriup',open:'Abrir',close:'Fechar',fb:'Enviar opinião',fbTitle:'Sua opinião',fbSub:'O que achou fácil, difícil ou o que faltou? Uma frase já ajuda muito.',fbPh:'Escreva aqui…',fbSend:'Enviar',fbOk:'Obrigado! Recebemos sua opinião.',fbFail:'Não deu para enviar agora. Tente pelo WhatsApp ou e-mail.',fbEmpty:'Escreva pelo menos algumas palavras.',fbWa:'WhatsApp',fbMail:'E-mail',fbOr:'ou',insTitle:'Instale no iPhone',insSub:'Use como app, direto da tela de início:',ins1:'Toque em Compartilhar',ins1b:'(o quadrado com a seta, embaixo ou no topo do Safari)',ins2:'Escolha "Adicionar à Tela de Início"',ins2b:'(role a lista para baixo se não aparecer)',ins3:'Toque em "Adicionar"',ins3b:'O ícone aparece na tela de início.',later:'Agora não',ok:'Entendi',insSafari:'No iPhone, abra este site no Safari para instalar.'},
- es:{how:'Ver cómo',more:'Más apps',moreTitle:'Más apps de Duriup',open:'Abrir',close:'Cerrar',fb:'Enviar opinión',fbTitle:'Tu opinión',fbSub:'¿Qué te pareció fácil, difícil o qué faltó? Una frase ya ayuda mucho.',fbPh:'Escribe aquí…',fbSend:'Enviar',fbOk:'¡Gracias! Recibimos tu opinión.',fbFail:'No se pudo enviar ahora. Prueba por WhatsApp o e-mail.',fbEmpty:'Escribe al menos unas palabras.',fbWa:'WhatsApp',fbMail:'E-mail',fbOr:'o',insTitle:'Instala en el iPhone',insSub:'Úsala como app, desde la pantalla de inicio:',ins1:'Toca Compartir',ins1b:'(el cuadrado con la flecha, abajo o arriba en Safari)',ins2:'Elige "Agregar a inicio"',ins2b:'(desliza la lista hacia abajo si no aparece)',ins3:'Toca "Agregar"',ins3b:'El ícono aparece en la pantalla de inicio.',later:'Ahora no',ok:'Entendido',insSafari:'En el iPhone, abre este sitio en Safari para instalar.'},
- en:{how:'Show me',more:'More apps',moreTitle:'More Duriup apps',open:'Open',close:'Close',fb:'Send feedback',fbTitle:'Your feedback',fbSub:'What was easy, hard or missing? One sentence already helps a lot.',fbPh:'Write here…',fbSend:'Send',fbOk:'Thank you! We got your feedback.',fbFail:'Could not send right now. Try WhatsApp or e-mail.',fbEmpty:'Please write at least a few words.',fbWa:'WhatsApp',fbMail:'E-mail',fbOr:'or',insTitle:'Install on iPhone',insSub:'Use it like an app, right from your home screen:',ins1:'Tap Share',ins1b:'(the square with the arrow, at the bottom or top of Safari)',ins2:'Choose "Add to Home Screen"',ins2b:'(scroll the list down if you don\'t see it)',ins3:'Tap "Add"',ins3b:'The icon appears on your home screen.',later:'Not now',ok:'Got it',insSafari:'On iPhone, open this site in Safari to install.'},
- ko:{how:'방법 보기',more:'앱 더 보기',moreTitle:'두리업 앱 더 보기',open:'열기',close:'닫기',fb:'의견 보내기',fbTitle:'의견 보내기',fbSub:'쉬웠던 것, 어려웠던 것, 있었으면 하는 것 — 한 줄이면 충분해요.',fbPh:'여기에 적어 주세요…',fbSend:'보내기',fbOk:'고맙습니다! 의견을 받았어요.',fbFail:'지금은 보내지 못했어요. WhatsApp 이나 이메일로 보내 주세요.',fbEmpty:'몇 글자라도 적어 주세요.',fbWa:'WhatsApp',fbMail:'이메일',fbOr:'또는',insTitle:'아이폰에 설치하기',insSub:'홈 화면에서 앱처럼 바로 열 수 있어요:',ins1:'공유 버튼을 누르세요',ins1b:'(Safari 아래나 위의 네모에 화살표)',ins2:'"홈 화면에 추가"를 고르세요',ins2b:'(안 보이면 목록을 아래로 내리세요)',ins3:'"추가"를 누르세요',ins3b:'홈 화면에 아이콘이 생겨요.',later:'나중에',ok:'알겠어요',insSafari:'아이폰에서는 Safari 로 이 사이트를 열어야 설치할 수 있어요.'},
- zh:{how:'查看方法',more:'更多应用',moreTitle:'Duriup 的更多应用',open:'打开',close:'关闭',fb:'发送意见',fbTitle:'您的意见',fbSub:'哪里好用、哪里难用、还缺什么?一句话就很有帮助。',fbPh:'在这里写…',fbSend:'发送',fbOk:'谢谢!我们收到了您的意见。',fbFail:'暂时无法发送。请通过 WhatsApp 或电子邮件发送。',fbEmpty:'请至少写几个字。',fbWa:'WhatsApp',fbMail:'电子邮件',fbOr:'或',insTitle:'在 iPhone 上安装',insSub:'像应用一样从主屏幕直接打开:',ins1:'点"分享"',ins1b:'(Safari 底部或顶部带箭头的方框)',ins2:'选择"添加到主屏幕"',ins2b:'(看不到就把列表往下滑)',ins3:'点"添加"',ins3b:'图标会出现在主屏幕上。',later:'以后再说',ok:'知道了',insSafari:'在 iPhone 上请用 Safari 打开本网站来安装。'}
+ pt:{how:'Ver como',more:'Mais apps',moreTitle:'Mais apps da Duriup',open:'Abrir',close:'Fechar',fb:'Enviar opinião',fbTitle:'Sua opinião',fbSub:'O que achou fácil, difícil ou o que faltou? Uma frase já ajuda muito.',fbPh:'Escreva aqui…',fbSend:'Enviar',fbOk:'Obrigado! Recebemos sua opinião.',fbFail:'Não deu para enviar agora. Tente pelo WhatsApp ou e-mail.',fbFirst:'Escreva sua opinião primeiro.',fbEmpty:'Escreva pelo menos algumas palavras.',fbWa:'WhatsApp',fbMail:'E-mail',fbOr:'ou',insTitle:'Instale no iPhone',insSub:'Use como app, direto da tela de início:',ins1:'Toque em Compartilhar',ins1b:'(o quadrado com a seta, embaixo ou no topo do Safari)',ins2:'Escolha "Adicionar à Tela de Início"',ins2b:'(role a lista para baixo se não aparecer)',ins3:'Toque em "Adicionar"',ins3b:'O ícone aparece na tela de início.',later:'Agora não',ok:'Entendi',insSafari:'No iPhone, abra este site no Safari para instalar.'},
+ es:{how:'Ver cómo',more:'Más apps',moreTitle:'Más apps de Duriup',open:'Abrir',close:'Cerrar',fb:'Enviar opinión',fbTitle:'Tu opinión',fbSub:'¿Qué te pareció fácil, difícil o qué faltó? Una frase ya ayuda mucho.',fbPh:'Escribe aquí…',fbSend:'Enviar',fbOk:'¡Gracias! Recibimos tu opinión.',fbFail:'No se pudo enviar ahora. Prueba por WhatsApp o e-mail.',fbFirst:'Escribe tu opinión primero.',fbEmpty:'Escribe al menos unas palabras.',fbWa:'WhatsApp',fbMail:'E-mail',fbOr:'o',insTitle:'Instala en el iPhone',insSub:'Úsala como app, desde la pantalla de inicio:',ins1:'Toca Compartir',ins1b:'(el cuadrado con la flecha, abajo o arriba en Safari)',ins2:'Elige "Agregar a inicio"',ins2b:'(desliza la lista hacia abajo si no aparece)',ins3:'Toca "Agregar"',ins3b:'El ícono aparece en la pantalla de inicio.',later:'Ahora no',ok:'Entendido',insSafari:'En el iPhone, abre este sitio en Safari para instalar.'},
+ en:{how:'Show me',more:'More apps',moreTitle:'More Duriup apps',open:'Open',close:'Close',fb:'Send feedback',fbTitle:'Your feedback',fbSub:'What was easy, hard or missing? One sentence already helps a lot.',fbPh:'Write here…',fbSend:'Send',fbOk:'Thank you! We got your feedback.',fbFail:'Could not send right now. Try WhatsApp or e-mail.',fbFirst:'Write your feedback first.',fbEmpty:'Please write at least a few words.',fbWa:'WhatsApp',fbMail:'E-mail',fbOr:'or',insTitle:'Install on iPhone',insSub:'Use it like an app, right from your home screen:',ins1:'Tap Share',ins1b:'(the square with the arrow, at the bottom or top of Safari)',ins2:'Choose "Add to Home Screen"',ins2b:'(scroll the list down if you don\'t see it)',ins3:'Tap "Add"',ins3b:'The icon appears on your home screen.',later:'Not now',ok:'Got it',insSafari:'On iPhone, open this site in Safari to install.'},
+ ko:{how:'방법 보기',more:'앱 더 보기',moreTitle:'두리업 앱 더 보기',open:'열기',close:'닫기',fb:'의견 보내기',fbTitle:'의견 보내기',fbSub:'쉬웠던 것, 어려웠던 것, 있었으면 하는 것 — 한 줄이면 충분해요.',fbPh:'여기에 적어 주세요…',fbSend:'보내기',fbOk:'고맙습니다! 의견을 받았어요.',fbFail:'지금은 보내지 못했어요. WhatsApp 이나 이메일로 보내 주세요.',fbFirst:'먼저 의견을 써 주세요.',fbEmpty:'몇 글자라도 적어 주세요.',fbWa:'WhatsApp',fbMail:'이메일',fbOr:'또는',insTitle:'아이폰에 설치하기',insSub:'홈 화면에서 앱처럼 바로 열 수 있어요:',ins1:'공유 버튼을 누르세요',ins1b:'(Safari 아래나 위의 네모에 화살표)',ins2:'"홈 화면에 추가"를 고르세요',ins2b:'(안 보이면 목록을 아래로 내리세요)',ins3:'"추가"를 누르세요',ins3b:'홈 화면에 아이콘이 생겨요.',later:'나중에',ok:'알겠어요',insSafari:'아이폰에서는 Safari 로 이 사이트를 열어야 설치할 수 있어요.'},
+ zh:{how:'查看方法',more:'更多应用',moreTitle:'Duriup 的更多应用',open:'打开',close:'关闭',fb:'发送意见',fbTitle:'您的意见',fbSub:'哪里好用、哪里难用、还缺什么?一句话就很有帮助。',fbPh:'在这里写…',fbSend:'发送',fbOk:'谢谢!我们收到了您的意见。',fbFail:'暂时无法发送。请通过 WhatsApp 或电子邮件发送。',fbFirst:'请先写下您的意见。',fbEmpty:'请至少写几个字。',fbWa:'WhatsApp',fbMail:'电子邮件',fbOr:'或',insTitle:'在 iPhone 上安装',insSub:'像应用一样从主屏幕直接打开:',ins1:'点"分享"',ins1b:'(Safari 底部或顶部带箭头的方框)',ins2:'选择"添加到主屏幕"',ins2b:'(看不到就把列表往下滑)',ins3:'点"添加"',ins3b:'图标会出现在主屏幕上。',later:'以后再说',ok:'知道了',insSafari:'在 iPhone 上请用 Safari 打开本网站来安装。'}
 };
 var C={app:'',appName:'',lang:function(){return 'pt';},track:function(){},houseUrl:'',houseFallback:null,formUrl:'',whatsapp:'5511955994522',email:'',stripMount:null,fbMount:null,iosGuide:true,rotateMs:6000,storePrefix:'dk_'};
 var ADS=[],idx=0,timer=null;
@@ -153,7 +154,9 @@ function mailHref(text){return C.email?'mailto:'+C.email+'?subject='+encodeURICo
 function openFeedback(from){
  tr('feedback_open',{from:from||''});
  var h='<h3>'+esc(t('fbTitle'))+'</h3><p class="dk-sub">'+esc(t('fbSub'))+'</p>';
- if(C.formUrl)h+='<textarea maxlength="2000" placeholder="'+esc(t('fbPh'))+'"></textarea><div class="dk-row"><button type="button" class="dk-p" data-dk-send>'+esc(t('fbSend'))+'</button></div><div class="dk-msg" aria-live="polite"></div>';
+ h+='<textarea maxlength="2000" placeholder="'+esc(t('fbPh'))+'"></textarea>'; // 1.4.11: 폼 주소가 없어도 늘 글 칸 [KIL 1214]
+ if(C.formUrl)h+='<div class="dk-row"><button type="button" class="dk-p" data-dk-send>'+esc(t('fbSend'))+'</button></div>';
+ h+='<div class="dk-msg" aria-live="polite"></div>';
  var alt='';
  if(C.whatsapp)alt+='<a class="dk-s" data-dk-wa target="_blank" rel="noopener">'+esc(t('fbWa'))+'</a>';
  if(C.email)alt+='<a class="dk-s" data-dk-mail>'+esc(t('fbMail'))+'</a>';
@@ -163,10 +166,11 @@ function openFeedback(from){
   var ta=box.querySelector('textarea'),msg=box.querySelector('.dk-msg');
   function cur(){return ta?ta.value.trim():'';}
   var wa=box.querySelector('[data-dk-wa]'),ml=box.querySelector('[data-dk-mail]');
-  function sync(){if(wa)wa.href=waHref(cur());if(ml)ml.href=mailHref(cur());}
+  function sync(){var ok=cur().length>=3;[wa,ml].forEach(function(a){if(a){a.setAttribute('aria-disabled',ok?'false':'true');a.style.opacity=ok?'':'.55';}});if(wa)wa.href=waHref(cur());if(ml)ml.href=mailHref(cur());if(ok&&msg&&msg.textContent===t('fbFirst'))msg.textContent='';}
+  function need(ev){if(cur().length>=3)return true;if(ev)ev.preventDefault();msg.textContent=t('fbFirst');try{ta.focus();}catch(e){}tr('feedback_empty',{});return false;} // 빈 글로 WhatsApp·이메일 열지 않음
   sync();if(ta){ta.addEventListener('input',sync);setTimeout(function(){try{ta.focus();}catch(e){}},50);}
-  if(wa)wa.onclick=function(){tr('feedback_whatsapp',{});};
-  if(ml)ml.onclick=function(){tr('feedback_email',{});};
+  if(wa)wa.onclick=function(ev){if(!need(ev))return false;tr('feedback_whatsapp',{});};
+  if(ml)ml.onclick=function(ev){if(!need(ev))return false;tr('feedback_email',{});};
   var sb=box.querySelector('[data-dk-send]');
   if(sb)sb.onclick=function(){
    var v=cur();if(v.length<3){msg.textContent=t('fbEmpty');ta.focus();return;}
@@ -781,7 +785,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.10',
+ version:'1.4.11',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
