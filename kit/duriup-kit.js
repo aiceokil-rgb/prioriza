@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.11 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.12 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -13,6 +13,7 @@
  *     1.4.9 [KIL 1213]: 더 보기 '이 앱' — 언어 창은 kit 가 그림(언어만, 고르면 바로 적용·닫힘, SorteMax 방식) `lang:{set:fn}` · 테마 줄 = 그 자리 켜고 끄기 스위치(창 없음, Prioriza 방식) `theme:{get:fn,set:fn}` · 도움말 '사용법' 줄 + 넘겨 보기 화면(큰 그림 + 짧은 글) `howto:{steps:[…]}`. 옛 `onClick`·`guide` 도 그대로 됨
  *            + 머리줄 단추 `mountHead({mount,help})` = (?) 도움말 · 테마(☀️/🌙 두 가지, 시스템 없음) · 🌐 언어 — 모든 앱 같은 모양 [KIL 1213]
  *     1.4.10 [기획부 1213, Quantinho 실측]: 색 바탕 위 글(초록 '앱 설치' 줄·Instalar·복사 단추·사용법 다음)을 kit 가 바탕 밝기를 재서 흰 글/짙은 글 중 대비 큰 쪽으로 — 어두운 화면 설치 줄 1.7→4.5 이상. 테마가 바뀌어도 다시 잼
+ *     1.4.12 [KIL·본부 1216]: 시험 방문(localhost·127.0.0.1·file:·*.pages.dev·?dkenv=·src=test)은 GA 로 보내지 않음 — stats() 가 GA 스크립트를 안 읽고 window.DK_GA_OFF=true
  *     1.4.11 [KIL 1214]: 의견 창은 폼 주소가 없어도 늘 글 칸 — WhatsApp·이메일은 글을 써야 열림(비면 '먼저 의견을 써 주세요'), 보내는 글 = [앱 이름] + 쓴 글
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
@@ -437,6 +438,9 @@ try{var p0=new URLSearchParams(Q0),q0=(p0.get('src')||'').toLowerCase().replace(
 }catch(e){}
 function src(w){return w==='page'?SRCN:SRC0;} // 이 탭에서 가장 최근에 주소로 들어온 ?src (없으면 null) · src('page') = 이 페이지 주소의 ?src 만
 var statsOn=false;
+// 1.4.12: 시험 방문은 GA 로 보내지 않는다 — 내 컴퓨터(localhost·127.0.0.1·file:)·미리보기(*.pages.dev)·?dkenv= 시험·src=test [본부 1216 앱방문 분석: GA 의 localhost 46명]
+function testVisit(src){var h=(location.hostname||'').toLowerCase();
+ return location.protocol==='file:'||!h||h==='localhost'||/\.localhost$/.test(h)||h==='127.0.0.1'||h==='[::1]'||/\.pages\.dev$/.test(h)||!!DKENV||src==='test'||SRC0==='test';}
 function stats(opt){
  if(statsOn)return;opt=opt||{};statsOn=true;
  var id=opt.ga||GA_DEFAULT,app=opt.app||C.app||location.hostname.split('.')[0];
@@ -444,6 +448,7 @@ function stats(opt){
  if(!src&&SRCN)src=SRCN; // 앱이 init 전에 주소를 지웠어도 이 페이지의 처음 꼬리표로
  window.dataLayer=window.dataLayer||[];
  if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};}
+ if(testVisit(src)){window.DK_GA_OFF=true;return;} // gtag 는 남겨 두어 앱의 gtag('event') 가 깨지지 않게, GA 스크립트는 안 읽음
  window.gtag('js',new Date());
  var cfg={app_name:app};
  if(src){try{var u=new URL(location.href);u.searchParams.delete('src');u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',SRC_MED[src]||(/^yt-/.test(src)?'video':'link'));u.searchParams.set('utm_campaign','duriup-'+app);cfg.page_location=u.toString();}catch(e){}
@@ -785,7 +790,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.11',
+ version:'1.4.12',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
