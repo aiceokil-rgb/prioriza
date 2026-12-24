@@ -590,6 +590,12 @@ Object.assign(TI.es,{ex:'Salir',exQ:'¿Salir de la app?',exY:'Sí',exN:'No',exTa
 Object.assign(TI.en,{ex:'Exit',exQ:'Exit the app?',exY:'Yes',exN:'No',exTab:'You can close this tab',exTabS:'The browser doesn’t let a site close itself. Here is how:',exApp:'To exit, go to your home screen',exAppS:'This phone didn’t let the app close itself. Here is how:',exHome:'Swipe up from the bottom — or press the middle button at the bottom of the screen.',exNum:'Tap the small square with a number, near the site address.',exNumB:'Tap the small square with a number, at the bottom of the screen.',exSaf:'Tap the two small squares, at the bottom right.',exDots:'Tap the three dots ••• and then "All Tabs".',exX:'Tap the X on this page.',exDesk:'Click the X on the tab, at the top of the window.',exIn:'Tap the X (or the ← arrow), at the top of the screen.',exOr:'Or just go back to your phone’s home screen.',exStay:'Keep using',par:'Partners and creators: talk to us'});
 Object.assign(TI.ko,{ex:'나가기',exQ:'앱에서 나갈까요?',exY:'네',exN:'아니요',exTab:'이 탭을 닫으면 돼요',exTabS:'사이트는 스스로 닫힐 수 없어요. 이렇게 하세요:',exApp:'홈 화면으로 가면 나가져요',exAppS:'이 휴대폰에서는 앱이 스스로 닫히지 못했어요. 이렇게 하세요:',exHome:'화면 맨 아래에서 위로 쓸어 올리세요 — 또는 화면 아래 가운데 버튼을 누르세요.',exNum:'사이트 주소 옆의 숫자가 든 작은 네모를 누르세요.',exNumB:'화면 아래의 숫자가 든 작은 네모를 누르세요.',exSaf:'오른쪽 아래의 겹친 네모 두 개를 누르세요.',exDots:'점 세 개 ••• 를 누르고 "모든 탭"을 누르세요.',exX:'이 페이지의 X 를 누르세요.',exDesk:'창 맨 위, 이 탭의 X 를 누르세요.',exIn:'화면 맨 위의 X(또는 ← 화살표)를 누르세요.',exOr:'그냥 휴대폰 홈 화면으로 가도 돼요.',exStay:'계속 쓰기',par:'제휴·크리에이터: 이야기 나눠요'});
 Object.assign(TI.zh,{ex:'退出',exQ:'要退出应用吗?',exY:'是',exN:'否',exTab:'关闭这个标签页就可以了',exTabS:'浏览器不允许网站自己关闭。请这样做:',exApp:'回到主屏幕就退出了',exAppS:'这部手机没有让应用自己关闭。请这样做:',exHome:'从屏幕底部向上滑，或者按屏幕底部中间的按钮。',exNum:'点网址旁边带数字的小方框。',exNumB:'点屏幕底部带数字的小方框。',exSaf:'点右下角重叠的两个小方框。',exDots:'点三个点 •••，再点"所有标签页"。',exX:'点这个页面上的 X。',exDesk:'点窗口顶部这个标签页上的 X。',exIn:'点屏幕顶部的 X(或 ← 箭头)。',exOr:'也可以直接回到手机主屏幕。',exStay:'继续使用',par:'合作与创作者:联系我们'});
+// Prioriza 1224 [KIL 1224]: 나가기 안내 창 — 왜 떴는지 기기에 맞춰 말하고 "나가기" 단추를 둠
+Object.assign(TI.pt,{exT:'O app não consegue se fechar sozinho',exPc:'Você está usando pelo navegador do computador, e ele não deixa o app fechar a aba. Para sair, toque em “Sair” aqui embaixo.',exMo:'Você está usando pelo navegador do celular, e ele não deixa o app fechar a aba. Para sair, toque em “Sair” aqui embaixo.',exOwn:'Ou feche você mesmo, assim:'});
+Object.assign(TI.es,{exT:'La app no puede cerrarse sola',exPc:'La estás usando en el navegador de la computadora, y este no deja que la app cierre la pestaña. Para salir, toca “Salir” aquí abajo.',exMo:'La estás usando en el navegador del celular, y este no deja que la app cierre la pestaña. Para salir, toca “Salir” aquí abajo.',exOwn:'O ciérrala tú, así:'});
+Object.assign(TI.en,{exT:'The app can’t close itself',exPc:'You’re using it in your computer’s browser, which doesn’t let the app close the tab. To leave, press “Exit” below.',exMo:'You’re using it in your phone’s browser, which doesn’t let the app close the tab. To leave, tap “Exit” below.',exOwn:'Or close it yourself, like this:'});
+Object.assign(TI.ko,{exT:'앱이 스스로 닫히지 못해요',exPc:'지금 컴퓨터의 인터넷 창에서 쓰고 계세요. 인터넷 창은 앱이 탭을 닫지 못하게 막아요. 나가시려면 아래 "나가기"를 누르세요.',exMo:'지금 휴대폰의 인터넷 창에서 쓰고 계세요. 인터넷 창은 앱이 탭을 닫지 못하게 막아요. 나가시려면 아래 "나가기"를 누르세요.',exOwn:'또는 이렇게 직접 닫아도 돼요:'});
+Object.assign(TI.zh,{exT:'应用无法自己关闭',exPc:'您正在电脑的浏览器里使用，浏览器不允许应用关闭标签页。要退出，请点下面的“退出”。',exMo:'您正在手机的浏览器里使用，浏览器不允许应用关闭标签页。要退出，请点下面的“退出”。',exOwn:'也可以这样自己关闭：'});
 function ti(k){var s=(TI[L()]&&TI[L()][k]);if(s===undefined)s=TI.pt[k];return String(s===undefined?k:s).split('{app}').join(C.appName||C.app);}
 var BIP=null;
 /* 1.4.1 "이 폰에 앱이 있다" 표시 [SorteMax 1207 KIL 휴대폰 실측 → kit 한 곳으로, 기획부 1208]
@@ -694,7 +700,7 @@ function cssInst(){
  /* 1.4.15 나가기 창 — 큰 글씨·큰 단추 */
  '.dk-ex{text-align:center}.dk-ex h3{font-size:1.45rem;line-height:1.3;margin:8px 0 14px}.dk-ex-b{display:block;width:100%;min-height:60px;margin-top:10px;border-radius:16px;font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer}.dk-ex-n{background:'+S2+';border:1.5px solid '+BD+';color:'+T1+'}'+
  '.dk-ex-s{margin:0 0 10px;font-size:1rem;line-height:1.45;color:'+T2+'}.dk-ex-st{display:flex;justify-content:center;gap:14px;margin:6px 0 10px}.dk-ex-st>div{flex:1;max-width:240px}.dk-ex-st p{margin:8px 0 0;font-size:1.02rem;line-height:1.4}.dk-ex-pic{width:100%;max-width:130px;height:auto;color:'+T1+'}'+
- '.dk-ex-r,.dk-ex-a{stroke:'+G+'}.dk-ex-r{animation:dkexr 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes dkexr{50%{transform:scale(1.18)}}@media(prefers-reduced-motion:reduce){.dk-ex-r{animation:none}}'+
+ '.dk-exg h3{font-size:1.25rem;margin:0 0 8px}.dk-exg .dk-ex-s{font-size:.95rem;margin-bottom:6px}.dk-exg .dk-ex-pic{max-width:78px}.dk-exg .dk-ex-st{margin:2px 0 4px}.dk-exg .dk-ex-st p{font-size:.88rem;margin-top:2px;line-height:1.3}.dk-exg .dk-ex-b{min-height:50px;margin-top:8px;font-size:1.08rem}.dk-ex-r,.dk-ex-a{stroke:'+G+'}.dk-ex-r{animation:dkexr 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes dkexr{50%{transform:scale(1.18)}}@media(prefers-reduced-motion:reduce){.dk-ex-r{animation:none}}'+
  '.dk-l-par{display:flex;flex-direction:column;align-items:center;margin-top:6px}.dk-l-par a{color:'+T1+';text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}'+
  /* 1.4.9 언어 창(SorteMax 방식) */
  '.dk-lg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.dk-lg button{min-height:52px;border-radius:14px;background:'+S2+';border:1.5px solid '+BD+';color:'+T1+';font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}'+
@@ -799,7 +805,7 @@ function renderHead(){var m=HC.mount;if(!m)return;cssInst(); // 1.4.15: (?) · S
 function askExit(){
  tr('exit_tap',{step:'ask',env:exEnv()});
  sheet('<div class="dk-ex"><h3>'+esc(ti('exQ'))+'</h3><button type="button" class="dk-ex-b dk-p" data-dk-ex="y">'+esc(ti('exY'))+'</button><button type="button" class="dk-ex-b dk-ex-n" data-dk-ex="n">'+esc(ti('exN'))+'</button></div>',
-  function(b,close){b.querySelectorAll('[data-dk-ex]').forEach(function(x){x.onclick=function(){var y=x.getAttribute('data-dk-ex')==='y';tr('exit_tap',{step:y?'yes':'no',env:exEnv()});close();if(y)doExit();};});});
+  function(b,close){b.querySelectorAll('[data-dk-ex]').forEach(function(x){x.onclick=function(){var y=x.getAttribute('data-dk-ex')==='y';tr('exit_tap',{step:y?'yes':'no',env:exEnv()});close();if(y){if(exEnv()==='browser')exitGuide();else doExit();}};});},true); // Prioriza 1224: 이 창은 기록 칸을 남기지 않음(남기면 크롬이 탭 닫기를 막음)
 }
 function exEnv(){return inPlayApp()?'play':standalone()?'app':inApp()?'inapp':'browser';}
 function doExit(){
@@ -820,7 +826,7 @@ function exPic(k){ // 휴대폰(또는 창) 그림에 누를 곳 하나를 동�
  else {x=60;y=119;o=f+'<circle cx="60" cy="119" r="6" '+S+'/><path d="M60 98V60M49 71l11-11 11 11" class="dk-ex-a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';}
  return '<svg class="dk-ex-pic" viewBox="0 0 120 140" aria-hidden="true">'+o+'<circle class="dk-ex-r" cx="'+x+'" cy="'+y+'" r="15" fill="none" stroke-width="4"/></svg>';}
 function exitGuide(){
- var u=navigator.userAgent||'',e=exEnv(),app=e==='play'||e==='app',mob=isIOS()||/Android|Mobile/i.test(u),st;
+ var u=navigator.userAgent||'',e=exEnv(),app=e==='play'||e==='app',br=e==='browser',mob=isIOS()||/Android|Mobile/i.test(u),st;
  if(app)st=[['home','exHome']];
  else if(e==='inapp')st=[['in','exIn']];
  else if(isIOS())st=isSafari()?[[(+((/Version\/(\d+)/.exec(u)||[])[1]||0)>=26)?'dots':'saf',null],['x','exX']]:[['numb','exNumB'],['x','exX']];
@@ -828,10 +834,28 @@ function exitGuide(){
  else st=[['desk','exDesk']];
  st.forEach(function(x){if(!x[1])x[1]=x[0]==='dots'?'exDots':'exSaf';});
  tr('exit_tap',{step:'guide',env:e});
- sheet('<div class="dk-ex"><h3>'+esc(ti(app?'exApp':'exTab'))+'</h3><p class="dk-ex-s">'+esc(ti(app?'exAppS':'exTabS'))+'</p><div class="dk-ex-st">'+
+ sheet('<div class="dk-ex dk-exg"><h3>'+esc(ti(br?'exT':app?'exApp':'exTab'))+'</h3><p class="dk-ex-s">'+esc(ti(br?(mob?'exMo':'exPc'):app?'exAppS':'exTabS'))+'</p>'+(br?'<p class="dk-ex-s"><b>'+esc(ti('exOwn'))+'</b></p>':'')+'<div class="dk-ex-st">'+
   st.map(function(x,i){return '<div>'+exPic(x[0])+'<p>'+(st.length>1?'<b>'+(i+1)+'.</b> ':'')+esc(ti(x[1]))+'</p></div>';}).join('')+'</div>'+
-  (mob&&!app?'<p class="dk-ex-s">'+esc(ti('exOr'))+'</p>':'')+'<button type="button" class="dk-ex-b dk-ex-n" data-dk-close>'+esc(ti('exStay'))+'</button></div>',null,true);
+  (br?'<button type="button" class="dk-ex-b dk-p" data-dk-leave>'+esc(ti('ex'))+'</button>':'')+'<button type="button" class="dk-ex-b dk-ex-n" data-dk-close>'+esc(ti('exStay'))+'</button></div>',
+  function(b,close){var x=b.querySelector('[data-dk-leave]');if(x)x.onclick=function(){x.disabled=true;tr('exit_tap',{step:'leave',env:e});leaveTab();};},true);
 }
+/* 바로 나가기 [KIL 1224] — 누른 뒤에는 아무 창도 띄우지 않음: ① 탭을 닫음(기록이 한 칸이면 크롬이 허락) ② 앞에 보던 곳으로(우리 화면 칸은 건너뜀) ③ 둘 다 안 되면 구글 첫 화면(인터넷이 없으면 빈 화면) */
+function leaveTab(){
+ var gone=false;window.addEventListener('pagehide',function(){gone=true;},{once:true});
+ function out(){if(!gone)location.replace(navigator.onLine===false?'about:blank':'https://www.google.com/');}
+ try{window.close();}catch(e){}
+ setTimeout(function(){if(gone||window.closed)return;
+  var n=window.navigation&&navigation.currentEntry,k=n?n.index+1:((history.state&&history.state.dkD)||0)+1;
+  if(n?history.length<=navigation.entries().length:history.length<=k)return out();
+  try{sessionStorage.setItem('dk_leave',String(Date.now()));}catch(e){}
+  history.go(-k);setTimeout(out,2500);},400);
+}
+/* 옛 사파리·파이어폭스(Navigation API 없음): 뒤로 간 곳이 또 우리 화면이면 이어서 나감. 뒤로 가서 온 때만 — 링크로 새로 열면 그대로 앱 */
+window.addEventListener('pageshow',function(ev){try{
+ var at=+sessionStorage.getItem('dk_leave')||0;if(!at)return;sessionStorage.removeItem('dk_leave');
+ var nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,old=performance.navigation&&performance.navigation.type===2;
+ if(Date.now()-at<6000&&(ev.persisted||nv==='back_forward'||old))setTimeout(leaveTab,50);
+}catch(e){}});
 /* 사용법 = 넘겨 보기(단계마다 큰 그림 + 짧은 글). 앱은 howto:{steps:[{img:'주소'|{pt:…}, t:{pt:…}, d:{pt:…}}]} — 내용은 앱마다 */
 function hwSteps(){var h=MC.howto;return (h&&h.steps)||[];}
 function openHowto(start){
