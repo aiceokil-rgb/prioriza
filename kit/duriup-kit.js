@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.15 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.16 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -17,6 +17,7 @@
  *     1.4.13 [KIL·기획부 1218]: 더 보기 맨 아래(바닥 위)에 두 줄 — "{by} — do bolso ao negócio."(표어는 어느 언어든 포어 그대로) · "{oth}" → duriup.com.br/apps/ (새 창, utm). 글 T2·링크 T1 밑줄
  *     1.4.14 [기획부·KIL 1219, 검증실 1219]: 더 보기 맨 아래 둘째 줄("다른 무료 앱 보기") 뺌 — "Mais apps da Duriup" 줄과 뜻 겹침. 대신 앱 목록 창 맨 아래(닫기 위)에 "Ver todos no site ›"(5개 언어) → duriup.com.br/apps/ (utm_campaign=mais_lema 그대로, 통계 mais_row row=site_apps 그대로). 표어 줄은 그대로. ko 표기 Duriup 으로 하나(moreTitle·by)
  *     1.4.15 [KIL 1219·1222]: 나가기 쉽게 — ① init nav.home: 어디서든 뒤로 가기 많아야 두 번(다른 탭 → 첫 화면 → 나감) ② 머리줄 = (?) · Sair 두 개(테마·언어는 더 보기 줄로) ③ Sair = "Sair do app?" Sim/Não → 앱은 닫고, 못 닫는 곳(브라우저)은 닫는 법 그림 (GA exit_tap) ④ 더 보기 표어 아래 "Parcerias e criadores" 메일·인스타 (GA partner_tap)
+ *     1.4.16 [KIL 1224]: ① 나가기 — 안내 창에 까닭 + "나가기" 단추, 누르면 바로 나감(leaveTab, Prioriza 방) · "나갈까요?" 창에서 뒤로 = 창만 닫힘(CloseWatcher 있는 크롬) ② 창을 닫자마자 다른 탭으로 옮겨도 첫 화면으로 안 돌아감 — 앱이 부른 history.back() 이 끝난 뒤 칸을 맞춤(Xapp 방) ③ 새 소식 이메일 칸 늘 16px 이상 ④ 아이폰 홈 화면 앱 머리줄이 빈 채 남는 것(Quantinho 방) ⑤ 꼬리표 kwai-·ig-·fb-·tiktok- = social, v- = video
  *     1.4.11 [KIL 1214]: 의견 창은 폼 주소가 없어도 늘 글 칸 — WhatsApp·이메일은 글을 써야 열림(비면 '먼저 의견을 써 주세요'), 보내는 글 = [앱 이름] + 쓴 글
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
@@ -90,10 +91,10 @@ var IC_ADD='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="
 var IC_OK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 
 /* ── 띄우는 화면(시트) 하나 ── */
-function sheet(html,onOpen,noNav){ // noNav(1.4.15): 뒤로 가기 칸을 남기지 않는 창 — 나가는 법 안내(여기서 뒤로 = 그대로 나감)
+function sheet(html,onOpen,noNav,onClose){ // noNav(1.4.15): 뒤로 가기 칸을 남기지 않는 창 — 나가는 법 안내(여기서 뒤로 = 그대로 나감)
  var ov=document.createElement('div');ov.className=noNav?'dk-ovn':'dk-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
  ov.innerHTML='<div class="dk-sh">'+html+'</div>';
- function close(){if(!ov.parentNode)return;ov.parentNode.removeChild(ov);document.removeEventListener('keydown',key);if(!noNav)ovClosed(ov);}
+ function close(){if(!ov.parentNode)return;ov.parentNode.removeChild(ov);document.removeEventListener('keydown',key);if(!noNav)ovClosed(ov);if(onClose)onClose();}
  function key(e){if(e.key==='Escape'&&(noNav||!NAV.cw))close();}
  ov.addEventListener('click',function(e){if(e.target===ov||e.target.hasAttribute('data-dk-close'))close();});
  document.addEventListener('keydown',key);
@@ -101,6 +102,11 @@ function sheet(html,onOpen,noNav){ // noNav(1.4.15): 뒤로 가기 칸을 남기
  if(onOpen)onOpen(ov.firstChild,close);
  return close;
 }
+
+/* 1.4.16 아이폰 홈 화면 앱: 새 판으로 바뀐 직후 붙박이(sticky) 머리줄이 빈 채 남음 → 열린 뒤 2px 밀었다 되돌리면 그려짐 [Quantinho 1223, 아이폰 6s·iOS 15.8 실측]. 이미 내렸거나 글을 쓰는 중이면 안 함 */
+function iosPaint(){if(iosPaint.on||!isIOS()||!standalone())return;iosPaint.on=true;
+ function go(){var a=document.activeElement,y=window.scrollY;if(y>4||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))return;window.scrollTo(0,y+2);setTimeout(function(){if(window.scrollY<=y+3)window.scrollTo(0,y);},60);}
+ [400,1500,3000].forEach(function(ms){setTimeout(go,ms);});}
 
 /* ── 1) 서로 광고 띠 + 우리 앱 더 보기 ── */
 function pick(list){
@@ -313,7 +319,7 @@ function cssMais(){
  '.dk-m-wa{background:#25d366;color:#04140b;border:none;font-weight:700;min-height:46px;border-radius:13px;font-size:.92rem;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}'+
  '.dk-m-fi{width:100%;background:'+S2+';border:1px solid '+FB+';border-radius:12px;color:'+T1+';font-size:16px;padding:11px 13px;outline:none;transition:'+TF+'}.dk-m-fi:focus{border-color:'+G+';box-shadow:0 0 0 3px '+GT+'}'+ // 1128 OrcaPix 건의: 테두리가 바탕과 구분되게
  '.dk-m-fi option{background:var(--bg2,var(--surf,#fff));color:'+T1+'}textarea.dk-m-fi{resize:vertical;min-height:96px}'+
- '.dk-m-nrow{display:flex;flex-direction:column;gap:8px;margin-top:12px}.dk-m-nrow .dk-m-fi{width:100%;min-height:54px;font-size:1.05rem;padding:12px 14px}.dk-m-nrow .dk-m-p{min-height:52px}'+
+ '.dk-m-nrow{display:flex;flex-direction:column;gap:8px;margin-top:12px}.dk-m-nrow .dk-m-fi{width:100%;min-height:54px;font-size:max(16px,1.05rem);padding:12px 14px}.dk-m-nrow .dk-m-p{min-height:52px}'+
  '.dk-m-sug{display:none;flex-direction:column;background:var(--surf,#fff);border:1px solid '+GB+';border-radius:12px;overflow:hidden;margin-top:-4px}.dk-m-sug.on{display:flex}'+
  '.dk-m-sug button{border:none;border-bottom:1px solid '+BD+';background:transparent;color:'+T1+';text-align:left;padding:12px 14px;font-size:1rem;min-height:46px;cursor:pointer}.dk-m-sug button:last-child{border-bottom:none}.dk-m-sug button b{color:'+G+'}'+
  '.dk-m-nnote{font-size:.74rem;color:'+T3+';margin-top:8px}.dk-m-ndone{display:none;margin-top:10px;font-size:.88rem;color:'+G+';font-weight:600}'+
@@ -431,6 +437,8 @@ function maisNotifyDone(){var b=MC.mount&&MC.mount.querySelector('.dk-m-ntf');if
  * 켜는 법: init({stats:true}) 또는 더 일찍 잡으려면 <head> 에서 kit 를 defer 없이 읽고 DuriupKit.stats({app:'…'}). 앱 처리방침에 GA 한 줄 필요. */
 var GA_DEFAULT='G-7KKRM14D7Y'; // 두리업 앱 공용(처음 SorteMax 에서 만든 속성). 바꿀 때는 여기 한 곳
 // yt- 로 시작하는 꼬리표(yt-duriup-desc·yt-cine-cmt 등)는 표에 없어도 video [기획부·홍보실 1208, kit 1.4.2]
+// 1.4.16: kwai-·ig-·fb-·tiktok- 로 시작 = social, 짧은 주소 v-(어느 플랫폼인지는 모름) = video [기획부·홍보실 1224]
+function srcMed(s){return SRC_MED[s]||(/^(yt|v)-/.test(s)?'video':/^(kwai|ig|fb|tiktok)-/.test(s)?'social':'link');}
 var SRC_MED={'yt-duriup':'video','yt-cine':'video','yt-sogno':'video','ig':'social','fb':'social','threads':'social','tiktok':'social','kwai':'social','blog':'blog','wa':'whatsapp'};
 // 페이지가 열릴 때 처음 ?src 값 — stats() 가 주소에서 지우기 전에 kit 를 읽는 순간 잡아 둔다. 없으면 null [기획부 1206]
 // 1.4.3: 앱·통계가 주소를 지우기 전에 처음 주소를 잡아 두고(Q0·H0) 이 탭(sessionStorage)에도 남긴다 — appStart 판정·src()·?dkenv= 가 지워진 뒤에도 같은 값 [앱기획 1208 점검 1]
@@ -457,7 +465,7 @@ function stats(opt){
  if(testVisit(src)){window.DK_GA_OFF=true;return;} // gtag 는 남겨 두어 앱의 gtag('event') 가 깨지지 않게, GA 스크립트는 안 읽음
  window.gtag('js',new Date());
  var cfg={app_name:app};
- if(src){try{var u=new URL(location.href);u.searchParams.delete('src');u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',SRC_MED[src]||(/^yt-/.test(src)?'video':'link'));u.searchParams.set('utm_campaign','duriup-'+app);cfg.page_location=u.toString();}catch(e){}
+ if(src){try{var u=new URL(location.href);u.searchParams.delete('src');u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',srcMed(src));u.searchParams.set('utm_campaign','duriup-'+app);cfg.page_location=u.toString();}catch(e){}
   try{localStorage.setItem('dk_src_last',src);if(!localStorage.getItem('dk_src_first'))localStorage.setItem('dk_src_first',src);}catch(e){}}
  window.gtag('config',id,cfg);
  if(src){window.gtag('event','src_visit',{src:src,app:app});
@@ -470,11 +478,19 @@ function stats(opt){
  *  열린 창(kit 시트·앱이 알려 준 창)이 있으면 그 창만 닫고, 없으면 바로 전 탭으로. 처음 화면에서만 앱을 나감.
  * 1.4.15 nav.home(첫 화면 탭 id)을 주면: 첫 화면 → 다른 탭만 한 칸, 다른 탭끼리는 칸을 바꿔 치움, 첫 화면으로 가면 칸을 되돌림 → 어디서든 많아야 두 번이면 나감 [KIL 1219].
  * 앱이 넘기는 것: overlays(창 선택자 목록), showTab(탭 id 로 바꾸는 함수), tab(지금 탭 id). 탭을 사람이 바꿀 때 DuriupKit.navTab(id). */
-var NAV={on:false,skip:0,cur:null,inPop:false,opt:{}},OPEN=[];
+var NAV={on:false,skip:0,cur:null,inPop:false,opt:{},q:[]},OPEN=[];
 /* 1.4.15 nav.home 방식: "있어야 할 칸 수"(다른 탭이면 1 + 열린 창 수)를 세고 sync 가 실제 칸을 거기에 맞춘다. 되돌리는 중(wait)에는 기다렸다 다시 맞춤.
  * 칸 = history 기록 {dkD:깊이,dkB:바닥 탭,dkTab:지금 탭}. nav.direct(앱이 history 를 따로 안 쓰는 앱만) + 안드로이드 설치 앱이면 기록 대신 CloseWatcher
  * → 기록이 한 칸으로 남아 Sair 가 window.close() 로 앱을 정말 닫을 수 있다(기록이 두 칸 이상이면 크롬이 막음) [실측 1222 개인폰 크롬 159] */
 var WT=[];
+/* 1.4.16 창을 닫자마자 다른 탭 [Xapp 1223]: 앱이 자기 창을 닫으며 부른 history.back() 은 조금 뒤에 끝나는데, 그 사이 새 탭 칸을 쌓으면 그 back 이 새 탭까지 되돌려 첫 화면이 됐음
+ * → 앱의 back()·go() 를 알아채(ext) 끝날 때까지 칸 맞추기를 미룬다(dirty). 느린 폰에서 kit 자신의 되돌리기가 늦게 끝나는 것(late)도 사람이 누른 뒤로와 가름 */
+function hGo(n){return History.prototype.go.call(history,n);}
+function extEnd(){clearTimeout(NAV.xt);NAV.ext=0;var q=NAV.dirty;NAV.dirty=0;return q;}
+function extOn(){NAV.ext=1;clearTimeout(NAV.xt);NAV.xt=setTimeout(function(){if(!extEnd())return;var s=history.state;if(s&&typeof s.dkD==='number')NAV.d=s.dkD;navSync();},1000);}
+function extWatch(){try{var P=History.prototype;
+ history.back=function(){extOn();return P.back.call(history);};
+ history.go=function(n){if(+n)extOn();return P.go.apply(history,arguments);};}catch(e){}}
 function want(){return (NAV.cur&&NAV.cur!==NAV.base?1:0)+OPEN.length;}
 function navSt(d,ov){var o={dkD:d,dkB:NAV.base,dkTab:d?NAV.cur:NAV.base};if(ov)o.dkOv=1;return o;}
 function navSync(){
@@ -482,9 +498,9 @@ function navSync(){
   while(WT.length<want()){(function(){var w;try{w=new CloseWatcher();}catch(e){}if(!w){WT.push({destroy:function(){}});return;}
    w.onclose=function(){var i=WT.indexOf(w);if(i<0)return;WT.splice(i,1);navDown(WT.length);};WT.push(w);})();}
   return;}
- if(NAV.wait)return;var n=want();
+ if(NAV.wait)return;if(NAV.ext){NAV.dirty=1;return;}var n=want();
  try{
-  if(NAV.d>n){NAV.wait=1;NAV.to=n;clearTimeout(NAV.tm);NAV.tm=setTimeout(function(){NAV.wait=0;var s=history.state;if(s&&typeof s.dkD==='number')NAV.d=s.dkD;else NAV.d=n;navSync();},500);history.go(n-NAV.d);return;}
+  if(NAV.d>n){NAV.wait=1;NAV.to=n;clearTimeout(NAV.tm);NAV.tm=setTimeout(function(){NAV.wait=0;NAV.late={to:n,at:Date.now()};var s=history.state;if(s&&typeof s.dkD==='number')NAV.d=s.dkD;else NAV.d=n;navSync();},500);hGo(n-NAV.d);return;}
   while(NAV.d<n){NAV.d++;history.pushState(navSt(NAV.d,OPEN.length&&NAV.d>n-OPEN.length),'');}
   var h=history.state||{},tb=NAV.d?NAV.cur:NAV.base;if(h.dkTab!==tb||h.dkD!==NAV.d)history.replaceState(Object.assign({},h,{dkD:NAV.d,dkB:NAV.base,dkTab:tb}),'');
  }catch(e){NAV.d=n;}
@@ -496,8 +512,11 @@ function navDown(d){
  navSync();}
 function navShow(t){NAV.inPop=true;NAV.cur=t;try{if(NAV.opt.showTab)NAV.opt.showTab(t);}catch(e){}NAV.inPop=false;tr('back_tab',{tab:t});}
 function navPop(ev){
- var s=ev.state||{},d=s.dkD;if(typeof d!=='number')return; // 앱이 만든 칸
+ var s=ev.state||{},d=s.dkD;
+ if(NAV.ext&&!NAV.wait&&extEnd()){if(typeof d==='number')NAV.d=d;navSync();return;} // 앱이 부른 뒤로가 끝남 → 그 사이 바뀐 탭에 칸을 맞춤
+ if(typeof d!=='number')return; // 앱이 만든 칸
  if(NAV.wait){NAV.d=d;if(d===NAV.to){NAV.wait=0;clearTimeout(NAV.tm);navSync();}return;}
+ var lt=NAV.late;NAV.late=null;if(lt&&d===lt.to&&Date.now()-lt.at<3000){NAV.d=d;navSync();return;} // 늦게 끝난 kit 자신의 되돌리기
  var was=NAV.d;NAV.d=d;if(d<was)navDown(d);
  else if(d>was){if(s.dkTab&&!s.dkOv&&s.dkTab!==NAV.cur&&!OPEN.length)navShow(s.dkTab);navSync();} // 앞으로 가기(PC)
 }
@@ -507,14 +526,19 @@ function hidMode(e,spec){if(spec&&spec.openClass)return 'open';var hc=(spec&&spe
 function ovCloseFn(e,spec){return function(){if(spec&&spec.openClass){e.classList.remove(spec.openClass);return;}
  if(e._dkHm==='attr'){e.hidden=true;return;}e.classList.add((spec&&spec.hiddenClass)||NAV.opt.hiddenClass||'hidden');};}
 function ovOpened(el,close){if(!NAV.on)return;for(var i=0;i<OPEN.length;i++)if(OPEN[i].el===el)return;
- OPEN.push({el:el,close:close});if(NAV.base){navSync();return;}try{history.pushState({dkOv:1,dkTab:NAV.cur},'');}catch(e){}}
+ OPEN.push({el:el,close:close});if(NAV.base){navSync();return;}putSt({dkOv:1,dkTab:NAV.cur},el);}
+/* nav.home 없이 앱이 주소(#/…)로 탭을 옮기는 경우(OrçaPix): kit 창을 닫은 back() 이 끝나기 전에 누른 것은 잠깐 잡아 두었다가 끝나면 이어서 누름 */
+function tapHold(e){if(!(NAV.skip>0)||Date.now()-NAV.skAt>600||!e.target||!e.target.click)return;e.preventDefault();e.stopImmediatePropagation();NAV.tap=e.target;clearTimeout(NAV.tt);NAV.tt=setTimeout(tapGo,600);}
+function tapGo(){clearTimeout(NAV.tt);var x=NAV.tap;NAV.tap=null;if(x)setTimeout(function(){window.removeEventListener('click',tapHold,true);try{x.click();}finally{window.addEventListener('click',tapHold,true);}},0);}
+function putSt(o,el){if(NAV.skip>0){NAV.q.push({o:o,el:el});return;}try{history.pushState(o,'');}catch(e){}} // 되돌리는 중이면 끝난 뒤에 쌓음
 function ovClosed(el){if(!NAV.on)return;var i=-1;for(var j=0;j<OPEN.length;j++)if(OPEN[j].el===el)i=j;if(i<0)return;OPEN.splice(i,1);if(NAV.base){navSync();return;}
- if(el._dkPop){el._dkPop=false;return;}NAV.skip++;try{history.back();}catch(e){NAV.skip--;}} // 단추로 닫으면 그 창 몫의 기록도 지움
+ if(el._dkPop){el._dkPop=false;return;}for(var q=0;q<NAV.q.length;q++)if(NAV.q[q].el===el){NAV.q.splice(q,1);return;}
+ NAV.skip++;NAV.skAt=Date.now();try{history.back();}catch(e){NAV.skip--;}} // 단추로 닫으면 그 창 몫의 기록도 지움
 function watch(e,spec){var was=ovVis(e,spec);if(!was)e._dkHm=hidMode(e,spec);if(was)ovOpened(e,ovCloseFn(e,spec));
  new MutationObserver(function(){var now=ovVis(e,spec);if(!now)e._dkHm=hidMode(e,spec)||e._dkHm;if(now===was)return;was=now;if(now)ovOpened(e,ovCloseFn(e,spec));else ovClosed(e);}).observe(e,{attributes:true,attributeFilter:['class','hidden']});}
 function onPop(ev){
  if(NAV.base){if(!NAV.cw)navPop(ev);return;}
- if(NAV.skip>0){NAV.skip--;return;}
+ if(NAV.skip>0){NAV.skip--;if(!NAV.skip){NAV.q.splice(0).forEach(function(x){putSt(x.o,x.el);});tapGo();}return;}
  if(OPEN.length){var o=OPEN[OPEN.length-1];o.el._dkPop=true;o.close();tr('back_close',{});return;}
  var t=ev.state&&ev.state.dkTab;
  if(t&&t!==NAV.cur&&NAV.opt.showTab){NAV.inPop=true;NAV.cur=t;try{NAV.opt.showTab(t);}catch(e){}NAV.inPop=false;tr('back_tab',{tab:t});}
@@ -525,13 +549,13 @@ function navInit(opt){
   NAV.cw=!!NAV.opt.direct&&typeof window.CloseWatcher==='function'&&/Android/i.test(navigator.userAgent||'')&&(standalone()||inPlayApp());
   NAV.d=!NAV.cw&&hs.dkD||0;NAV.base=NAV.opt.under===false?(NAV.d&&hs.dkB||NAV.cur):NAV.opt.home;
   if(!NAV.cw&&!NAV.d)try{history.replaceState(Object.assign({},hs,navSt(0)),'');}catch(e){}
-  navSync();} // under:false = 링크로 다른 탭에서 시작해도 첫 화면을 밑에 깔지 않음
+  if(!NAV.cw)extWatch();navSync();} // under:false = 링크로 다른 탭에서 시작해도 첫 화면을 밑에 깔지 않음
  else try{var s=history.state||{};if(!s.dkTab&&NAV.cur){s=Object.assign({},s,{dkTab:NAV.cur});history.replaceState(s,'');}}catch(e){}
  (NAV.opt.overlays||[]).forEach(function(spec){var sel=typeof spec==='string'?spec:spec.sel,sp=typeof spec==='string'?null:spec;
   document.querySelectorAll(sel).forEach(function(e){watch(e,sp);});});
- window.addEventListener('popstate',onPop);
+ window.addEventListener('popstate',onPop);if(!NAV.base)window.addEventListener('click',tapHold,true);
 }
-function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;NAV.cur=t;if(NAV.base){navSync();return;}try{history.pushState({dkTab:t},'');}catch(e){}}
+function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;NAV.cur=t;if(NAV.base){navSync();return;}putSt({dkTab:t});}
 
 /* ── 6) kit 1.4 설치 부품 + 더 보기 줄 목록 [기획부 1207 · KIL 1207 (가) 줄 목록, 제목 없음] ──
  * 시험: 주소에 ?dkenv=chrome|inapp|nosig|ios|ios26|ios18|iosbr|iosin|installed|off|store 를 붙이면 그 휴대폰 상태로 보임(견본 확인용). 1.4.3 부터 그 탭에 남고 ?dkenv=real 로 끝. */
@@ -803,9 +827,11 @@ function renderHead(){var m=HC.mount;if(!m)return;cssInst(); // 1.4.15: (?) · S
   if(a==='help'){var f=headHelp();if(f)f();}else if(a==='exit')askExit();};});}
 /* ── 7) 나가기 [KIL 1219] ── 묻고 → 첫 화면으로 되돌리고 → window.close(). 닫혔다고 말하지 않는다: 아직 보이면 못 닫힌 것이라 나가는 법을 그림으로 */
 function askExit(){
- tr('exit_tap',{step:'ask',env:exEnv()});
- sheet('<div class="dk-ex"><h3>'+esc(ti('exQ'))+'</h3><button type="button" class="dk-ex-b dk-p" data-dk-ex="y">'+esc(ti('exY'))+'</button><button type="button" class="dk-ex-b dk-ex-n" data-dk-ex="n">'+esc(ti('exN'))+'</button></div>',
-  function(b,close){b.querySelectorAll('[data-dk-ex]').forEach(function(x){x.onclick=function(){var y=x.getAttribute('data-dk-ex')==='y';tr('exit_tap',{step:y?'yes':'no',env:exEnv()});close();if(y){if(exEnv()==='browser')exitGuide();else doExit();}};});},true); // Prioriza 1224: 이 창은 기록 칸을 남기지 않음(남기면 크롬이 탭 닫기를 막음)
+ tr('exit_tap',{step:'ask',env:exEnv()});var cw=null;
+ var close0=sheet('<div class="dk-ex"><h3>'+esc(ti('exQ'))+'</h3><button type="button" class="dk-ex-b dk-p" data-dk-ex="y">'+esc(ti('exY'))+'</button><button type="button" class="dk-ex-b dk-ex-n" data-dk-ex="n">'+esc(ti('exN'))+'</button></div>',
+  function(b,close){b.querySelectorAll('[data-dk-ex]').forEach(function(x){x.onclick=function(){var y=x.getAttribute('data-dk-ex')==='y';tr('exit_tap',{step:y?'yes':'no',env:exEnv()});close();if(y){if(exEnv()==='browser')exitGuide();else doExit();}};});},true,function(){var w=cw;cw=null;if(w)try{w.destroy();}catch(e){}}); // Prioriza 1224: 이 창은 기록 칸을 남기지 않음(남기면 크롬이 탭 닫기를 막음)
+ // 1.4.16: 기록 칸 없이도 뒤로 가기 = 이 창만 닫힘. CloseWatcher 가 없는 곳(아이폰 사파리 등)은 전처럼 뒤로 = 앞 화면
+ if(typeof window.CloseWatcher==='function')try{cw=new CloseWatcher();cw.onclose=function(){if(!cw)return;cw=null;tr('exit_tap',{step:'no',env:exEnv()});close0();};}catch(e){cw=null;}
 }
 function exEnv(){return inPlayApp()?'play':standalone()?'app':inApp()?'inapp':'browser';}
 function doExit(){
@@ -848,10 +874,11 @@ function leaveTab(){
   var n=window.navigation&&navigation.currentEntry,k=n?n.index+1:((history.state&&history.state.dkD)||0)+1;
   if(n?history.length<=navigation.entries().length:history.length<=k)return out();
   try{sessionStorage.setItem('dk_leave',String(Date.now()));}catch(e){}
-  history.go(-k);setTimeout(out,2500);},400);
+  hGo(-k);setTimeout(out,2500);},400);
 }
 /* 옛 사파리·파이어폭스(Navigation API 없음): 뒤로 간 곳이 또 우리 화면이면 이어서 나감. 뒤로 가서 온 때만 — 링크로 새로 열면 그대로 앱 */
 window.addEventListener('pageshow',function(ev){try{
+ if(ev.persisted)document.querySelectorAll('[data-dk-leave]').forEach(function(x){x.disabled=false;});
  var at=+sessionStorage.getItem('dk_leave')||0;if(!at)return;sessionStorage.removeItem('dk_leave');
  var nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type,old=performance.navigation&&performance.navigation.type===2;
  if(Date.now()-at<6000&&(ev.persisted||nv==='back_forward'||old))setTimeout(leaveTab,50);
@@ -909,14 +936,14 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.15',
+ version:'1.4.16',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
   if(typeof C.fbMount==='string')C.fbMount=document.querySelector(C.fbMount);
   if(C.stats)stats(typeof C.stats==='object'?C.stats:{app:C.app});
   if(C.nav!==false)navInit(typeof C.nav==='object'?C.nav:{});
-  css();cssInst();loadAds();renderFbButton();appCheck();if(!inAppLinks.on){inAppLinks.on=true;inAppLinks();}if(document.body)inkWatch();else document.addEventListener("DOMContentLoaded",inkWatch);if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
+  iosPaint();css();cssInst();loadAds();renderFbButton();appCheck();if(!inAppLinks.on){inAppLinks.on=true;inAppLinks();}if(document.body)inkWatch();else document.addEventListener("DOMContentLoaded",inkWatch);if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
    var x=e.target.closest&&e.target.closest('[data-dk-feedback],[data-dk-install],[data-dk-apps]');if(!x)return;
