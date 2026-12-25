@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.4.16 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.4.19 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -17,6 +17,11 @@
  *     1.4.13 [KIL·기획부 1218]: 더 보기 맨 아래(바닥 위)에 두 줄 — "{by} — do bolso ao negócio."(표어는 어느 언어든 포어 그대로) · "{oth}" → duriup.com.br/apps/ (새 창, utm). 글 T2·링크 T1 밑줄
  *     1.4.14 [기획부·KIL 1219, 검증실 1219]: 더 보기 맨 아래 둘째 줄("다른 무료 앱 보기") 뺌 — "Mais apps da Duriup" 줄과 뜻 겹침. 대신 앱 목록 창 맨 아래(닫기 위)에 "Ver todos no site ›"(5개 언어) → duriup.com.br/apps/ (utm_campaign=mais_lema 그대로, 통계 mais_row row=site_apps 그대로). 표어 줄은 그대로. ko 표기 Duriup 으로 하나(moreTitle·by)
  *     1.4.15 [KIL 1219·1222]: 나가기 쉽게 — ① init nav.home: 어디서든 뒤로 가기 많아야 두 번(다른 탭 → 첫 화면 → 나감) ② 머리줄 = (?) · Sair 두 개(테마·언어는 더 보기 줄로) ③ Sair = "Sair do app?" Sim/Não → 앱은 닫고, 못 닫는 곳(브라우저)은 닫는 법 그림 (GA exit_tap) ④ 더 보기 표어 아래 "Parcerias e criadores" 메일·인스타 (GA partner_tap)
+ *     1.4.20 [KIL 1225]: 다른 우리 앱에서 온 손님이 "지금 업데이트"로 다시 열면(앞 주소 = 자기 자신) "설치됨"으로 보고 띠를 숨기던 것 고침. 그때 잘못 남은 표시(pwa2)도 안 믿음.
+ *     1.4.19 [KIL 1225]: 뒤로 가기 = 바로 전에 보던 화면, 첫 화면에서는 "한 번 더 누르면 나가요" 뒤 2.5초 안에 한 번 더 누를 때만 나감. ‹ › 단추는 화면 아래 왼쪽(띠가 아래 붙은 앱은 띠 안). 앞 앱으로 돌아가기 줄.
+ *             nav.home+direct 인 앱은 저절로, 나머지는 nav.hist:true. 앱이 만든 창은 layer·layerOff, 주소로 화면을 옮기는 앱은 navReplace(이름, 밑에 깔 화면).
+ *     1.4.18 [KIL 1225 급함]: 설치 띠 — 설치한 우리 앱(Play·웹앱) 안에서 다른 우리 앱을 열면 standalone 이 참이라 "이미 설치됨"으로 보고 표시까지 남기던 것을 고침(guest). 잘못 남은 옛 표시는 저절로 지움
+ *     1.4.17 [KIL 1225]: 글자 150%(폭 340 이하)에서만 — 설치 카드는 이름·설명·단추를 줄로 나눔 · 더 보기 줄 설명 글이 줄을 바꿈 · 머리줄 단추를 조금 작게, 그래도 앱 이름을 가리면 단추를 아랫줄로(headFit). 폭 341 부터는 그대로 [Turno·Quantinho 방]
  *     1.4.16 [KIL 1224]: ① 나가기 — 안내 창에 까닭 + "나가기" 단추, 누르면 바로 나감(leaveTab, Prioriza 방) · "나갈까요?" 창에서 뒤로 = 창만 닫힘(CloseWatcher 있는 크롬) ② 창을 닫자마자 다른 탭으로 옮겨도 첫 화면으로 안 돌아감 — 앱이 부른 history.back() 이 끝난 뒤 칸을 맞춤(Xapp 방) ③ 새 소식 이메일 칸 늘 16px 이상 ④ 아이폰 홈 화면 앱 머리줄이 빈 채 남는 것(Quantinho 방) ⑤ 꼬리표 kwai-·ig-·fb-·tiktok- = social, v- = video
  *     1.4.11 [KIL 1214]: 의견 창은 폼 주소가 없어도 늘 글 칸 — WhatsApp·이메일은 글을 써야 열림(비면 '먼저 의견을 써 주세요'), 보내는 글 = [앱 이름] + 쓴 글
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
@@ -123,6 +128,7 @@ function renderStrip(){
  m.querySelector('[data-dk-more]').textContent=t('more');
  m.querySelector('[data-dk-more]').onclick=function(){openApps();};
  m.querySelector('.dk-ad').onclick=function(){tr('house_ad_click',{ad_id:ADS[idx]&&ADS[idx].id,place:'strip'});};
+ if(NAV.opt.hist)hiUI();
 }
 function fillAd(m,a){
  var el=m.querySelector('.dk-ad');el.href=adHref(a);
@@ -223,11 +229,12 @@ function iosGuide(from,k){
    '<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>',function(b){
    var c=b.querySelector('[data-dk-copy]');if(c)c.onclick=function(){copyT(cleanUrl(),function(){mtoast(ti('copiedI'),true);});tr('install_copy',{kind:k});};});
   renderInstallBits();return;}
- var br=k==='iosbr',v26=k==='ios26'||(k==='ios'&&safariVer()>=26);
+ var gu=guest()?1:0,br=k==='iosbr',v26=k==='ios26'||(k==='ios'&&safariVer()>=26);
  function st(ic,n,b,sm){return '<li><span class="dk-ic'+(ic.length>1?' dk-ic2':'')+'">'+ic.join('')+'</span><div><b>'+n+'. '+esc(ti(b))+'</b><small>'+esc(ti(sm))+'</small></div></li>';}
- var h='<h3>'+esc(ti('gT'))+'</h3><p class="dk-sub">'+esc(ti(br?'gSb':'gS'))+'</p><ol class="dk-steps">'+
-  (br?st([IC_SHARE],1,'b1','b1b'):v26?st([IC_MORE,IC_SHARE],1,'g1','g1b'):st([IC_SHARE],1,'g1o','g1ob'))+
-  st([IC_ADD],2,'g2','g2b')+st([IC_OK],3,v26?'g3':'g3o',br?'b3b':'g3b')+'</ol>'+
+ var h='<h3>'+esc(ti('gT'))+'</h3><p class="dk-sub">'+esc(ti(gu?'giS':br?'gSb':'gS'))+'</p><ol class="dk-steps">'+
+  (gu?st(['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M16.500 7.500l-3 6-6 3 3-6z"/></svg>'],1,'gi0','gi0b'):'')+ // 1.4.18: 홈 화면 앱 안에서 열린 창(앱 안 사파리)의 공유에는 "홈 화면에 추가"가 없음 [아이폰 iOS 15 실측 1225] → 나침반으로 사파리부터
+  (br?st([IC_SHARE],1+gu,'b1','b1b'):v26?st([IC_MORE,IC_SHARE],1+gu,'g1','g1b'):st([IC_SHARE],1+gu,'g1o','g1ob'))+
+  st([IC_ADD],2+gu,'g2','g2b')+st([IC_OK],3+gu,v26?'g3':'g3o',br?'b3b':'g3b')+'</ol>'+
   '<p class="dk-after">'+esc(ti('after'))+'</p>'+fin;
  sheet(h);renderInstallBits();
 }
@@ -491,9 +498,79 @@ function extOn(){NAV.ext=1;clearTimeout(NAV.xt);NAV.xt=setTimeout(function(){if(
 function extWatch(){try{var P=History.prototype;
  history.back=function(){extOn();return P.back.call(history);};
  history.go=function(n){if(+n)extOn();return P.go.apply(history,arguments);};}catch(e){}}
+/* ── 뒤로 가기 2 (1.4.19) [KIL 1225 — 1219 "많아야 두 번"을 대신함]: nav.hist:true 이거나 nav.home+direct 인 앱(끄려면 hist:false). 본 화면을 차례로 적어 두고(ST·PI) 뒤로 = 바로 전 화면(창 → 전 탭 → …), 맨 처음이면 알려 주고 2.5초 안에 한 번 더 누를 때만 나감.
+ * 기록(history)은 쌓지 않는다: 안드로이드 크롬 = CloseWatcher 하나를 늘 켜 둠(들어오자마자 눌러도 잡힘, 기록 한 칸이라 나가기가 탭을 닫을 수 있음).
+ * 없는 곳 = 문지기 칸(dkG 0) 위에 한 칸(dkG 1)만 두고, 뒤로 와서 문지기에 닿으면 처리한 뒤 다시 앞 칸으로 */
+var ST=[],PI=0,HY=0,HW=null,HX=0,HT=0,HG=0,HU='',HE=null;
+function hiCW(){return typeof window.CloseWatcher==='function'&&/Android/i.test(navigator.userAgent||'')&&!/; wv\)/.test(navigator.userAgent||'');} // 웹뷰는 CloseWatcher 대신 기록 칸으로
+function hiInit(){window.addEventListener('scroll',function(){HY=window.scrollY;},{passive:true}); // 앱이 화면을 바꾸는 도중에 재면 이미 줄어 있음 → 굴릴 때마다 적어 둠
+ if(NAV.opt.arrowsAd){var ss=document.createElement('style');ss.textContent=NAV.opt.arrowsAd+'{margin-left:104px!important}';document.head.appendChild(ss);}
+ if(window.MutationObserver){var mo=function(){new MutationObserver(hiLater).observe(document.body,{childList:true,subtree:true});};if(document.body)mo();else document.addEventListener('DOMContentLoaded',mo);}
+ ['resize','focusin','focusout','click','scroll'].forEach(function(v){window.addEventListener(v,hiLater,{passive:true});});
+ ST=[{t:NAV.cur,y:0}];PI=0;
+ hiCatch();if(HX)hiBye(true);hiUI();hiRet();}
+var HCT=0;
+function hiCatch(){if(HCT)return;HCT=1; // 뒤로 붙잡기. init 이 늦는 앱은 hold() 로 먼저
+ if(hiCW()){window.addEventListener('keydown',function(e){if(e.key==='Escape')HE={t:Date.now(),n:OPEN.length};},true);hiArm();}
+ else{window.addEventListener('popstate',function(e){var g=e.state&&e.state.dkG;if(g===0){HG=0;hiBack('sys');}else if(g===1){HG=1;if(HU&&HU!==location.href)try{history.replaceState(history.state,'',HU);}catch(x){}HU='';}});
+  var h=history.state||{};
+  if(h.dkG===1)HG=1; // 새로 고침
+  else{var up=function(){if(HG||HX)return;try{var c=history.state||{};if(c.dkG!==0)history.replaceState(Object.assign({},c,{dkG:0}),'');history.pushState(Object.assign({},history.state||{},{dkG:1}),'');HG=1;}catch(e){}}; // Next.js 가 기록에 적어 둔 것(__NA)을 같이 옮김
+   if(NAV.opt.lateGuard&&!/Android/i.test(navigator.userAgent||'')){var ng=0,nt=setInterval(function(){if((history.state||{}).__NA||++ng>80){clearInterval(nt);up();}},100);}
+   else if(/Android/i.test(navigator.userAgent||''))['pointerup','keydown'].forEach(function(v){window.addEventListener(v,up,true);});else up();}}} // 크롬 계열은 만지기 전에 쌓은 칸을 건너뜀 → 처음 만질 때
+function hiArm(){if(HW||HX)return;try{HW=new CloseWatcher();HW.onclose=function(){HW=null;if(HE&&Date.now()-HE.t<150&&OPEN.length<HE.n){HE=null;hiArm();return;}hiBack('sys');};}catch(e){HW=null;}}
+function hiHold(mv){if(hiCW())hiArm();else if(!HG){if(mv)Promise.resolve().then(function(){HU=location.href;});hGo(1);}} // mv = 화면이 바뀜 → 앞 칸의 주소도 새 화면 것으로
+function hiBack(from){
+ if(OPEN.length){var o=OPEN.pop();try{o.close();}catch(e){}tr('back_close',{from:from});hiHold();hiUI();return true;}
+ if(PI>0){ST[PI].y=HY;PI--;hiShow();tr('back_tab',{tab:NAV.cur,from:from});hiHold(1);return true;}
+ if(from!=='sys')return false;
+ HX=1;try{hiBye(true);tr('back_ask',{});}catch(e){}clearTimeout(HT);HT=setTimeout(function(){HX=0;hiBye(false);hiHold();},2500);return true;}
+function hiFwd(){if(OPEN.length||PI>=ST.length-1)return;ST[PI].y=HY;PI++;hiShow();tr('fwd_tab',{tab:NAV.cur});}
+function hiShow(){var e=ST[PI];NAV.inPop=true;NAV.cur=e.t;try{if(NAV.opt.showTab)NAV.opt.showTab(e.t);}catch(x){}NAV.inPop=false;
+ var go=function(){try{window.scrollTo({top:e.y||0,behavior:'instant'});}catch(x){window.scrollTo(0,e.y||0);}};go();requestAnimationFrame(go);setTimeout(go,120);hiUI();}
+function hiTab(t){if(HX){clearTimeout(HT);HX=0;hiBye(false);hiHold(1);}ST[PI].y=HY;ST.length=PI+1;ST.push({t:t,y:0});if(ST.length>60)ST.shift();PI=ST.length-1;NAV.cur=t;hiUI();}
+function hiBye(on){var x=document.getElementById('dk-bye');if(!x){if(!on)return;x=document.createElement('div');x.id='dk-bye';x.setAttribute('role','status');document.body.appendChild(x);}x.textContent=ti('bkX');x.classList.toggle('on',!!on);}
+/* ‹ › — 앱 밖으로는 절대 안 나감. 자리: nav.arrows 'bottom'(광고 띠 왼쪽, 띠가 없으면 그 자리에 홀로) | 'head'(머리줄 왼쪽, 로고 자리) */
+function hiUI(){if(!NAV.opt.hist||!document.body)return;var w=NAV.opt.arrows,n=document.getElementById('dk-nv');
+ if(!w){if(n)n.remove();return;}
+ if(!n){n=document.createElement('div');n.id='dk-nv';n.innerHTML='<button type="button" data-dk-nv="b"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-dk-nv="f"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+  n.querySelector('[data-dk-nv=b]').onclick=function(){hiBack('btn');};n.querySelector('[data-dk-nv=f]').onclick=hiFwd;}
+ n.className='dk-nv-'+w;var h=w==='head'&&document.querySelector(NAV.opt.arrowsHead),st=C.stripMount&&C.stripMount.querySelector&&C.stripMount.querySelector('.dk-strip');
+ if(st&&!hiFix(st))st=null;
+ if(h){if(h.firstElementChild!==n)h.insertBefore(n,h.firstChild);}else if(st){if(st.firstElementChild!==n)st.insertBefore(n,st.firstChild);}else if(n.parentElement!==document.body){document.body.appendChild(n);}
+ var so=n.parentElement===document.body;n.classList.toggle('dk-nv-solo',so);if(so)hiPos();
+ var b=n.children[0],f=n.children[1];b.disabled=PI<1&&!OPEN.length;f.disabled=PI>=ST.length-1;b.setAttribute('aria-label',ti('bkB'));f.setAttribute('aria-label',ti('bkF'));
+ var rt=document.querySelector('.dk-ret');if(rt)rt.hidden=NAV.cur!==NAV.base;}
+// 띠가 화면 아래에 붙어 있는 앱(SorteMax·Extrato)은 띠 안 왼쪽, 아니면 같은 자리에 홀로 — 아래에 붙은 막대(탭 줄·재생 줄·보내기 줄) 바로 위
+function hiFix(e){for(;e&&e!==document.body;e=e.parentElement)if(/fixed|sticky/.test(getComputedStyle(e).position))return e;return null;}
+var HP=0,HB=null;
+function hiPos(){var n=document.getElementById('dk-nv');if(!n||!n.classList.contains('dk-nv-solo'))return;
+ var a=document.activeElement,ty=a&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||a.tagName==='INPUT'&&!/checkbox|radio|button|submit|range|file/.test(a.type)||a.isContentEditable);
+ n.hidden=!!(OPEN.length||ty);if(n.hidden)return;n.style.visibility='hidden';
+ if(!n.style.bottom)n.style.bottom='72px';var w=innerWidth,V=Math.round(n.getBoundingClientRect().bottom+parseFloat(n.style.bottom)),y=V,k=0,xs=[24,70,w/2],bar=null,ad=NAV.opt.arrowsAd&&document.querySelector(NAV.opt.arrowsAd);
+ for(;k<4;k++){var top=y;xs.forEach(function(x){var e=document.elementFromPoint(x,y-3),f=e&&!n.contains(e)&&hiFix(e);if(!f)return;var b=f.getBoundingClientRect();if(b.height<innerHeight*.45&&b.top<top&&b.bottom>=y-14){top=b.top;bar=bar||f;}});if(top>=y)break;y=top;}
+ if(!bar&&HB&&HB.isConnected&&HB.offsetHeight&&hiFix(HB)===HB){var hb=HB.getBoundingClientRect();if(hb.bottom>=V-14&&hb.top<V&&hb.top>V*.5){bar=HB;y=hb.top;}}HB=bar;
+ n.style.bottom=(V-y+(ad?13:8))+'px';n.style.visibility='';
+ // 끝까지 굴렸을 때 마지막 줄을 안 가리게 빈 자리(html 이 height:100% 인 앱이 있어 여백 대신 칸을 둠). 아래 막대가 sticky 면(OrçaPix) 그 앞에, 띠가 단추 옆으로 비켜 있으면(nav.arrowsAd) 없음
+ var d=document.documentElement,p=document.getElementById('dk-nv-sp'),sk=bar&&getComputedStyle(bar).position==='sticky';if(ad&&sk){if(p)p.remove();return;}
+ if(!p){p=document.createElement('div');p.id='dk-nv-sp';p.setAttribute('aria-hidden','true');p.style.flex='none';}
+ if(sk){if(bar.previousElementSibling!==p)bar.parentElement.insertBefore(p,bar);if(p.style.height!=='56px')p.style.height='56px';return;}
+ if(p.parentElement!==document.body||p.nextElementSibling&&p.nextElementSibling!==n)document.body.insertBefore(p,n);
+ var sh=p.offsetHeight,long=d.scrollHeight-sh>innerHeight+1;if(!!sh!==long)p.style.height=long?'56px':'0';}
+function hiLater(){if(HP)return;HP=setTimeout(function(){HP=0;hiPos();var r=document.querySelector('.dk-ret');if(!r)hiRet();},220);}
+/* 다른 우리 앱에서 넘어왔으면 첫 화면 맨 위에 "{앞 앱}으로 돌아가기" */
+var APPN={sortemax:['SorteMax','https://sortemax.duriup.com.br/'],cambio:['Duriup Câmbio','https://cambio.duriup.com.br/'],cine:['Cinema Ballad','https://cine.duriup.com.br/'],prioriza:['Prioriza','https://prioriza.duriup.com.br/'],orcapix:['OrçaPix','https://orcapix.duriup.com.br/'],quantinho:['Quantinho','https://quantinho.duriup.com.br/'],extrato:['Extrato','https://extrato.duriup-cambio-server.workers.dev/'],turno:['Turno','https://turno.duriup-cambio-server.workers.dev/']};
+function hiRet(){var k=C.storePrefix+'from',f='';try{var q=new URLSearchParams(location.search);f=q.get('utm_source')==='house'?q.get('utm_medium')||'':'';
+  if(f)sessionStorage.setItem(k,f);else f=sessionStorage.getItem(k)||'';}catch(e){}
+ var a=APPN[f],m=C.installMount;if(!a||f===C.app)return;if(typeof m==='string')m=document.querySelector(m);if(!m||!m.parentElement)return;
+ var d=document.querySelector('.dk-ret');if(!d){d=document.createElement('button');d.type='button';d.className='dk-ret';m.parentElement.insertBefore(d,m);}
+ d.textContent='‹ '+ti('bkTo').replace('{a}',a[0]);d.hidden=NAV.cur!==NAV.base;
+ d.onclick=function(){tr('back_app',{to:f});var gone=false;window.addEventListener('pagehide',function(){gone=true;},{once:true});try{window.close();}catch(e){}
+  setTimeout(function(){if(!gone&&!window.closed&&document.visibilityState==='visible')location.href=a[1];},600);};}
 function want(){return (NAV.cur&&NAV.cur!==NAV.base?1:0)+OPEN.length;}
 function navSt(d,ov){var o={dkD:d,dkB:NAV.base,dkTab:d?NAV.cur:NAV.base};if(ov)o.dkOv=1;return o;}
 function navSync(){
+ if(NAV.opt.hist){hiUI();return;}
  if(NAV.cw){while(WT.length>want()){var w=WT.pop();w.onclose=null;try{w.destroy();}catch(e){}}
   while(WT.length<want()){(function(){var w;try{w=new CloseWatcher();}catch(e){}if(!w){WT.push({destroy:function(){}});return;}
    w.onclose=function(){var i=WT.indexOf(w);if(i<0)return;WT.splice(i,1);navDown(WT.length);};WT.push(w);})();}
@@ -545,17 +622,20 @@ function onPop(ev){
 }
 function navInit(opt){
  if(NAV.on)return;NAV.on=true;NAV.opt=opt||{};NAV.cur=NAV.opt.tab||null;
+ if(NAV.opt.hist===undefined)NAV.opt.hist=!!(NAV.opt.home&&NAV.opt.direct);if(NAV.opt.hist&&NAV.opt.arrows===undefined)NAV.opt.arrows='bottom';
+ if(NAV.opt.hist){NAV.cur=NAV.cur||NAV.opt.home;NAV.base=NAV.opt.home;hiInit();navWatch();return;}
  if(NAV.opt.home){var hs=history.state||{};NAV.cur=NAV.cur||NAV.opt.home;
   NAV.cw=!!NAV.opt.direct&&typeof window.CloseWatcher==='function'&&/Android/i.test(navigator.userAgent||'')&&(standalone()||inPlayApp());
   NAV.d=!NAV.cw&&hs.dkD||0;NAV.base=NAV.opt.under===false?(NAV.d&&hs.dkB||NAV.cur):NAV.opt.home;
   if(!NAV.cw&&!NAV.d)try{history.replaceState(Object.assign({},hs,navSt(0)),'');}catch(e){}
   if(!NAV.cw)extWatch();navSync();} // under:false = 링크로 다른 탭에서 시작해도 첫 화면을 밑에 깔지 않음
  else try{var s=history.state||{};if(!s.dkTab&&NAV.cur){s=Object.assign({},s,{dkTab:NAV.cur});history.replaceState(s,'');}}catch(e){}
- (NAV.opt.overlays||[]).forEach(function(spec){var sel=typeof spec==='string'?spec:spec.sel,sp=typeof spec==='string'?null:spec;
-  document.querySelectorAll(sel).forEach(function(e){watch(e,sp);});});
+ navWatch();
  window.addEventListener('popstate',onPop);if(!NAV.base)window.addEventListener('click',tapHold,true);
 }
-function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;NAV.cur=t;if(NAV.base){navSync();return;}putSt({dkTab:t});}
+function navWatch(){(NAV.opt.overlays||[]).forEach(function(spec){var sel=typeof spec==='string'?spec:spec.sel,sp=typeof spec==='string'?null:spec;
+  document.querySelectorAll(sel).forEach(function(e){watch(e,sp);});});}
+function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;if(NAV.opt.hist){hiTab(t);return;}NAV.cur=t;if(NAV.base){navSync();return;}putSt({dkTab:t});}
 
 /* ── 6) kit 1.4 설치 부품 + 더 보기 줄 목록 [기획부 1207 · KIL 1207 (가) 줄 목록, 제목 없음] ──
  * 시험: 주소에 ?dkenv=chrome|inapp|nosig|ios|ios26|ios18|iosbr|iosin|installed|off|store 를 붙이면 그 휴대폰 상태로 보임(견본 확인용). 1.4.3 부터 그 탭에 남고 ?dkenv=real 로 끝. */
@@ -621,6 +701,11 @@ Object.assign(TI.en,{exT:'The app can’t close itself',exPc:'You’re using it 
 Object.assign(TI.ko,{exT:'앱이 스스로 닫히지 못해요',exPc:'지금 컴퓨터의 인터넷 창에서 쓰고 계세요. 인터넷 창은 앱이 탭을 닫지 못하게 막아요. 나가시려면 아래 "나가기"를 누르세요.',exMo:'지금 휴대폰의 인터넷 창에서 쓰고 계세요. 인터넷 창은 앱이 탭을 닫지 못하게 막아요. 나가시려면 아래 "나가기"를 누르세요.',exOwn:'또는 이렇게 직접 닫아도 돼요:'});
 Object.assign(TI.zh,{exT:'应用无法自己关闭',exPc:'您正在电脑的浏览器里使用，浏览器不允许应用关闭标签页。要退出，请点下面的“退出”。',exMo:'您正在手机的浏览器里使用，浏览器不允许应用关闭标签页。要退出，请点下面的“退出”。',exOwn:'也可以这样自己关闭：'});
 function ti(k){var s=(TI[L()]&&TI[L()][k]);if(s===undefined)s=TI.pt[k];return String(s===undefined?k:s).split('{app}').join(C.appName||C.app);}
+Object.assign(TI.pt,{"bkX": "Toque de novo para sair", "bkTo": "Voltar para o {a}", "bkB": "Voltar", "bkF": "Avançar"});
+Object.assign(TI.es,{"bkX": "Toca otra vez para salir", "bkTo": "Volver a {a}", "bkB": "Atrás", "bkF": "Adelante"});
+Object.assign(TI.en,{"bkX": "Tap back again to exit", "bkTo": "Back to {a}", "bkB": "Back", "bkF": "Forward"});
+Object.assign(TI.ko,{"bkX": "한 번 더 누르면 나가요", "bkTo": "{a}(으)로 돌아가기", "bkB": "뒤로", "bkF": "앞으로"});
+Object.assign(TI.zh,{"bkX": "再按一次退出", "bkTo": "返回 {a}", "bkB": "后退", "bkF": "前进"});
 var BIP=null;
 /* 1.4.1 "이 폰에 앱이 있다" 표시 [SorteMax 1207 KIL 휴대폰 실측 → kit 한 곳으로, 기획부 1208]
  * 앱이 깔린 폰은 유튜브 등의 링크가 앱 화면으로 열리는데 그 안에서는 standalone 이 안 잡혀 설치 띠가 떴다.
@@ -631,11 +716,22 @@ function inPlayApp(){var p=C.playPackage,t=false;if(!p)return false;
 function startHit(){var s=C.appStart;if(!s)return false;
  try{if(typeof s==='function')return !!s();if(s instanceof RegExp)return s.test(H0)||s.test(location.href);
   var q=Q0+'&'+location.search;return [].concat(s).some(function(x){x=String(x).replace(/^\?/,'');return !!x&&q.indexOf(x)>=0;});}catch(e){return false;}}
-function appMark(kind){ls('app',kind+'|'+Date.now());}
-function appMarkKind(){var v=String(ls('app')||'').split('|');return (v[0]&&Date.now()-(+v[1]||0)<30*864e5)?v[0]:'';}
+/* 1.4.18 손님: 설치한 앱(SorteMax 등) 안에서 링크로 열린 다른 앱. display-mode 는 standalone 이지만 이 앱이 깔린 것이 아님 [회사폰 실측 1225].
+ * 가르는 법: 손님은 앞 주소(referrer)가 다른 사이트 https, 진짜 깔린 앱은 아이콘·링크 어느 쪽으로 열려도 앞 주소가 빔. PC 크롬은 링크로도 깔린 앱 창이 열려서 뺌 */
+function guest(){
+ if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')||startHit()||inPlayApp())return false;
+ var k=C.storePrefix+'guest';try{if(sessionStorage.getItem(k))return true;
+  if(!standalone()||!/^https?:/.test(document.referrer))return false;
+  if(new URL(document.referrer).origin===location.origin){var q=new URLSearchParams(Q0),m=q.get('utm_medium');if(q.get('utm_source')!=='house'||!m||m===C.app||appMarkKind()==='pwa')return false;} // 1.4.20 새로 고침·업데이트 뒤엔 앞 주소가 자기 자신 → 우리 앱 링크 꼬리표로 가름(아이콘으로 연 적 있으면 깔린 것)
+sessionStorage.setItem(k,'1');}catch(e){return false;}return true;}
+function ownApp(){return standalone()&&!guest();}
+function appMark(kind){ls('app',(kind==='pwa'?'pwa3':kind)+'|'+Date.now());} // pwa3 = 1.4.20 부터의 표시. 옛 pwa·pwa2 는 손님에게도 남았던 것이라 kit 로 설치한 기록(inst_at)이 있을 때만 믿음
+function appMarkKind(){var v=String(ls('app')||'').split('|');if(!v[0]||Date.now()-(+v[1]||0)>=30*864e5)return '';
+ if(/^pwa2?$/.test(v[0])&&!ls('inst_at')){appUnmark();return '';}return /^pwa/.test(v[0])?'pwa':v[0];}
 function appUnmark(){try{localStorage.removeItem(C.storePrefix+'app');}catch(e){}}
-function appCheck(){if(DKENV)return;var k=inPlayApp()?'play':(standalone()||startHit())?'pwa':'';if(k)appMark(k);}
-function hasApp(){return standalone()||inPlayApp()||!!appMarkKind();}
+function appCheck(){if(DKENV)return;if(guest()&&appMarkKind()==='pwa')appUnmark();var k=inPlayApp()?'play':ownApp()&&/^android-app:/.test(document.referrer)?'twa':(ownApp()&&!selfRef()||startHit())?'pwa':'';if(k)appMark(k);}
+function selfRef(){try{return new URL(document.referrer).origin===location.origin;}catch(e){return false;}} // 새로 고침 뒤엔 깔린 것인지 확실하지 않음 → 30일 표시는 안 남김 // twa = Play 로 깐 앱(playPackage 를 안 준 앱도). 손님으로 와도 지우지 않음
+function hasApp(){return ownApp()||inPlayApp()||!!appMarkKind();}
 function storeFor(){var s=C.storeUrl;if(!s)return '';if(typeof s==='string')s={android:s};var u=navigator.userAgent||'';
  if(/Android/i.test(u))return s.android||'';if(isIOS())return s.ios||'';return '';}
 function noIc(){return (/Android/i.test(navigator.userAgent||'')||DKENV)?'<p class="dk-sub dk-noic">'+esc(ti('noIc'))+'</p>':'';} // 1.4.6: 안드로이드 10 은 앱 목록에만 아이콘
@@ -658,23 +754,37 @@ function envKind(skipStore){
  if(!skipStore&&storeFor())return 'store'; // Play 공개 뒤: 안드로이드는 Play 스토어로
  var u=navigator.userAgent||'';
  if(isIOS())return iosKind(); // ios(사파리) · iosbr(크롬·엣지·파이어폭스 iOS) · iosin(앱 안)
- if(/Android/i.test(u)){if(INAPP.test(u))return 'inapp';return BIP?'chrome':'nosig';}
+ if(/Android/i.test(u)){if(INAPP.test(u))return 'inapp';return BIP?'chrome':guest()?'guest':'nosig';}
  return BIP?'chrome':'desk';
 }
 function cleanUrl(extra){var u;try{u=new URL(location.href);u.searchParams.delete('dkenv');u.searchParams.delete('dkinst');if(extra)for(var k in extra)u.searchParams.set(k,extra[k]);return u.toString();}catch(e){return location.href;}}
 function chromeIntent(){var u=new URL(cleanUrl({dkinst:'1'}));return 'intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(cleanUrl())+';end';}
 function menuSteps(){return '<p class="dk-sub" style="margin:14px 0 6px"><b>'+esc(ti('mT'))+'</b></p><ol class="dk-steps"><li><span class="dk-ic dk-ict">⋮</span><div><b>1. '+esc(ti('m1'))+'</b></div></li><li><span class="dk-ic dk-ict">↗</span><div><b>2. '+esc(ti('m2'))+'</b></div></li><li><span class="dk-ic">📲</span><div><b>3. '+esc(ti('m3'))+'</b></div></li></ol>'+noIc();}
+/* 1.4.18 손님(다른 우리 앱 안에서 열림): 크롬이 진짜 크롬 창으로 내보내는 주소(intent·googlechrome)를 모두 자기 안에서 다시 열어 버림 [회사폰 크롬 159 실측 1225] → 그 자리 ⋮ 메뉴로 설치 */
+Object.assign(TI.pt,{"gsT": "Instale aqui mesmo", "gsS": "São 3 toques, sem sair desta tela.", "gs1": "Toque em ⋮ (canto de cima, à direita)", "gs2": "Toque na opção \"Instalar…\" ou \"Adicionar à tela inicial\"", "gs3": "Confirme em \"Instalar\""});
+Object.assign(TI.es,{"gsT": "Instálala aquí mismo", "gsS": "Son 3 toques, sin salir de esta pantalla.", "gs1": "Toca ⋮ (arriba, a la derecha)", "gs2": "Toca la opción \"Instalar…\" o \"Agregar a la pantalla principal\"", "gs3": "Confirma con \"Instalar\""});
+Object.assign(TI.en,{"gsT": "Install it right here", "gsS": "Just 3 taps, without leaving this screen.", "gs1": "Tap ⋮ (top right corner)", "gs2": "Tap the \"Install…\" or \"Add to Home screen\" option", "gs3": "Confirm with \"Install\""});
+Object.assign(TI.ko,{"gsT": "여기서 바로 설치하세요", "gsS": "이 화면에서 세 번만 누르면 돼요.", "gs1": "오른쪽 위 ⋮ 누르기", "gs2": "\"설치 및 바로가기 만들기\" 또는 \"홈 화면에 추가\" 누르기", "gs3": "\"설치\" 누르기"});
+Object.assign(TI.zh,{"gsT": "就在这里安装", "gsS": "不用离开本页，点三下就好。", "gs1": "点右上角的 ⋮", "gs2": "点“安装…”或“添加到主屏幕”", "gs3": "点“安装”确认"});
+Object.assign(TI.pt,{"gi0": "Toque na bússola (embaixo, à direita)", "gi0b": "Abre esta página no Safari. O menu desta janela pode não ter a opção.", "giS": "No iPhone são 4 toques: primeiro abra no Safari."});
+Object.assign(TI.es,{"gi0": "Toca la brújula (abajo, a la derecha)", "gi0b": "Abre esta página en Safari. El menú de esta ventana puede no tener la opción.", "giS": "En el iPhone son 4 toques: primero ábrela en Safari."});
+Object.assign(TI.en,{"gi0": "Tap the compass (bottom right)", "gi0b": "It opens this page in Safari. This window’s menu may not have the option.", "giS": "On iPhone it takes 4 taps: first open it in Safari."});
+Object.assign(TI.ko,{"gi0": "오른쪽 아래 나침반 누르기", "gi0b": "이 화면이 사파리에서 열려요. 지금 창의 메뉴에는 \"홈 화면에 추가\"가 없을 수 있어요.", "giS": "아이폰에서는 네 번만 누르면 돼요. 먼저 사파리로 여세요."});
+Object.assign(TI.zh,{"gi0": "点右下角的指南针", "gi0b": "会在 Safari 中打开本页。当前窗口的菜单里可能没有这个选项。", "giS": "iPhone 上点 4 下就好：先在 Safari 中打开。"});
+function guestSteps(){var ic='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3M8 21h8M17 3v8M13.500 7.500 17 11l3.500-3.500"/></svg>';
+ return '<ol class="dk-steps"><li><span class="dk-ic dk-ict">⋮</span><div><b>1. '+esc(ti('gs1'))+'</b></div></li><li><span class="dk-ic">'+ic+'</span><div><b>2. '+esc(ti('gs2'))+'</b></div></li><li><span class="dk-ic">📲</span><div><b>3. '+esc(ti('gs3'))+'</b></div></li></ol>'+noIc();}
 function openInstall(from){
  var k=envKind();if(k==='off')return;tr('install_open',{kind:k,from:from||''});
  if(k==='installed'){if(Date.now()-(+(ls('inst_at')||0))<10*60000){ING=0;installing();}else mtoast(ti('done'));return;} // 막 설치했으면 "설치 중" 안내 다시
  if(k==='store'){var su=storeFor()||(C.storeUrl&&(C.storeUrl.android||C.storeUrl))||'';if(su&&typeof su==='string'){tr('install_store',{from:from||''});location.href=su;return;}
   k=DKENV==='store'?'nosig':envKind(true);if(k==='installed'){mtoast(ti('done'));return;}} // 스토어 주소가 없으면 웹 설치 안내로 [앱기획 1208 점검 3]
- if(BIP&&(k==='chrome'||k==='desk'||k==='nosig')){var ev=BIP;
+ if(BIP&&(k==='chrome'||k==='desk'||k==='nosig'||k==='guest')){var ev=BIP;
   if(from==='chrome_return'){sheet('<h3>'+esc(ti('cT'))+'</h3><p class="dk-sub">'+esc(ti('cS'))+'</p>'+noIc()+'<div class="dk-row"><button type="button" class="dk-p" data-dk-go>'+esc(ti('barGo'))+'</button></div>',function(b,close){b.querySelector('[data-dk-go]').onclick=function(){close();prompt1(ev);};});return;}
   prompt1(ev);return;}
  if(IOSK[k]){iosGuide(from,k);return;}
  var h,copyBtn='<button type="button" class="dk-btn" data-dk-copy style="width:100%;margin-top:8px">'+esc(ti('copy'))+'</button>';
  if(k==='desk')h='<h3>'+esc(ti('dT'))+'</h3><p class="dk-sub">'+esc(ti('dS'))+'</p>';
+ else if(k==='guest')h='<h3>'+esc(ti('gsT'))+'</h3><p class="dk-sub">'+esc(ti('gsS'))+'</p>'+guestSteps();
  else if(k==='chrome')h='<h3>'+esc(ti('cT'))+'</h3>'+menuSteps(); // 견본에서 신호 없이 chrome 을 고른 경우
  else h='<h3>'+esc(ti('aT'))+'</h3><p class="dk-sub">'+esc(ti('aS'))+'</p><div class="dk-row"><button type="button" class="dk-p" data-dk-go>'+esc(ti('aGo'))+'</button></div>'+copyBtn+menuSteps();
  h+='<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>';
@@ -701,6 +811,11 @@ function cssInst(){
  if(document.getElementById('dk-css-i'))return;var s=document.createElement('style');s.id='dk-css-i';
  var G='var(--green,#00a85a)',BD='var(--bd,rgba(127,127,127,.18))',S2='var(--surf2,rgba(127,127,127,.06))',S3='var(--surf3,rgba(127,127,127,.12))',T1='var(--t1,inherit)',T2='var(--t2,inherit)',T3='var(--t3,#8aa197)',GT='var(--greenT,rgba(0,168,90,.10))',GB='var(--greenB,rgba(0,168,90,.35))';
  s.textContent=
+ '#dk-bye{border:1.5px solid rgba(255,255,255,.35);position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);background:#101814;color:#fff;font-size:1rem;font-weight:700;padding:14px 20px;border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.18s;z-index:100000;max-width:84vw;text-align:center;width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;word-break:keep-all;text-wrap:balance}#dk-bye.on{opacity:1;transform:translate(-50%,-50%)}'+
+ '#dk-nv{display:flex;flex:none;pointer-events:auto}#dk-nv button{width:40px;height:44px;border:0;background:none;color:inherit;color:'+T1+';padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:12px}#dk-nv button:active{background:'+S3+'}#dk-nv svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#dk-nv button:disabled{opacity:.25;cursor:default}'+
+ '.dk-strip #dk-nv{margin-left:-6px;border-right:1px solid '+BD+';padding-right:2px}.dk-nv-head{margin:0 -4px 0 -8px}.dk-nv-head button{width:34px!important}'+
+ '.dk-nv-solo{position:fixed;left:10px;bottom:72px;background:linear-gradient(var(--surf,var(--card,transparent)),var(--surf,var(--card,transparent))),var(--bg,Canvas);border:1px solid '+BD+';border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:18}#dk-nv[hidden]{display:none}'+
+ '.dk-ret{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:9px 14px;text-align:left;font:inherit;font-size:.9rem;font-weight:700;color:'+T1+';background:'+S3+';border:1px solid '+BD+';border-radius:14px;cursor:pointer}.dk-ret[hidden]{display:none}'+
  '.dk-ibar{display:flex;align-items:center;gap:10px;background:var(--surf,#fff);border:1px solid '+GB+';border-radius:16px;padding:9px 10px;margin:0 0 10px;box-shadow:var(--sh,0 6px 18px rgba(0,0,0,.08))}'+
  '.dk-ibar img{width:38px;height:38px;border-radius:10px;flex:none}.dk-ibar div{flex:1;min-width:0}.dk-ibar b{display:block;font-size:.9rem;color:'+T1+'}.dk-ibar span{display:block;font-size:.74rem;color:'+T2+'}'+
  '.dk-ibar .dk-p{flex:none;width:auto;padding:9px 14px;min-height:44px;border-radius:12px;font-size:.85rem}.dk-ix{background:none;border:none;color:'+T3+';font-size:1.05rem;min-width:44px;min-height:44px;cursor:pointer}'+
@@ -740,7 +855,13 @@ function cssInst(){
  '.dk-hw-s img{display:block;width:auto;max-width:100%;max-height:52vh;border-radius:16px;border:1px solid '+BD+';box-shadow:0 4px 16px rgba(0,0,0,.12);background:'+S2+'}'+
  '.dk-hw-s b{display:block;font-size:1.08rem;margin:14px 0 4px}.dk-hw-s p{margin:0;color:'+T2+';font-size:.92rem;line-height:1.5;max-width:340px}'+
  '.dk-hw-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 10px}.dk-hw-dots i{width:7px;height:7px;border-radius:99px;background:'+BD+';transition:all .2s}.dk-hw-dots i.on{width:20px;background:'+G+'}'+
- '.dk-hw-ft{display:flex;gap:8px}.dk-hw-ft .dk-btn{flex:1;font-size:.9rem}.dk-hw-ft .dk-p{flex:2}';
+ '.dk-hw-ft{display:flex;gap:8px}.dk-hw-ft .dk-btn{flex:1;font-size:.9rem}.dk-hw-ft .dk-p{flex:2}'+
+ /* 1.4.17 글자 150% = 폭 276·250 [KIL 1225] */
+ '@media(max-width:340px){.dk-ibar{display:grid;grid-template-columns:38px minmax(0,1fr) 44px;gap:6px 10px;align-items:center}.dk-ibar div{display:contents}.dk-ibar img{grid-area:1/1}.dk-ibar b{grid-area:1/2;min-width:0}.dk-ibar .dk-ix{grid-area:1/3}.dk-ibar span{grid-area:2/1/3/4}.dk-ibar .dk-p{grid-area:3/1/4/4;width:100%}'+
+ '.dk-ibar b,.dk-ibar span,.dk-l-r strong,.dk-l-r small{white-space:normal;word-break:normal;overflow-wrap:break-word}:lang(ko)>body .dk-ibar b,:lang(ko)>body .dk-ibar span,:lang(ko)>body .dk-l-r strong,:lang(ko)>body .dk-l-r small{word-break:keep-all}'+
+ '.dk-l-r{gap:10px;padding:10px 12px}.dk-l-r .dk-m-ic{flex:none}.dk-l-r .dk-m-ic+span{flex:1;min-width:0}.dk-l-r .dk-l-v,.dk-l-r .dk-l-go{flex:none}'+
+ '.dk-hd{gap:4px}.dk-hb{min-width:34px;padding:0 7px}.dk-hb-x{font-size:.82rem;padding:0 8px}.dk-hb::after{inset:-4px -2px}'+
+ '.dk-hd-w{flex-wrap:wrap!important;height:auto!important}.dk-hd-w>.dk-hd-c{flex:1 0 100%!important;display:flex;justify-content:flex-end}}';
  document.head.appendChild(s);
 }
 /* 더 보기 = 줄 목록. 칸 순서 고정: 설치 · 이 앱(언어·테마·자리 A) · 내 자료(자리 B) · 도움말 · 알리기 · Duriup · (자리 C) · 바닥 */
@@ -824,19 +945,33 @@ function renderHead(){var m=HC.mount;if(!m)return;cssInst(); // 1.4.15: (?) · S
  h+='<button type="button" class="dk-hb dk-hb-x" data-dk-h="exit">'+esc(ti('ex'))+'</button>';
  m.classList.add('dk-hd');m.innerHTML=h;
  m.querySelectorAll('[data-dk-h]').forEach(function(b){b.onclick=function(){var a=b.getAttribute('data-dk-h');tr('head_btn',{btn:a});
-  if(a==='help'){var f=headHelp();if(f)f();}else if(a==='exit')askExit();};});}
+  if(a==='help'){var f=headHelp();if(f)f();}else if(a==='exit')askExit();};});
+ headFit();[400,1800].forEach(function(ms){setTimeout(headFit,ms);});
+ if(!HC.fit){HC.fit=true;window.addEventListener('resize',headFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(headFit);}}
+/* 1.4.17: 폭 340 이하에서 앱 이름이 단추에 가리거나 뚝 잘리면 단추를 아랫줄로. 앱이 일부러 … 로 줄이는 제목은 그대로 둠 */
+function headFit(){var m=HC.mount;if(!m||!m.parentElement)return;var c=m,row=m.parentElement;
+ while(row.parentElement&&row!==document.body&&row.getBoundingClientRect().width<innerWidth*.7){c=row;row=row.parentElement;}
+ row.classList.remove('dk-hd-w');c.classList.remove('dk-hd-c');
+ if(innerWidth>340||row===document.body||!/flex/.test(getComputedStyle(row).display)||!m.offsetWidth)return;
+ var left=m.getBoundingClientRect(),w=document.createTreeWalker(row,4),n,bad=false;
+ while(!bad&&(n=w.nextNode())){if(!n.textContent.trim()||c.contains(n)||!n.parentElement.offsetWidth)continue;
+  var g=document.createRange();g.selectNodeContents(n);var b=g.getBoundingClientRect(),p=n.parentElement,cut=null;
+  for(;p&&row.contains(p);p=p.parentElement){var cs=getComputedStyle(p);if(cs.display!=='inline'&&cs.overflowX!=='visible'){cut=[/flex|grid/.test(cs.display)?'':cs.textOverflow,p.getBoundingClientRect().right];break;}}
+  if(cut&&cut[0]==='ellipsis')continue; // 칸(flex) 안 글에는 … 가 안 붙고 뚝 잘림(Cinema Ballad)
+  if(cut?b.right>cut[1]+1:(b.right>left.left+1&&b.left<left.right&&b.bottom>left.top&&b.top<left.bottom))bad=true;}
+ if(bad){row.classList.add('dk-hd-w');c.classList.add('dk-hd-c');}}
 /* ── 7) 나가기 [KIL 1219] ── 묻고 → 첫 화면으로 되돌리고 → window.close(). 닫혔다고 말하지 않는다: 아직 보이면 못 닫힌 것이라 나가는 법을 그림으로 */
 function askExit(){
  tr('exit_tap',{step:'ask',env:exEnv()});var cw=null;
  var close0=sheet('<div class="dk-ex"><h3>'+esc(ti('exQ'))+'</h3><button type="button" class="dk-ex-b dk-p" data-dk-ex="y">'+esc(ti('exY'))+'</button><button type="button" class="dk-ex-b dk-ex-n" data-dk-ex="n">'+esc(ti('exN'))+'</button></div>',
-  function(b,close){b.querySelectorAll('[data-dk-ex]').forEach(function(x){x.onclick=function(){var y=x.getAttribute('data-dk-ex')==='y';tr('exit_tap',{step:y?'yes':'no',env:exEnv()});close();if(y){if(exEnv()==='browser')exitGuide();else doExit();}};});},true,function(){var w=cw;cw=null;if(w)try{w.destroy();}catch(e){}}); // Prioriza 1224: 이 창은 기록 칸을 남기지 않음(남기면 크롬이 탭 닫기를 막음)
+  function(b,close){b.querySelectorAll('[data-dk-ex]').forEach(function(x){x.onclick=function(){var y=x.getAttribute('data-dk-ex')==='y';tr('exit_tap',{step:y?'yes':'no',env:exEnv()});close();if(y){if(exEnv()==='browser')exitGuide();else doExit();}};});},!NAV.opt.hist,function(){var w=cw;cw=null;if(w)try{w.destroy();}catch(e){}}); // Prioriza 1224: 이 창은 기록 칸을 남기지 않음(남기면 크롬이 탭 닫기를 막음)
  // 1.4.16: 기록 칸 없이도 뒤로 가기 = 이 창만 닫힘. CloseWatcher 가 없는 곳(아이폰 사파리 등)은 전처럼 뒤로 = 앞 화면
  if(typeof window.CloseWatcher==='function')try{cw=new CloseWatcher();cw.onclose=function(){if(!cw)return;cw=null;tr('exit_tap',{step:'no',env:exEnv()});close0();};}catch(e){cw=null;}
 }
 function exEnv(){return inPlayApp()?'play':standalone()?'app':inApp()?'inapp':'browser';}
 function doExit(){
  var gone=false;function hid(){gone=true;}window.addEventListener('pagehide',hid);
- setTimeout(function(){if(NAV.base&&NAV.cur!==NAV.base){navShow(NAV.base);navSync();}},150);
+ setTimeout(function(){if(NAV.opt.hist){ST=[{t:NAV.base,y:0}];PI=0;if(NAV.cur!==NAV.base)hiShow();return;}if(NAV.base&&NAV.cur!==NAV.base){navShow(NAV.base);navSync();}},150);
  setTimeout(function(){try{window.close();}catch(e){}},700);
  setTimeout(function(){window.removeEventListener('pagehide',hid);if(gone||window.closed||document.visibilityState!=='visible')return;exitGuide();},1500);
 }
@@ -936,7 +1071,7 @@ function maisAct(a){
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.4.16',
+ version:'1.4.20',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
@@ -951,7 +1086,13 @@ window.DuriupKit={
    if(x.hasAttribute('data-dk-feedback'))openFeedback('link');else if(x.hasAttribute('data-dk-install'))openInstall('link');else openApps();
   });
  },
- relang:function(){renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
+ // 앱이 스스로 만들고 없애는 창(React 창 등): 열릴 때 layer(열쇠, 닫는 함수), 없어질 때 layerOff(열쇠). navReplace = 지금 화면의 이름만 바꿈
+ hold:function(){hiCatch();}, // init 전에 인터넷 파일을 기다리는 앱은 맨 먼저 부름(그 사이 누른 뒤로도 잡힘)
+ hist:function(){return !!(NAV.on&&NAV.opt.hist);},sysBack:function(){if(HX){clearTimeout(HT);HX=0;hiBye(false);return false;}return hiBack('sys');}, // 안드로이드 웹뷰 앱이 뒤로를 직접 물을 때(true = 처리함, false = 나가도 됨)
+layer:function(k,close){for(var i=0;i<OPEN.length;i++)if(OPEN[i].el===k)return;OPEN.push({el:k,close:close});hiUI();},
+ layerOff:function(k){for(var i=OPEN.length-1;i>=0;i--)if(OPEN[i].el===k)OPEN.splice(i,1);hiUI();},navReplace:function(t,under){if(!NAV.opt||!NAV.opt.hist)return;NAV.cur=t;if(under&&under!==t){ST=[{t:under,y:0},{t:t,y:0}];PI=1;}else if(ST[PI])ST[PI].t=t;hiUI();},
+ arrows:function(w){NAV.opt.arrows=w;hiUI();headFit();},back:function(){return hiBack('btn');},forward:hiFwd,navState:function(){return {st:ST.map(function(x){return x.t;}),i:PI,open:OPEN.length,cw:!!HW,ask:HX,g:HG};},
+ relang:function(){if(NAV.opt.hist){hiUI();hiRet();}renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
  mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
  isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,exit:askExit,mountHead:mountHead,themeSync:themeSync,inkFix:inkFix,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
