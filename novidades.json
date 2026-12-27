@@ -1,5 +1,27 @@
 [
 {
+ "v": "0.2.3",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
+    "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
+    "en": "Opened from another app, the Install button only repeated a popup",
+    "ko": "다른 앱 안에서 열면 [설치]를 눌러도 알림창만 되풀이됐어요",
+    "zh": "从其他应用内打开时，点“安装”只是反复弹窗"
+   },
+   "f": {
+    "pt": "Agora uma seta aponta para o menu ⋮ e mostra o que tocar",
+    "es": "Ahora una flecha señala el menú ⋮ y dice qué tocar",
+    "en": "Now an arrow points to the ⋮ menu and shows what to tap",
+    "ko": "이제 화살표가 ⋮ 를 가리키고 누를 이름을 알려줘요",
+    "zh": "现在箭头指向 ⋮ 菜单并告诉你点哪里"
+   }
+  }
+ ]
+},
+{
  "v": "0.2.2",
  "urgent": false,
  "items": [
