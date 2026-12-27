@@ -1,5 +1,27 @@
 [
 {
+ "v": "0.2.2",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Uma caixa vazia aparecia em volta do botão de instalar",
+    "es": "Aparecía un recuadro vacío alrededor del botón de instalar",
+    "en": "An empty box showed around the install button",
+    "ko": "설치 단추 둘레에 빈 테두리 상자가 보였어요",
+    "zh": "安装按钮周围出现空白边框"
+   },
+   "f": {
+    "pt": "Agora só o botão aparece",
+    "es": "Ahora solo se ve el botón",
+    "en": "Now only the button shows",
+    "ko": "이제 단추만 보여요",
+    "zh": "现在只显示按钮"
+   }
+  }
+ ]
+},
+{
  "v": "0.2.1",
  "urgent": false,
  "items": [

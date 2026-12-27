@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.5.3 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.5.4 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -1092,7 +1092,7 @@ function css15(){
  '.dk-ibar span{display:block;font-size:.76rem;line-height:1.3;color:'+T2+';margin-top:2px}.dk-ibar b,.dk-ibar span{word-break:keep-all;overflow-wrap:anywhere}'+
  '.dk-ibar .dk-go{flex:none;position:relative;border:0;border-radius:999px;background:'+G+';color:'+ON+';font:inherit;font-weight:700;font-size:.84rem;min-height:36px;padding:0 16px;cursor:pointer;white-space:nowrap}.dk-ibar .dk-go::after{content:"";position:absolute;inset:-4px}'+
  '.dk-ibar .dk-ix{flex:none;width:44px;height:44px;margin:0 -10px 0 -8px;border:0;background:none;color:'+T2+';opacity:.55;font-size:.8rem;cursor:pointer}'+
- '.dk-ibar-mini{justify-content:flex-end;background:none;box-shadow:none;padding:0;margin-bottom:4px}.dk-ibar-mini button{min-height:44px;border:1px solid '+BD+';border-radius:999px;background:'+SOLID+';color:'+T1+';font:inherit;font-size:.8rem;font-weight:700;padding:0 14px;cursor:pointer}'+
+ '.dk-ibar-mini{justify-content:flex-end;background:none;border:0;box-shadow:none;padding:0;margin-bottom:4px}.dk-ibar-mini button{min-height:44px;border:1px solid '+BD+';border-radius:999px;background:'+SOLID+';color:'+T1+';font:inherit;font-size:.8rem;font-weight:700;padding:0 14px;cursor:pointer}'+
  '@media(max-width:400px){.dk-ibar:not(.dk-ibar-mini){gap:8px;padding:8px 8px 8px 10px;border-radius:16px}.dk-ibar img{width:40px;height:40px;border-radius:10px}.dk-ibar b{font-size:.9rem}.dk-ibar span{font-size:.72rem;line-height:1.25;margin-top:1px}.dk-ibar .dk-go{padding:0 12px;font-size:.8rem}.dk-ibar .dk-ix{width:36px;margin:0 -6px}}'+
  '@media(max-width:340px){.dk-ibar:not(.dk-ibar-mini){gap:6px;padding:8px 6px 8px 8px}.dk-ibar img{width:32px;height:32px;border-radius:8px}.dk-ibar b{font-size:.84rem}.dk-ibar span{font-size:.68rem}.dk-ibar .dk-go{padding:0 9px;font-size:.76rem}.dk-ibar .dk-ix{width:30px;margin:0 -5px 0 -4px}}'+
  /* 아래 탭 56 */
@@ -1195,7 +1195,7 @@ function upInit(){if(!('serviceWorker' in navigator))return;if(navigator.service
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.5.3',
+ version:'1.5.4',
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
