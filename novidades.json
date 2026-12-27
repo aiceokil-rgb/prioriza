@@ -1,4 +1,42 @@
 [
+{
+ "v": "0.2.1",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "As setas ‹ › cobriam textos e botões",
+    "es": "Las flechas ‹ › tapaban textos y botones",
+    "en": "The ‹ › arrows covered text and buttons",
+    "ko": "‹ › 화살표가 글과 단추를 가렸어요",
+    "zh": "‹ › 箭头挡住了文字和按钮"
+   },
+   "f": {
+    "pt": "Somem na primeira tela e saem da frente nas outras",
+    "es": "Desaparecen en la primera pantalla y no estorban en las demás",
+    "en": "Hidden on the first screen and out of the way elsewhere",
+    "ko": "첫 화면에서는 숨고, 다른 화면에서는 굴리기 전에 비켜요",
+    "zh": "首页不显示，其他页面不再遮挡"
+   }
+  },
+  {
+   "p": {
+    "pt": "Em telas estreitas, o aviso de instalar ficava alto",
+    "es": "En pantallas estrechas, el aviso de instalar era muy alto",
+    "en": "On narrow phones the install notice was too tall",
+    "ko": "좁은 폰에서 설치 띠가 두 줄로 커졌어요",
+    "zh": "窄屏手机上安装提示太高"
+   },
+   "f": {
+    "pt": "Agora cabe em uma linha",
+    "es": "Ahora cabe en una línea",
+    "en": "Now it fits in one row",
+    "ko": "이제 한 줄이에요",
+    "zh": "现在只占一行"
+   }
+  }
+ ]
+},
  {
   "v": "0.2.0",
   "urgent": false,

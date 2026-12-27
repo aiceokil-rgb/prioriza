@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.5.2 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.5.3 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -542,7 +542,7 @@ function hiUI(){if(!NAV.opt.hist||!document.body)return;var w=C.tabs?'bottom':NA
  n.classList.add('dk-nv-'+w);var h=w==='head'&&document.querySelector(NAV.opt.arrowsHead),st=!C.tabs&&C.stripMount&&C.stripMount.querySelector&&C.stripMount.querySelector('.dk-strip');
  if(st&&!hiFix(st))st=null;
  if(h){if(h.firstElementChild!==n)h.insertBefore(n,h.firstChild);}else if(st){if(st.firstElementChild!==n)st.insertBefore(n,st.firstChild);}else if(n.parentElement!==document.body){document.body.appendChild(n);}
- var no=PI<1&&!OPEN.length&&PI>=ST.length-1;n.classList.toggle('dk-nv-no',no);document.documentElement.classList.toggle('dk-nv-off',no); // 1.4.22: 갈 곳이 없으면 숨김
+ var no=PI<1&&!OPEN.length&&PI>=ST.length-1||!!NAV.opt.home&&NAV.cur===NAV.opt.home&&!OPEN.length;n.classList.toggle('dk-nv-no',no);document.documentElement.classList.toggle('dk-nv-off',no); // 1.4.22: 갈 곳이 없으면 숨김
  var so=n.parentElement===document.body;n.classList.toggle('dk-nv-solo',so);if(so)hiPos();else{var os=document.getElementById('dk-nv-sp');if(os)os.remove();} // 띠·머리줄에 들어가면 빈 자리도 치움
  var b=n.children[0],f=n.children[1];b.disabled=PI<1&&!OPEN.length;f.disabled=PI>=ST.length-1;b.setAttribute('aria-label',ti('bkB'));f.setAttribute('aria-label',ti('bkF'));
 }
@@ -1093,7 +1093,8 @@ function css15(){
  '.dk-ibar .dk-go{flex:none;position:relative;border:0;border-radius:999px;background:'+G+';color:'+ON+';font:inherit;font-weight:700;font-size:.84rem;min-height:36px;padding:0 16px;cursor:pointer;white-space:nowrap}.dk-ibar .dk-go::after{content:"";position:absolute;inset:-4px}'+
  '.dk-ibar .dk-ix{flex:none;width:44px;height:44px;margin:0 -10px 0 -8px;border:0;background:none;color:'+T2+';opacity:.55;font-size:.8rem;cursor:pointer}'+
  '.dk-ibar-mini{justify-content:flex-end;background:none;box-shadow:none;padding:0;margin-bottom:4px}.dk-ibar-mini button{min-height:44px;border:1px solid '+BD+';border-radius:999px;background:'+SOLID+';color:'+T1+';font:inherit;font-size:.8rem;font-weight:700;padding:0 14px;cursor:pointer}'+
- '@media(max-width:340px){.dk-ibar:not(.dk-ibar-mini){flex-wrap:wrap}.dk-ibar:not(.dk-ibar-mini)>div{flex:1 0 calc(100% - 60px)}.dk-ibar .dk-go{flex:1;margin-left:56px}}'+
+ '@media(max-width:400px){.dk-ibar:not(.dk-ibar-mini){gap:8px;padding:8px 8px 8px 10px;border-radius:16px}.dk-ibar img{width:40px;height:40px;border-radius:10px}.dk-ibar b{font-size:.9rem}.dk-ibar span{font-size:.72rem;line-height:1.25;margin-top:1px}.dk-ibar .dk-go{padding:0 12px;font-size:.8rem}.dk-ibar .dk-ix{width:36px;margin:0 -6px}}'+
+ '@media(max-width:340px){.dk-ibar:not(.dk-ibar-mini){gap:6px;padding:8px 6px 8px 8px}.dk-ibar img{width:32px;height:32px;border-radius:8px}.dk-ibar b{font-size:.84rem}.dk-ibar span{font-size:.68rem}.dk-ibar .dk-go{padding:0 9px;font-size:.76rem}.dk-ibar .dk-ix{width:30px;margin:0 -5px 0 -4px}}'+
  /* 아래 탭 56 */
  'html.dk-dock .dk-tabs{height:'+TB+'!important;min-height:0!important;padding-top:0!important;padding-bottom:'+SA+'!important;box-sizing:border-box!important}'+
  'html.dk-dock .dk-tabs svg{width:22px!important;height:22px!important}html.dk-dock .dk-tabs :is(button,a){font-size:11px!important;line-height:1.2!important;height:56px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;justify-content:center!important;min-width:44px!important}'+
@@ -1107,7 +1108,7 @@ function css15(){
  /* ‹ › */
  'html.dk-dock #dk-nv.dk-nv-solo{left:10px!important;bottom:calc(var(--dk-bottom) + 8px + var(--dk-lift,0px))!important;border-radius:999px!important;background:'+BG+'!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 3px 10px rgba(0,0,0,.16)!important;transition:transform .2s,opacity .2s}'+
  'html.dk-dock #dk-nv.dk-nv-solo button{width:44px!important;height:44px!important}html.dk-dock #dk-nv.dk-nv-solo svg{width:21px!important;height:21px!important}'+
- 'html.dk-dock #dk-nv.dk-nv-solo.dk-nv-hide{opacity:0;transform:translateY(14px);pointer-events:none}html.dk-dock #dk-nv-sp{display:none}'+
+ 'html.dk-dock #dk-nv.dk-nv-solo.dk-nv-hide{opacity:0;transform:translateY(14px);pointer-events:none}html.dk-dock #dk-nv.dk-nv-solo.dk-nv-cover{opacity:0;visibility:hidden;pointer-events:none}html.dk-dock #dk-nv-sp{display:none}'+
  /* 업데이트 창 */
  '@keyframes dk5up{from{transform:translateY(100%)}}.dk-sh:has(>.dk-u){animation:dk5up .38s cubic-bezier(.2,.8,.25,1)}'+
  '.dk-u h3{margin:0 0 8px}.dk-u .dk-uv{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:'+T2+';border:1px solid '+BD+';border-radius:999px;padding:5px 12px}.dk-uv b{color:'+T1+'}'+
@@ -1128,7 +1129,14 @@ function dockSync(){var d=document.getElementById('dk-dock');if(!d)return;var tb
  if(!off&&(OPEN.length||document.querySelector('.dk-ov,.dk-ovn')||typing()&&matchMedia('(pointer:coarse)').matches))off=true;
  if(!off&&C.dockHide)try{off=!!C.dockHide();}catch(e){}
  var de=document.documentElement;if(de.classList.contains('dk-dock-off')!==off)de.classList.toggle('dk-dock-off',off);
- var n=document.getElementById('dk-nv');if(n){var no=!!(OPEN.length||typing()||!h);if(n.hidden!==no)n.hidden=no;}}
+ var n=document.getElementById('dk-nv');if(n){var no=!!(OPEN.length||typing()||!h);if(n.hidden!==no)n.hidden=no;nvCover(n);}}
+/* 1.5.3: 굴리기 전에 ‹ › 자리에 글·숫자·적는 칸·단추가 있으면 비킴(굴리면 다시 나옴) */
+function nvCovers(n){var x=n.offsetLeft,y=n.offsetTop,w=n.offsetWidth,h=n.offsetHeight,seen=[],g=document.createRange();
+ for(var i=0;i<=8;i++)for(var j=0;j<=4;j++){var all=document.elementsFromPoint(x+2+(w-4)*i/8,y+2+(h-4)*j/4),e=null;for(var k=0;k<all.length;k++)if(!n.contains(all[k])){e=all[k];break;}
+  if(!e||seen.indexOf(e)>=0)continue;seen.push(e);if(e.closest('#dk-dock,.dk-tabs'))continue;if(e.closest('input,select,textarea,button,a[href],label,canvas,[role=button]'))return true;
+  for(var t=e.firstChild;t;t=t.nextSibling){if(t.nodeType!==3||!t.textContent.trim())continue;g.selectNodeContents(t);var rs=g.getClientRects();for(var m=0;m<rs.length;m++){var r=rs[m];if(r.left<x+w&&r.right>x&&r.top<y+h&&r.bottom>y)return true;}}}
+ return false;}
+function nvCover(n){var on=false;if(!n.hidden&&!n.classList.contains('dk-nv-no')&&n.classList.contains('dk-nv-solo')&&window.scrollY<=4&&n.offsetHeight&&document.elementsFromPoint)on=nvCovers(n);if(n.classList.contains('dk-nv-cover')!==on)n.classList.toggle('dk-nv-cover',on);}
 var DKT=0;function dockLater(){if(DKT)return;DKT=setTimeout(function(){DKT=0;dockSync();},120);}
 function dockInit(){
  if(!document.body){document.addEventListener('DOMContentLoaded',dockInit);return;}
@@ -1137,7 +1145,7 @@ function dockInit(){
  if(C.stripMount&&C.stripMount!==d&&C.stripMount.nodeType)C.stripMount.innerHTML='';C.stripMount=d;renderStrip();
  new MutationObserver(dockLater).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
  ['resize','focusin','focusout','click','popstate','hashchange'].forEach(function(v){window.addEventListener(v,dockLater,{passive:true});});
- window.addEventListener('scroll',function(){var n=document.getElementById('dk-nv'),y=window.scrollY;if(n){if(y>DKY+8&&y>40)n.classList.add('dk-nv-hide');else if(y<DKY-8||y<=40)n.classList.remove('dk-nv-hide');clearTimeout(dockInit.t);dockInit.t=setTimeout(function(){n.classList.remove('dk-nv-hide');},900);}DKY=y;},{passive:true});
+ window.addEventListener('scroll',function(){var n=document.getElementById('dk-nv'),y=window.scrollY;if(n){if(y>DKY+8&&y>40)n.classList.add('dk-nv-hide');else if(y<DKY-8||y<=40)n.classList.remove('dk-nv-hide');clearTimeout(dockInit.t);dockInit.t=setTimeout(function(){n.classList.remove('dk-nv-hide');},900);nvCover(n);}DKY=y;},{passive:true});
  dockLater();[600,2000].forEach(function(ms){setTimeout(dockSync,ms);});}
 /* ── 업데이트 창 ── init({updates:{notes:'/novidades.json'}})  + sw.js 는 kit/dk-sw.js
  * novidades.json: [{"v":"24","urgent":false,"items":[{"p":{pt,es,en,ko,zh},"f":{…}}]}, …]  새 판이 맨 앞. v = sw 의 v 와 같게 */
@@ -1187,7 +1195,7 @@ function upInit(){if(!('serviceWorker' in navigator))return;if(navigator.service
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.5.2',
+ version:'1.5.3',
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
