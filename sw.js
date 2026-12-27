@@ -1,30 +1,62 @@
-// Prioriza 오프라인(1205): 인터넷이 끊겨도 앱이 열리게. 할 일 기록은 원래 localStorage 라 이 파일은 "화면 파일"만 담는다.
-// - 화면(주소 이동)·화면 조각(.txt): 먼저 인터넷, 안 되면 담아 둔 것 → 새 판은 늘 바로 보임
-// - /_next/static·아이콘·로고·kit: 담아 둔 것 먼저(이름에 판 표시가 있어 바뀌면 새 이름)
-// - 다른 주소(GA·광고 목록·글꼴 등)는 건드리지 않음
-// 1206 새 버전 알림: CACHE 이름은 빌드 때 scripts/fix-export.mjs 가 판마다 바꿈 → 판마다 sw.js 가 달라져 브라우저가 새 판을 알아챔.
-// 새 판은 바로 바꾸지 않고 기다림 → 화면 아래 띠 "지금 업데이트" 를 누르면 "skip" 메시지로 바꿈 [앱-원칙 3번, 기획부 1206].
-const CACHE = "pz-my4i8jmk";
-const PAGES = ["/", "/hoje/", "/mais/", "/privacidade/"];
-// 1222 [아이폰 실측]: 새 판으로 바뀐 뒤 앱 파일(js·css)이 안 담겨 인터넷이 끊기면 흰 화면 → 새 판을 받을 때 같이 담음.
-// 목록은 빌드 때 scripts/fix-export.mjs 가 채움. 하나라도 못 받으면 새 판을 버리고 옛 판을 그대로 씀.
-const ASSETS = ["/logo/prioriza-symbol.svg","/icons/icon-192.png","/_next/static/chunks/0j6gl5uwooyjc.css","/_next/static/chunks/1hysvzpwpcwzn.js","/_next/static/chunks/2-goglr_a1ujk.js","/_next/static/chunks/2zgynm3aaa8o1.js","/_next/static/chunks/3lc9gqxblx6eq.js","/_next/static/chunks/turbopack-3o8s1qm9qsicp.js","/_next/static/chunks/1nwnakk4h2-74.js","/_next/static/chunks/2itge5h_lund2.js","/_next/static/chunks/3u045arctkelq.js","/_next/static/chunks/01b4kszmpz4-u.js","/kit/duriup-kit.js?v=1421","/_next/static/chunks/0cz1d0mv5g_q7.js","/_next/static/chunks/33y-il_cyae_j.js"];
+// Prioriza 오프라인(1205) + 꽂힌 판(1227, 공용 dk-sw.js 와 같은 방식).
+// - 설치 때 이 판의 화면 파일 전부(HTML·.txt·_next/static 조각 모두·kit·아이콘)를 판 캐시에 받음. 하나라도 못 받으면 설치를 버림.
+// - 화면·.txt·파일은 늘 "꽂힌 판(pin)" 캐시 먼저. 새 워커가 와도·앱을 닫았다 열어 새 워커가 저절로 맡아도 pin 은 그대로 → 누르기 전에는 옛 화면.
+// - 업데이트 창의 [업데이트] 만 "pz-pin" 으로 pin 을 새 캐시에 옮김. "skip"(알림 켜기의 freshWorker 도 씀)은 워커만 바꾸고 pin 은 안 옮김.
+// - 다른 주소(GA·광고 목록·글꼴 등)·novidades.json·sw.js 는 건드리지 않음
+// CACHE·APP·ASSETS 는 빌드 때 scripts/fix-export.mjs 가 채움. 할 일 기록은 localStorage 라 여기와 무관.
+const CACHE = "pz-my63lkl5";
+const APP = "0.2.0"; // 앱 판(package.json version) — 업데이트 창의 "지금 → 새 판"
+const ASSETS = ["/favicon.ico","/file.svg","/globe.svg","/hoje/","/hoje/index.txt","/hoje/__next.hoje/__PAGE__.txt","/hoje/__next.hoje.__PAGE__.txt","/hoje/__next._full.txt","/hoje/__next._index.txt","/hoje/__next._tree.txt","/icons/apple-touch-icon.png","/icons/badge-96.png","/icons/icon-192.png","/icons/icon-512.png","/icons/qr-prioriza.svg","/","/index.txt","/logo/prioriza-symbol-dark.svg","/logo/prioriza-symbol.svg","/mais/","/mais/index.txt","/mais/__next.mais/__PAGE__.txt","/mais/__next.mais.__PAGE__.txt","/mais/__next._full.txt","/mais/__next._index.txt","/mais/__next._tree.txt","/manifest.webmanifest","/next.svg","/privacidade/","/privacidade/index.txt","/privacidade/__next.privacidade/__PAGE__.txt","/privacidade/__next.privacidade.__PAGE__.txt","/privacidade/__next._full.txt","/privacidade/__next._index.txt","/privacidade/__next._tree.txt","/projects/","/projects/index.txt","/projects/__next.projects/__PAGE__.txt","/projects/__next.projects.__PAGE__.txt","/projects/__next._full.txt","/projects/__next._index.txt","/projects/__next._tree.txt","/vercel.svg","/window.svg","/_next/static/chunks/01b4kszmpz4-u.js","/_next/static/chunks/043-bawr0fe9r.js","/_next/static/chunks/0cz1d0mv5g_q7.js","/_next/static/chunks/12wtb04cpyovb.css","/_next/static/chunks/1hysvzpwpcwzn.js","/_next/static/chunks/1nwnakk4h2-74.js","/_next/static/chunks/2-goglr_a1ujk.js","/_next/static/chunks/2itge5h_lund2.js","/_next/static/chunks/2k4n-d1ruby89.js","/_next/static/chunks/2on6ar196i240.js","/_next/static/chunks/2zgynm3aaa8o1.js","/_next/static/chunks/3-7mz1hcy3h4r.js","/_next/static/chunks/33y-il_cyae_j.js","/_next/static/chunks/3lc9gqxblx6eq.js","/_next/static/chunks/turbopack-3o8s1qm9qsicp.js","/_next/static/jMCceLGrxkpNQGIdK3BBo/_buildManifest.js","/_next/static/jMCceLGrxkpNQGIdK3BBo/_clientMiddlewareManifest.js","/_next/static/jMCceLGrxkpNQGIdK3BBo/_ssgManifest.js","/_next/static/media/favicon.0r3f9k78kt9h4.ico","/__next._full.txt","/__next._index.txt","/__next._tree.txt","/__next.__PAGE__.txt","/kit/duriup-kit.js?v=1502"];
+const META = "pz-meta";
+const PIN = "/__pz_pin";
+
+async function getPin() {
+  const r = await (await caches.open(META)).match(PIN);
+  const p = r ? await r.json() : null; // { c: 캐시 이름, v: 앱 판 }
+  return p && (await caches.has(p.c)) ? p : null;
+}
+async function setPin() {
+  await (await caches.open(META)).put(PIN, new Response(JSON.stringify({ c: CACHE, v: APP })));
+}
+// 이 판보다 옛 캐시만 지움(이름 = 빌드 시각). 꽂힌 판과, 받는 중인 더 새 판은 남김
+async function sweep() {
+  const p = await getPin();
+  const ks = await caches.keys();
+  await Promise.all(ks.filter((k) => k.startsWith("pz-") && k !== META && k < CACHE && !(p && p.c === k)).map((k) => caches.delete(k)));
+}
+
+async function put(c, url) {
+  const r = await fetch(new Request(url, { cache: "reload" }));
+  if (!r.ok) throw new Error(url + " " + r.status);
+  // 1222: 배포 직후 서버 한쪽이 옛 화면을 내주면 조각 이름이 안 맞음 → 그런 화면이면 설치를 버림
+  if (url.endsWith("/")) for (const m of (await r.clone().text()).match(/\/_next\/static\/[^"'\\\s?]+\.(?:js|css)/g) || []) if (!ASSETS.includes(m)) throw new Error("stale " + url);
+  await c.put(url, r.redirected ? new Response(await r.blob(), { headers: r.headers }) : r);
+}
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    // 1222 [아이폰 실측]: 배포 직후 서버 한쪽이 옛 sw.js 를 내주면 옛 판을 "새 버전"으로 다시 받음 → 더 새 판이 이미 있으면 버림(이름 = 빌드 시각이라 글자 순서 = 시간 순서)
-    caches
-      .keys()
-      .then((ks) => {
-        if (ks.some((k) => k.startsWith("pz-") && k.length === CACHE.length && k > CACHE)) throw new Error("older build");
-        return caches.open(CACHE);
-      })
-      .then((c) => Promise.all([c.addAll(ASSETS), ...PAGES.map((u) => c.add(new Request(u, { cache: "reload" })))]))
+    (async () => {
+      // 1222 [아이폰 실측]: 배포 직후 옛 sw.js 를 다시 받으면 "새 버전"으로 착각 → 더 새 판이 이미 있으면 버림
+      if ((await caches.keys()).some((k) => k.startsWith("pz-") && k.length === CACHE.length && k > CACHE)) throw new Error("older build");
+      const c = await caches.open(CACHE);
+      await Promise.all(ASSETS.map((u) => put(c, u)));
+    })(),
   );
 });
 
 self.addEventListener("message", (e) => {
+  const port = e.ports && e.ports[0];
   if (e.data === "skip") self.skipWaiting();
+  else if (e.data === "pz-ver" && port) e.waitUntil(getPin().then((p) => port.postMessage({ v: p ? p.v : APP, app: APP, moved: !p || p.c === CACHE })));
+  else if (e.data === "pz-pin" && port)
+    e.waitUntil(
+      (async () => {
+        if (!(await caches.has(CACHE))) return port.postMessage({ ok: false });
+        await setPin();
+        await sweep();
+        port.postMessage({ ok: true, v: APP });
+      })().catch(() => port.postMessage({ ok: false })),
+    );
 });
 
 // 1223 아침 한 줄: 서버는 "지금"만 알리고, 글은 앱이 이 기기에 적어 둔 목록(lib/morning.ts)으로 여기서 만듦 — 할 일 글이 기기 밖으로 나가지 않음
@@ -93,52 +125,36 @@ self.addEventListener("notificationclick", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("pz-") && k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim()),
+    (async () => {
+      // pin 이 없으면(첫 설치·1.5 전 공개판에서 넘어옴) 이 판에 꽂음. 판 번호가 같은 다시 빌드는 누를 창이 없으니 그대로 넘어감
+      const p = await getPin();
+      if (!p || p.v === APP) await setPin();
+      await sweep();
+      await self.clients.claim();
+    })(),
   );
 });
 
-function timeout(ms) {
-  return new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms));
-}
-
-async function networkFirst(req, fallbackUrl) {
-  const c = await caches.open(CACHE);
+async function pinned(req, url) {
+  const p = await getPin();
+  const c = await caches.open(p ? p.c : CACHE);
+  const nav = req.mode === "navigate";
+  const opt = { ignoreSearch: true, ignoreVary: true }; // 캐시가 판마다 따로라 ?src=·?_rsc= 는 무시해도 됨
+  const hit = (await c.match(url.pathname, opt)) || (nav ? await c.match(url.pathname + "/", opt) : null);
+  if (hit) return hit;
   try {
-    const res = await Promise.race([fetch(req), timeout(6000)]);
-    if (res && res.ok) c.put(req, res.clone());
-    return res;
+    return await fetch(req);
   } catch (err) {
-    const hit = (await c.match(req, { ignoreSearch: true })) || (fallbackUrl && (await c.match(fallbackUrl)));
-    if (hit) return hit;
+    const home = nav ? await c.match("/", opt) : null;
+    if (home) return home;
     throw err;
   }
-}
-
-async function cacheFirst(req) {
-  const c = await caches.open(CACHE);
-  const hit = await c.match(req);
-  if (hit) return hit;
-  const res = await fetch(req);
-  if (res && res.ok) c.put(req, res.clone());
-  return res;
 }
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (req.mode === "navigate") {
-    e.respondWith(networkFirst(req, "/"));
-    return;
-  }
-  const p = url.pathname;
-  if (p.startsWith("/_next/static/") || p.startsWith("/icons/") || p.startsWith("/logo/") || p.startsWith("/kit/")) {
-    e.respondWith(cacheFirst(req));
-    return;
-  }
-  if (p.endsWith(".txt")) e.respondWith(networkFirst(req));
+  if (url.origin !== self.location.origin || url.pathname === "/sw.js" || url.pathname === "/novidades.json") return;
+  e.respondWith(pinned(req, url));
 });
