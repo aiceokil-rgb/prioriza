@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.5.6 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.5.7 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -333,7 +333,10 @@ function cssMais(){
  '.dk-m-sug{display:none;flex-direction:column;background:var(--surf,#fff);border:1px solid '+GB+';border-radius:12px;overflow:hidden;margin-top:-4px}.dk-m-sug.on{display:flex}'+
  '.dk-m-sug button{border:none;border-bottom:1px solid '+BD+';background:transparent;color:'+T1+';text-align:left;padding:12px 14px;font-size:1rem;min-height:46px;cursor:pointer}.dk-m-sug button:last-child{border-bottom:none}.dk-m-sug button b{color:'+G+'}'+
  '.dk-m-nnote{font-size:.74rem;color:'+T3+';margin-top:8px}.dk-m-ndone{display:none;margin-top:10px;font-size:.88rem;color:'+G+';font-weight:600}'+
- '.dk-m-ntf.done .dk-m-nrow,.dk-m-ntf.done .dk-m-nnote{display:none}.dk-m-ntf.done .dk-m-ndone{display:block}'+
+ '.dk-m-beta{display:flex;align-items:flex-start;gap:10px;margin-top:10px;font-size:.9rem;line-height:1.4;min-height:44px;align-items:center;cursor:pointer}.dk-m-beta input{flex:none;width:22px;height:22px;margin:0}'+
+ '.dk-m-bhint{display:none;font-size:.84rem;margin:2px 0 0;font-weight:600}.dk-m-ntf.beta .dk-m-bhint{display:block}'+
+ '.dk-m-bmore{display:none;margin-top:8px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:.88rem;text-decoration:underline;text-align:left;cursor:pointer}.dk-m-ntf.done .dk-m-bmore{display:block}'+
+ '.dk-m-ntf.done .dk-m-nrow,.dk-m-ntf.done .dk-m-nnote,.dk-m-ntf.done .dk-m-beta,.dk-m-ntf.done .dk-m-bhint{display:none}.dk-m-ntf.done .dk-m-ndone{display:block}'+
  '.dk-m-mail{display:flex;align-items:center;justify-content:space-between;gap:10px;background:'+GT+';border:1px solid '+GB+';border-radius:14px;padding:12px 14px}'+
  '.dk-m-mail a{color:'+G+';font-weight:700;font-size:.95rem;text-decoration:none;word-break:break-all;display:inline-flex;align-items:center;min-height:44px}.dk-m-mail small{display:block;color:'+T2+';font-size:.72rem}'+
  '.dk-m-copy{background:'+GT+';border:1px solid '+GB+';color:'+G+';font-size:.78rem;font-weight:700;min-height:44px;padding:4px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}'+
@@ -366,9 +369,7 @@ function renderMaisBox(){ // 1.3 큰 상자 모양(남겨 둠)
   '<p class="dk-m-sub" style="margin:12px 0 0">'+esc(tm('shOr'))+'</p><div class="dk-m-msg" data-dk-m-smsg></div>'+
   '<div class="dk-m-acts"><button class="dk-m-p" data-dk-m-scopy><span>'+esc(tm('shCopy'))+'</span></button><a class="dk-m-wa" data-dk-m-swa href="#" target="_blank" rel="noopener"><span>'+esc(tm('shWa'))+'</span></a><button class="dk-m-s" style="min-height:46px" data-dk-m-snat><span>'+esc(tm('shMore'))+'</span></button></div></div>';}
  var nu=MC.notifyUrl||C.formUrl;
- if(nu)h+='<div class="dk-m-box dk-m-ntf'+(notified()?' done':'')+'"><h3>'+esc(tm('ntTitle'))+'</h3><p class="dk-m-sub" style="margin-bottom:0">'+esc(tm('ntSub'))+'</p>'+
-  '<div class="dk-m-nrow"><input type="email" class="dk-m-fi" data-dk-k="nmail" placeholder="'+esc(tm('ntPh'))+'" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="dk-m-sug"></div><button class="dk-m-p" data-dk-m-nbtn><span>'+esc(tm('ntBtn'))+'</span></button></div>'+
-  '<p class="dk-m-nnote">'+esc(tm('ntNote'))+'</p><p class="dk-m-ndone">'+esc(tm('ntDone'))+'</p></div>';
+ if(nu)h+=ntfHtml();
  if(C.email){
   h+='<div class="dk-m-mail"><div><small>'+esc(tm('mailLbl'))+'</small><a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a></div><button class="dk-m-copy" data-dk-m-mcopy>'+esc(tm('copy'))+'</button></div>';
   h+='<div class="dk-m-form"><div class="dk-m-fg"><label for="dkmTipo">'+esc(tm('tipo'))+'</label><select class="dk-m-fi" id="dkmTipo" data-dk-k="tipo"><option value="sugestao">'+esc(tm('ctSug'))+'</option><option value="bug">'+esc(tm('ctBug'))+'</option><option value="parceria">'+esc(tm('ctPar'))+'</option><option value="outro">'+esc(tm('ctOut'))+'</option></select></div>'+
@@ -386,6 +387,13 @@ function renderMaisBox(){ // 1.3 큰 상자 모양(남겨 둠)
  m.querySelectorAll('[data-dk-k]').forEach(function(e){var k=e.getAttribute('data-dk-k');if(keep[k]!=null&&keep[k]!=='')e.value=keep[k];});
  bindMais(m);
 }
+function betaOk(){return !isIOS()&&!inPlayApp();}
+function ntfHtml(){var b=betaOk();
+ return '<div class="dk-m-box dk-m-ntf'+(notified()?' done':'')+'"><h3>'+esc(tm('ntTitle'))+'</h3><p class="dk-m-sub" style="margin-bottom:0">'+esc(tm('ntSub'))+'</p>'+
+  (b?'<label class="dk-m-beta"><input type="checkbox" data-dk-m-beta><span>'+esc(ti('ntBeta'))+'</span></label><p class="dk-m-bhint">'+esc(ti('ntBetaHint'))+'</p>':'')+
+  '<div class="dk-m-nrow"><input type="email" class="dk-m-fi" data-dk-k="nmail" placeholder="'+esc(tm('ntPh'))+'" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="dk-m-sug"></div><button class="dk-m-p" data-dk-m-nbtn><span>'+esc(tm('ntBtn'))+'</span></button></div>'+
+  '<p class="dk-m-nnote">'+esc(tm('ntNote'))+'</p><p class="dk-m-ndone">'+esc(tm('ntDone'))+'</p>'+
+  (b&&ls('beta')!=='1'?'<button type="button" class="dk-m-bmore" data-dk-m-bmore>'+esc(ti('ntBeta'))+' ›</button>':'')+'</div>';}
 function bindMais(m){
  m.querySelectorAll('[data-dk-set]').forEach(function(b){var x=MC.settings[+b.getAttribute('data-dk-set')];b.onclick=function(e){tr('mais_setting',{i:b.getAttribute('data-dk-set')});if(x.onClick){e.preventDefault();x.onClick();}};});
  var fb=m.querySelector('[data-dk-m-fb]');if(fb)fb.onclick=function(){openFeedback('mais');};
@@ -400,12 +408,16 @@ function bindMais(m){
   nat.onclick=function(){if(!navigator.share)return;navigator.share({title:MC.shareTitle||C.appName,text:shareTxt()}).then(function(){tr('share_native',{lang:L()});}).catch(function(){});};}
  // 5 새 소식 알림
  var box=m.querySelector('.dk-m-ntf');
- if(box){var inp=box.querySelector('input'),btn=box.querySelector('[data-dk-m-nbtn]'),sug=box.querySelector('.dk-m-sug');
+ if(box){var inp=box.querySelector('input[type=email]'),btn=box.querySelector('[data-dk-m-nbtn]'),sug=box.querySelector('.dk-m-sug');
+  var ck=box.querySelector('[data-dk-m-beta]'),more=box.querySelector('[data-dk-m-bmore]');
+  if(ck)ck.onchange=function(){box.classList.toggle('beta',ck.checked);inp.placeholder=ck.checked?'voce@gmail.com':tm('ntPh');};
+  if(more)more.onclick=function(){box.classList.remove('done');ck.checked=true;ck.onchange();inp.focus();};
   var send=function(){var mail=(inp.value||'').trim();
    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)){mtoast(tm('ntBad'),true);inp.focus();return;}
    btn.disabled=true;
-   postJ(MC.notifyUrl||C.formUrl,{email:mail,_subject:(C.appName||C.app)+' — avisos de novidades',origem:'app',app:C.app,idioma:L()})
-   .then(function(){setNotified();box.classList.add('done');tr('notify_signup',{lang:L()});if(MC.onNotify)try{MC.onNotify();}catch(e){}})
+   var beta=!!(ck&&ck.checked),d={email:mail,_subject:(C.appName||C.app)+(beta?' — quer testar o app Android':' — avisos de novidades'),origem:'app',app:C.app,idioma:L()};if(beta)d.beta='android';
+   postJ(MC.notifyUrl||C.formUrl,d)
+   .then(function(){setNotified();if(beta){ls('beta','1');tr('beta_signup',{lang:L()});var mo=box.querySelector('[data-dk-m-bmore]');if(mo)mo.remove();}box.classList.add('done');tr('notify_signup',{lang:L()});if(MC.onNotify)try{MC.onNotify();}catch(e){}})
    .catch(function(e){mtoast(tm('ntFail'),true);tr('notify_fail',{why:e&&e.timeout?'timeout':'error'});}).then(function(){btn.disabled=false;});};
   btn.onclick=send;inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
   var show=function(){var v=(inp.value||'').trim().replace(/\s/g,''),at=v.indexOf('@'),lo=at<0?v:v.slice(0,at),dom=at<0?'':v.slice(at+1).toLowerCase();
@@ -460,6 +472,15 @@ try{var p0=new URLSearchParams(Q0),q0=(p0.get('src')||'').toLowerCase().replace(
   if(e0!==null){e0=e0.replace(/\W/g,'');if(e0&&e0!=='real')SS.setItem('dk_env',e0);else SS.removeItem('dk_env');} // ?dkenv=real 이면 시험 끝
   DKENV=SS.getItem('dk_env')||null;}catch(e){SRC0=SRCN;DKENV=(e0||'').replace(/\W/g,'')||null;}
 }catch(e){}
+/* 1.5.7 우리 안드로이드 앱(TWA) 안에서만: 앱이 시작 주소에 ?dkabrir=묶음이름 을 붙여 "받는 화면이 있다"고 알리면, 다른 우리 앱 링크를 그 화면으로 넘겨
+ * 진짜 크롬 새 탭으로 연다(덮는 창에서는 설치가 안 됨). 표시가 없거나 안드로이드가 아니면 아무것도 안 바꿈. 조각 = _공용\안드로이드-크롬열기 */
+var ABRIR=null;
+try{var ab=new URLSearchParams(Q0).get('dkabrir')||'';if(/^br\.com\.duriup\.[a-z]+$/.test(ab))sessionStorage.setItem('dk_abrir',ab);ABRIR=sessionStorage.getItem('dk_abrir');}catch(e){}
+function ourApp(h){return h==='duriup.com.br'||/\.duriup\.com\.br$/.test(h);}
+function abrirLink(a){if(!ABRIR||!a||!a.href||!/Android/i.test(navigator.userAgent||''))return null;var u;try{u=new URL(a.href);}catch(e){return null;}
+ if(u.protocol!=='https:'||!ourApp(u.hostname)||u.origin===location.origin)return null;
+ return 'intent://open?u='+encodeURIComponent(u.href)+'#Intent;scheme=duriupabrir;package='+ABRIR+';S.browser_fallback_url='+encodeURIComponent(u.href)+';end';}
+document.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]'),to=abrirLink(a);if(!to)return;e.preventDefault();tr('abrir_chrome',{});location.href=to;});
 function src(w){return w==='page'?SRCN:SRC0;} // 이 탭에서 가장 최근에 주소로 들어온 ?src (없으면 null) · src('page') = 이 페이지 주소의 ?src 만
 var statsOn=false;
 // 1.4.12: 시험 방문은 GA 로 보내지 않는다 — 내 컴퓨터(localhost·127.0.0.1·file:)·미리보기(*.pages.dev)·?dkenv= 시험·src=test [본부 1216 앱방문 분석: GA 의 localhost 46명]
@@ -701,6 +722,12 @@ Object.assign(TI.es,{exT:'La app no puede cerrarse sola',exPc:'La estás usando 
 Object.assign(TI.en,{exT:'The app can’t close itself',exPc:'You’re using it in your computer’s browser, which doesn’t let the app close the tab. To leave, press “Exit” below.',exMo:'You’re using it in your phone’s browser, which doesn’t let the app close the tab. To leave, tap “Exit” below.',exOwn:'Or close it yourself, like this:'});
 Object.assign(TI.ko,{exT:'앱이 스스로 닫히지 못해요',exPc:'지금 컴퓨터의 인터넷 창에서 쓰고 계세요. 인터넷 창은 앱이 탭을 닫지 못하게 막아요. 나가시려면 아래 "나가기"를 누르세요.',exMo:'지금 휴대폰의 인터넷 창에서 쓰고 계세요. 인터넷 창은 앱이 탭을 닫지 못하게 막아요. 나가시려면 아래 "나가기"를 누르세요.',exOwn:'또는 이렇게 직접 닫아도 돼요:'});
 Object.assign(TI.zh,{exT:'应用无法自己关闭',exPc:'您正在电脑的浏览器里使用，浏览器不允许应用关闭标签页。要退出，请点下面的“退出”。',exMo:'您正在手机的浏览器里使用，浏览器不允许应用关闭标签页。要退出，请点下面的“退出”。',exOwn:'也可以这样自己关闭：'});
+/* 1.5.7 [KIL 1227] 먼저 써 보기: 새 소식 칸에 고르는 칸 하나(저절로 켜지 않음). 고른 사람은 beta:'android' 를 함께 보냄. 아이폰·Play 앱 안에서는 안 보임 */
+Object.assign(TI.pt,{ntBeta:'Quero testar o app Android antes de todo mundo',ntBetaHint:'Escreva o Gmail que você usa na Play Store. Avisamos por e-mail quando estiver pronto.'});
+Object.assign(TI.es,{ntBeta:'Quiero probar la app Android antes que nadie',ntBetaHint:'Escribe el Gmail que usas en Play Store. Te avisamos por correo cuando esté lista.'});
+Object.assign(TI.en,{ntBeta:'I want to try the Android app early',ntBetaHint:'Enter the Gmail you use on the Play Store. We’ll e-mail you when it’s ready.'});
+Object.assign(TI.ko,{ntBeta:'안드로이드 앱을 남보다 먼저 써 볼래요',ntBetaHint:'Play 스토어에서 쓰는 Gmail 을 적어 주세요. 준비되면 메일로 알려 드려요.'});
+Object.assign(TI.zh,{ntBeta:'我想抢先试用安卓版应用',ntBetaHint:'请填写你在 Play 商店使用的 Gmail。准备好后我们会发邮件通知你。'});
 function ti(k){var s=(TI[L()]&&TI[L()][k]);if(s===undefined)s=TI.pt[k];return String(s===undefined?k:s).split('{app}').join(C.appName||C.app);}
 Object.assign(TI.pt,{"bkX": "Toque de novo para sair", "bkTo": "Voltar para o {a}", "bkB": "Voltar", "bkF": "Avançar"});
 Object.assign(TI.es,{"bkX": "Toca otra vez para salir", "bkTo": "Volver a {a}", "bkB": "Atrás", "bkF": "Adelante"});
@@ -763,12 +790,12 @@ function cleanUrl(extra){var u;try{u=new URL(location.href);u.searchParams.delet
 function chromeIntent(){var u=new URL(cleanUrl({dkinst:'1'}));return 'intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(cleanUrl())+';end';}
 function menuSteps(alone){return (alone?'':'<p class="dk-sub" style="margin:14px 0 6px"><b>'+esc(ti('mT'))+'</b></p>')+'<ol class="dk-steps"><li><span class="dk-ic dk-ict">⋮</span><div><b>1. '+esc(ti('m1'))+'</b></div></li><li><span class="dk-ic dk-ict">↗</span><div><b>2. '+esc(ti('m2'))+'</b></div></li><li><span class="dk-ic">📲</span><div><b>3. '+esc(ti('m3'))+'</b></div></li></ol>'+noIc();}
 /* 1.4.18 손님(다른 우리 앱 안에서 열림): 크롬이 진짜 크롬 창으로 내보내는 주소(intent·googlechrome)를 모두 자기 안에서 다시 열어 버림 [회사폰 크롬 159 실측 1225] → 그 자리 ⋮ 메뉴로 설치 */
-/* 1.5.5 [KIL 1227 급함] 덮는 창 설치: 가운데 알림창이 맴돌던 것 → 오른쪽 위 ⋮ 를 가리키는 화살표와 한 줄이 남음. 메뉴 이름은 크롬 글 그대로(pt·ko·en 은 회사폰 크롬 159 에서 꺼냄) */
+/* 1.5.5 [KIL 1227 급함] 덮는 창 설치: 가운데 알림창이 맴돌던 것 → 오른쪽 위 ⋮ 를 가리키는 화살표와 한 줄이 남음. 메뉴 이름은 크롬 글 그대로(pt·ko·en 은 회사폰 크롬 159, es·zh 는 크로미움 번역 파일) */
 Object.assign(TI.pt,{howGo:'Como instalar',ggL:'Toque em ⋮ → <b>“Instalar e criar atalho”</b> → <b>“Instalar”</b>'});
 Object.assign(TI.es,{howGo:'Cómo instalar',ggL:'Toca ⋮ → <b>“Instalar y crear acceso directo”</b> → <b>“Instalar”</b>'});
 Object.assign(TI.en,{howGo:'How to install',ggL:'Tap ⋮ → <b>“Install and create shortcut”</b> → <b>“Install”</b>'});
 Object.assign(TI.ko,{howGo:'설치 방법',ggL:'⋮ → <b>“설치 및 바로가기 만들기”</b> → <b>“설치”</b> 누르기'});
-Object.assign(TI.zh,{howGo:'安装方法',ggL:'点 ⋮ → <b>“安装和创建快捷方式”</b> → <b>“安装”</b>'});
+Object.assign(TI.zh,{howGo:'安装方法',ggL:'点 ⋮ → <b>“安装并创建快捷方式”</b> → <b>“安装”</b>'});
 Object.assign(TI.pt,{"gi0": "Toque na bússola (embaixo, à direita)", "gi0b": "Abre esta página no Safari. O menu desta janela pode não ter a opção.", "giS": "No iPhone são 4 toques: primeiro abra no Safari."});
 Object.assign(TI.es,{"gi0": "Toca la brújula (abajo, a la derecha)", "gi0b": "Abre esta página en Safari. El menú de esta ventana puede no tener la opción.", "giS": "En el iPhone son 4 toques: primero ábrela en Safari."});
 Object.assign(TI.en,{"gi0": "Tap the compass (bottom right)", "gi0b": "It opens this page in Safari. This window’s menu may not have the option.", "giS": "On iPhone it takes 4 taps: first open it in Safari."});
@@ -1077,9 +1104,7 @@ function maisAct(a){
   '<p class="dk-m-sub" style="margin:12px 0 0">'+esc(tm('shOr'))+'</p><div class="dk-m-msg" data-dk-m-smsg></div>'+
   '<div class="dk-m-acts"><button class="dk-m-p" data-dk-m-scopy><span>'+esc(tm('shCopy'))+'</span></button><a class="dk-m-wa" data-dk-m-swa href="#" target="_blank" rel="noopener"><span>'+esc(tm('shWa'))+'</span></a><button class="dk-m-s" style="min-height:46px" data-dk-m-snat><span>'+esc(tm('shMore'))+'</span></button></div></div>');}
  if(a==='notify'){var oldOn=MC.onNotify;
-  return boxSheet('<div class="dk-m-box dk-m-ntf'+(notified()?' done':'')+'"><h3>'+esc(tm('ntTitle'))+'</h3><p class="dk-m-sub" style="margin-bottom:0">'+esc(tm('ntSub'))+'</p>'+
-  '<div class="dk-m-nrow"><input type="email" class="dk-m-fi" data-dk-k="nmail" placeholder="'+esc(tm('ntPh'))+'" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="dk-m-sug"></div><button class="dk-m-p" data-dk-m-nbtn><span>'+esc(tm('ntBtn'))+'</span></button></div>'+
-  '<p class="dk-m-nnote">'+esc(tm('ntNote'))+'</p><p class="dk-m-ndone">'+esc(tm('ntDone'))+'</p></div>');}
+  return boxSheet(ntfHtml());}
  if(a==='ct'){
   return boxSheet('<h3 style="margin-bottom:10px">'+esc(ti('ct'))+'</h3><div class="dk-m-col"><div class="dk-m-mail"><div><small>'+esc(tm('mailLbl'))+'</small><a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a></div><button class="dk-m-copy" data-dk-m-mcopy>'+esc(tm('copy'))+'</button></div>'+
   '<div class="dk-m-form"><div class="dk-m-fg"><label for="dkmTipo">'+esc(tm('tipo'))+'</label><select class="dk-m-fi" id="dkmTipo" data-dk-k="tipo"><option value="sugestao">'+esc(tm('ctSug'))+'</option><option value="bug">'+esc(tm('ctBug'))+'</option><option value="parceria">'+esc(tm('ctPar'))+'</option><option value="outro">'+esc(tm('ctOut'))+'</option></select></div>'+
@@ -1191,7 +1216,8 @@ function upBar(){var b=document.getElementById('dk-upbar');if(!upNew()||UP.open)
 function upOpen(byHand){
  if(UP.open)return;var list=upItems(),isNew=upNew(),urg=upUrgent();if(!list.length){if(byHand&&isNew)list=[{items:[]}];else return;}
  css15();css();ls('upd_seen',UP.latest||UP.v);
- var rows='';list.forEach(function(n){(n.items||[]).forEach(function(x){rows+='<li><i>'+esc(d5('was'))+'</i><p class="was">'+esc(lab(x.p))+'</p><i class="on">'+esc(d5('now'))+'</i><p>'+esc(lab(x.f))+'</p></li>';});});
+ var rows='';list.forEach(function(n){(n.items||[]).forEach(function(x){if(x.os==='android'&&isIOS())return;rows+='<li><i>'+esc(d5('was'))+'</i><p class="was">'+esc(lab(x.p))+'</p><i class="on">'+esc(d5('now'))+'</i><p>'+esc(lab(x.f))+'</p></li>';});});
+ if(!rows&&!isNew&&!byHand)return;
  var h='<div class="dk-u"><h3>'+esc(d5(isNew?'un':'wn'))+'</h3><span class="dk-uv">'+(isNew?esc(UP.v)+' → <b>'+esc(UP.latest)+'</b>':'<b>'+esc(UP.v||'')+'</b>')+'</span><ul>'+rows+'</ul><div class="dk-ua">'+
   (isNew?'<button type="button" class="dk-up">'+esc(d5('up'))+'</button>'+(urg?'':'<button type="button" class="dk-lt" data-dk-close>'+esc(d5('later'))+'</button>'):'<button type="button" class="dk-up" data-dk-close>'+esc(d5('ok'))+'</button>')+'</div></div>';
  UP.open=sheet(h,function(box){var act=box.querySelector('.dk-ua'),go=isNew&&box.querySelector('.dk-up');
@@ -1213,7 +1239,7 @@ function upInit(){if(!('serviceWorker' in navigator))return;if(navigator.service
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.5.6',
+ version:'1.5.7',
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];

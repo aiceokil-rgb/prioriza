@@ -1,10 +1,32 @@
 [
 {
- "v": "0.2.4",
+ "v": "0.2.5",
  "urgent": false,
  "items": [
   {
    "p": {
+    "pt": "No iPhone apareciam avisos que eram só do Android",
+    "es": "En iPhone aparecían avisos que eran solo de Android",
+    "en": "iPhone showed update notes meant only for Android",
+    "ko": "아이폰에 안드로이드 전용 안내가 보였어요",
+    "zh": "iPhone 上会显示仅适用于安卓的说明"
+   },
+   "f": {
+    "pt": "Agora cada aparelho vê só o que é dele",
+    "es": "Ahora cada teléfono ve solo lo suyo",
+    "en": "Each phone now sees only what applies to it",
+    "ko": "이제 내 휴대폰에 맞는 것만 보여요",
+    "zh": "现在每部手机只看到与自己有关的内容"
+   }
+  }
+ ]
+},
+{
+ "v": "0.2.4",
+ "urgent": false,
+ "items": [
+  {
+   "os": "android", "p": {
     "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
     "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
     "en": "Opening the ⋮ menu covered the install hint",
@@ -26,7 +48,7 @@
  "urgent": false,
  "items": [
   {
-   "p": {
+   "os": "android", "p": {
     "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
     "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
     "en": "Opened from another app, the Install button only repeated a popup",
