@@ -1,5 +1,27 @@
 [
 {
+ "v": "0.2.4",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
+    "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
+    "en": "Opening the ⋮ menu covered the install hint",
+    "ko": "⋮ 메뉴를 열면 설치 안내 글이 가려졌어요",
+    "zh": "打开 ⋮ 菜单后安装提示被挡住"
+   },
+   "f": {
+    "pt": "A dica agora fica abaixo do menu e continua à vista",
+    "es": "La indicación ahora queda debajo del menú y sigue a la vista",
+    "en": "The hint now sits below the menu and stays visible",
+    "ko": "안내 글을 메뉴 아래에 두어 계속 보여요",
+    "zh": "提示移到菜单下方，一直看得见"
+   }
+  }
+ ]
+},
+{
  "v": "0.2.3",
  "urgent": false,
  "items": [

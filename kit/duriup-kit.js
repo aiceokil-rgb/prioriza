@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.5.5 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.5.6 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -777,13 +777,14 @@ Object.assign(TI.zh,{"gi0": "点右下角的指南针", "gi0b": "会在 Safari �
 function guestGuide(){
  var o=document.getElementById('dk-gg');
  if(!o){if(!document.getElementById('dk-css-gg')){var st=document.createElement('style');st.id='dk-css-gg';
-   st.textContent='#dk-gg{position:fixed;top:0;right:0;z-index:2147483600;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;width:min(320px,92vw);padding:2px 8px 0 0;font-family:inherit}'+
-   '#dk-gg svg{width:56px;height:64px;margin-right:4px;color:#ffb300;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:dk-gg .9s ease-in-out infinite alternate}'+
+   st.textContent='#dk-gg{position:fixed;top:0;height:min(462px,100%);right:0;z-index:2147483600;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;width:min(320px,92vw);padding:2px 8px 0 0;font-family:inherit}'+
+   '#dk-gg i{display:flex;flex:1;flex-direction:column;align-items:center;width:40px;margin:2px 4px 0 0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:dk-gg .9s ease-in-out infinite alternate}'+
+   '#dk-gg i:after{content:"";flex:1;width:7px;margin-top:-20px;background:#ffb300}#dk-gg svg{width:40px;height:30px;color:#ffb300}'+
    '#dk-gg div{pointer-events:auto;display:flex;align-items:flex-start;gap:6px;background:#14181d;color:#fff;border:2px solid #ffb300;border-radius:16px;padding:12px 6px 12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:1rem;line-height:1.5;text-align:left}'+
    '#dk-gg p{margin:0;word-break:keep-all;overflow-wrap:anywhere}#dk-gg b{color:#ffd54f}#dk-gg button{flex:none;width:40px;height:40px;margin:-6px 0;border:0;background:none;color:#fff;font:inherit;font-size:1rem;cursor:pointer}'+
-   '@keyframes dk-gg{from{transform:translate(-5px,9px)}to{transform:translate(0,0)}}@media(prefers-reduced-motion:reduce){#dk-gg svg{animation:none}}';document.head.appendChild(st);}
+   '@keyframes dk-gg{from{transform:translateY(10px)}to{transform:translate(0,0)}}@media(prefers-reduced-motion:reduce){#dk-gg i{animation:none}}';document.head.appendChild(st);}
   o=document.createElement('div');o.id='dk-gg';o.setAttribute('role','status');
-  o.innerHTML='<svg viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 60C14 40 24 24 40 10M22 8h20v20"/></svg><div><p></p><button type="button" aria-label="✕">✕</button></div>';
+  o.innerHTML='<i aria-hidden="true"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24 20 8l14 16"/></svg></i><div><p></p><button type="button" aria-label="✕">✕</button></div>';
   o.querySelector('button').onclick=function(){o.remove();tr('install_guide_close',{});};
   document.body.appendChild(o);}
  o.querySelector('p').innerHTML=ti('ggL');
@@ -1212,7 +1213,7 @@ function upInit(){if(!('serviceWorker' in navigator))return;if(navigator.service
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.5.5',
+ version:'1.5.6',
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
