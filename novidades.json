@@ -1,168 +1,208 @@
 [
-{
- "v": "0.2.6",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Nos quadros compartilhados, a data ficava pequena e passava despercebida",
-    "es": "En los tableros compartidos la fecha se veía muy pequeña",
-    "en": "On shared boards the date was too small to notice",
-    "ko": "같이 쓰는 보드에서 날짜가 작아 언제인지 놓쳤어요",
-    "zh": "共享看板上日期太小，容易看漏"
+ {
+  "v": "0.2.7",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Nos quadros compartilhados, não dava para saber quem escreveu a nota",
+     "es": "En los tableros compartidos no se sabía quién escribió la nota",
+     "en": "On shared boards you could not tell who wrote a note",
+     "ko": "같이 쓰는 보드의 메모를 누가 남겼는지 알 수 없었어요",
+     "zh": "共享看板上看不出备注是谁写的"
+    },
+    "f": {
+     "pt": "Cada nota agora fica separada, com o nome e a hora",
+     "es": "Cada nota queda separada, con nombre y hora",
+     "en": "Each memo is now saved on its own, with name and time",
+     "ko": "메모가 하나씩 따로 저장되고 남긴 사람과 시각이 보여요",
+     "zh": "每条备注单独保存，并显示姓名和时间"
+    }
    },
-   "f": {
-    "pt": "Agora o dia e a hora aparecem no texto grande do cartão",
-    "es": "Ahora el día y la hora salen en el texto grande",
-    "en": "The day and time now show in the card's main text",
-    "ko": "카드 큰 글에 날짜와 시각이 같이 보여요",
-    "zh": "现在卡片的大字里直接显示日期和时间"
+   {
+    "p": {
+     "pt": "O comentário só dava para digitar",
+     "es": "El comentario solo se podía teclear",
+     "en": "Comments could only be typed",
+     "ko": "코멘트는 손으로만 적을 수 있었어요",
+     "zh": "评论只能打字"
+    },
+    "f": {
+     "pt": "Agora dá para falar e o texto aparece",
+     "es": "Ahora puedes hablar y el texto aparece",
+     "en": "Now you can speak and the text appears",
+     "ko": "이제 말하면 받아 적어요",
+     "zh": "现在可以说话自动转成文字"
+    }
    }
-  },
-  {
-   "p": {
-    "pt": "Não dava para saber quem ficou com cada item da lista",
-    "es": "No se sabía quién se encargaba de cada punto",
-    "en": "You couldn't tell who had each checklist item",
-    "ko": "체크리스트에서 누가 무엇을 맡았는지 몰랐어요",
-    "zh": "清单里看不出谁负责哪一项"
+  ]
+ },
+ {
+  "v": "0.2.6",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Nos quadros compartilhados, a data ficava pequena e passava despercebida",
+     "es": "En los tableros compartidos la fecha se veía muy pequeña",
+     "en": "On shared boards the date was too small to notice",
+     "ko": "같이 쓰는 보드에서 날짜가 작아 언제인지 놓쳤어요",
+     "zh": "共享看板上日期太小，容易看漏"
+    },
+    "f": {
+     "pt": "Agora o dia e a hora aparecem no texto grande do cartão",
+     "es": "Ahora el día y la hora salen en el texto grande",
+     "en": "The day and time now show in the card's main text",
+     "ko": "카드 큰 글에 날짜와 시각이 같이 보여요",
+     "zh": "现在卡片的大字里直接显示日期和时间"
+    }
    },
-   "f": {
-    "pt": "Ao marcar um item, seu nome aparece ao lado",
-    "es": "Al marcar un punto, tu nombre aparece al lado",
-    "en": "Check an item and your name appears next to it",
-    "ko": "항목을 체크하면 옆에 이름이 나와요",
-    "zh": "勾选后旁边会显示名字"
+   {
+    "p": {
+     "pt": "Não dava para saber quem ficou com cada item da lista",
+     "es": "No se sabía quién se encargaba de cada punto",
+     "en": "You couldn't tell who had each checklist item",
+     "ko": "체크리스트에서 누가 무엇을 맡았는지 몰랐어요",
+     "zh": "清单里看不出谁负责哪一项"
+    },
+    "f": {
+     "pt": "Ao marcar um item, seu nome aparece ao lado",
+     "es": "Al marcar un punto, tu nombre aparece al lado",
+     "en": "Check an item and your name appears next to it",
+     "ko": "항목을 체크하면 옆에 이름이 나와요",
+     "zh": "勾选后旁边会显示名字"
+    }
    }
-  }
- ]
-},
-{
- "v": "0.2.5",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "No iPhone apareciam avisos que eram só do Android",
-    "es": "En iPhone aparecían avisos que eran solo de Android",
-    "en": "iPhone showed update notes meant only for Android",
-    "ko": "아이폰에 안드로이드 전용 안내가 보였어요",
-    "zh": "iPhone 上会显示仅适用于安卓的说明"
+  ]
+ },
+ {
+  "v": "0.2.5",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "No iPhone apareciam avisos que eram só do Android",
+     "es": "En iPhone aparecían avisos que eran solo de Android",
+     "en": "iPhone showed update notes meant only for Android",
+     "ko": "아이폰에 안드로이드 전용 안내가 보였어요",
+     "zh": "iPhone 上会显示仅适用于安卓的说明"
+    },
+    "f": {
+     "pt": "Agora cada aparelho vê só o que é dele",
+     "es": "Ahora cada teléfono ve solo lo suyo",
+     "en": "Each phone now sees only what applies to it",
+     "ko": "이제 내 휴대폰에 맞는 것만 보여요",
+     "zh": "现在每部手机只看到与自己有关的内容"
+    }
+   }
+  ]
+ },
+ {
+  "v": "0.2.4",
+  "urgent": false,
+  "items": [
+   {
+    "os": "android",
+    "p": {
+     "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
+     "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
+     "en": "Opening the ⋮ menu covered the install hint",
+     "ko": "⋮ 메뉴를 열면 설치 안내 글이 가려졌어요",
+     "zh": "打开 ⋮ 菜单后安装提示被挡住"
+    },
+    "f": {
+     "pt": "A dica agora fica abaixo do menu e continua à vista",
+     "es": "La indicación ahora queda debajo del menú y sigue a la vista",
+     "en": "The hint now sits below the menu and stays visible",
+     "ko": "안내 글을 메뉴 아래에 두어 계속 보여요",
+     "zh": "提示移到菜单下方，一直看得见"
+    }
+   }
+  ]
+ },
+ {
+  "v": "0.2.3",
+  "urgent": false,
+  "items": [
+   {
+    "os": "android",
+    "p": {
+     "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
+     "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
+     "en": "Opened from another app, the Install button only repeated a popup",
+     "ko": "다른 앱 안에서 열면 [설치]를 눌러도 알림창만 되풀이됐어요",
+     "zh": "从其他应用内打开时，点“安装”只是反复弹窗"
+    },
+    "f": {
+     "pt": "Agora uma seta aponta para o menu ⋮ e mostra o que tocar",
+     "es": "Ahora una flecha señala el menú ⋮ y dice qué tocar",
+     "en": "Now an arrow points to the ⋮ menu and shows what to tap",
+     "ko": "이제 화살표가 ⋮ 를 가리키고 누를 이름을 알려줘요",
+     "zh": "现在箭头指向 ⋮ 菜单并告诉你点哪里"
+    }
+   }
+  ]
+ },
+ {
+  "v": "0.2.2",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Uma caixa vazia aparecia em volta do botão de instalar",
+     "es": "Aparecía un recuadro vacío alrededor del botón de instalar",
+     "en": "An empty box showed around the install button",
+     "ko": "설치 단추 둘레에 빈 테두리 상자가 보였어요",
+     "zh": "安装按钮周围出现空白边框"
+    },
+    "f": {
+     "pt": "Agora só o botão aparece",
+     "es": "Ahora solo se ve el botón",
+     "en": "Now only the button shows",
+     "ko": "이제 단추만 보여요",
+     "zh": "现在只显示按钮"
+    }
+   }
+  ]
+ },
+ {
+  "v": "0.2.1",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "As setas ‹ › cobriam textos e botões",
+     "es": "Las flechas ‹ › tapaban textos y botones",
+     "en": "The ‹ › arrows covered text and buttons",
+     "ko": "‹ › 화살표가 글과 단추를 가렸어요",
+     "zh": "‹ › 箭头挡住了文字和按钮"
+    },
+    "f": {
+     "pt": "Somem na primeira tela e saem da frente nas outras",
+     "es": "Desaparecen en la primera pantalla y no estorban en las demás",
+     "en": "Hidden on the first screen and out of the way elsewhere",
+     "ko": "첫 화면에서는 숨고, 다른 화면에서는 굴리기 전에 비켜요",
+     "zh": "首页不显示，其他页面不再遮挡"
+    }
    },
-   "f": {
-    "pt": "Agora cada aparelho vê só o que é dele",
-    "es": "Ahora cada teléfono ve solo lo suyo",
-    "en": "Each phone now sees only what applies to it",
-    "ko": "이제 내 휴대폰에 맞는 것만 보여요",
-    "zh": "现在每部手机只看到与自己有关的内容"
+   {
+    "p": {
+     "pt": "Em telas estreitas, o aviso de instalar ficava alto",
+     "es": "En pantallas estrechas, el aviso de instalar era muy alto",
+     "en": "On narrow phones the install notice was too tall",
+     "ko": "좁은 폰에서 설치 띠가 두 줄로 커졌어요",
+     "zh": "窄屏手机上安装提示太高"
+    },
+    "f": {
+     "pt": "Agora cabe em uma linha",
+     "es": "Ahora cabe en una línea",
+     "en": "Now it fits in one row",
+     "ko": "이제 한 줄이에요",
+     "zh": "现在只占一行"
+    }
    }
-  }
- ]
-},
-{
- "v": "0.2.4",
- "urgent": false,
- "items": [
-  {
-   "os": "android", "p": {
-    "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
-    "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
-    "en": "Opening the ⋮ menu covered the install hint",
-    "ko": "⋮ 메뉴를 열면 설치 안내 글이 가려졌어요",
-    "zh": "打开 ⋮ 菜单后安装提示被挡住"
-   },
-   "f": {
-    "pt": "A dica agora fica abaixo do menu e continua à vista",
-    "es": "La indicación ahora queda debajo del menú y sigue a la vista",
-    "en": "The hint now sits below the menu and stays visible",
-    "ko": "안내 글을 메뉴 아래에 두어 계속 보여요",
-    "zh": "提示移到菜单下方，一直看得见"
-   }
-  }
- ]
-},
-{
- "v": "0.2.3",
- "urgent": false,
- "items": [
-  {
-   "os": "android", "p": {
-    "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
-    "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
-    "en": "Opened from another app, the Install button only repeated a popup",
-    "ko": "다른 앱 안에서 열면 [설치]를 눌러도 알림창만 되풀이됐어요",
-    "zh": "从其他应用内打开时，点“安装”只是反复弹窗"
-   },
-   "f": {
-    "pt": "Agora uma seta aponta para o menu ⋮ e mostra o que tocar",
-    "es": "Ahora una flecha señala el menú ⋮ y dice qué tocar",
-    "en": "Now an arrow points to the ⋮ menu and shows what to tap",
-    "ko": "이제 화살표가 ⋮ 를 가리키고 누를 이름을 알려줘요",
-    "zh": "现在箭头指向 ⋮ 菜单并告诉你点哪里"
-   }
-  }
- ]
-},
-{
- "v": "0.2.2",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Uma caixa vazia aparecia em volta do botão de instalar",
-    "es": "Aparecía un recuadro vacío alrededor del botón de instalar",
-    "en": "An empty box showed around the install button",
-    "ko": "설치 단추 둘레에 빈 테두리 상자가 보였어요",
-    "zh": "安装按钮周围出现空白边框"
-   },
-   "f": {
-    "pt": "Agora só o botão aparece",
-    "es": "Ahora solo se ve el botón",
-    "en": "Now only the button shows",
-    "ko": "이제 단추만 보여요",
-    "zh": "现在只显示按钮"
-   }
-  }
- ]
-},
-{
- "v": "0.2.1",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "As setas ‹ › cobriam textos e botões",
-    "es": "Las flechas ‹ › tapaban textos y botones",
-    "en": "The ‹ › arrows covered text and buttons",
-    "ko": "‹ › 화살표가 글과 단추를 가렸어요",
-    "zh": "‹ › 箭头挡住了文字和按钮"
-   },
-   "f": {
-    "pt": "Somem na primeira tela e saem da frente nas outras",
-    "es": "Desaparecen en la primera pantalla y no estorban en las demás",
-    "en": "Hidden on the first screen and out of the way elsewhere",
-    "ko": "첫 화면에서는 숨고, 다른 화면에서는 굴리기 전에 비켜요",
-    "zh": "首页不显示，其他页面不再遮挡"
-   }
-  },
-  {
-   "p": {
-    "pt": "Em telas estreitas, o aviso de instalar ficava alto",
-    "es": "En pantallas estrechas, el aviso de instalar era muy alto",
-    "en": "On narrow phones the install notice was too tall",
-    "ko": "좁은 폰에서 설치 띠가 두 줄로 커졌어요",
-    "zh": "窄屏手机上安装提示太高"
-   },
-   "f": {
-    "pt": "Agora cabe em uma linha",
-    "es": "Ahora cabe en una línea",
-    "en": "Now it fits in one row",
-    "ko": "이제 한 줄이에요",
-    "zh": "现在只占一行"
-   }
-  }
- ]
-},
+  ]
+ },
  {
   "v": "0.2.0",
   "urgent": false,
