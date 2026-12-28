@@ -1,5 +1,43 @@
 [
 {
+ "v": "0.2.6",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Nos quadros compartilhados, a data ficava pequena e passava despercebida",
+    "es": "En los tableros compartidos la fecha se veía muy pequeña",
+    "en": "On shared boards the date was too small to notice",
+    "ko": "같이 쓰는 보드에서 날짜가 작아 언제인지 놓쳤어요",
+    "zh": "共享看板上日期太小，容易看漏"
+   },
+   "f": {
+    "pt": "Agora o dia e a hora aparecem no texto grande do cartão",
+    "es": "Ahora el día y la hora salen en el texto grande",
+    "en": "The day and time now show in the card's main text",
+    "ko": "카드 큰 글에 날짜와 시각이 같이 보여요",
+    "zh": "现在卡片的大字里直接显示日期和时间"
+   }
+  },
+  {
+   "p": {
+    "pt": "Não dava para saber quem ficou com cada item da lista",
+    "es": "No se sabía quién se encargaba de cada punto",
+    "en": "You couldn't tell who had each checklist item",
+    "ko": "체크리스트에서 누가 무엇을 맡았는지 몰랐어요",
+    "zh": "清单里看不出谁负责哪一项"
+   },
+   "f": {
+    "pt": "Ao marcar um item, seu nome aparece ao lado",
+    "es": "Al marcar un punto, tu nombre aparece al lado",
+    "en": "Check an item and your name appears next to it",
+    "ko": "항목을 체크하면 옆에 이름이 나와요",
+    "zh": "勾选后旁边会显示名字"
+   }
+  }
+ ]
+},
+{
  "v": "0.2.5",
  "urgent": false,
  "items": [
