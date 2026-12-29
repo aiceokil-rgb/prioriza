@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.8",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Ao concluir uma tarefa, faltava um convite para dar uma pausa",
+     "es": "Al terminar una tarea faltaba una invitación a descansar",
+     "en": "Finishing a task had no nudge to take a break",
+     "ko": "할 일을 끝낸 뒤 쉬어 갈 거리가 없었어요",
+     "zh": "完成任务后没有放松的小提示"
+    },
+    "f": {
+     "pt": "Aparece uma linha com música de cinema, que dá para fechar no ✕",
+     "es": "Aparece una línea con música de cine que se cierra con ✕",
+     "en": "A line with film music now appears; close it with ✕",
+     "ko": "끝내면 영화 음악 안내 한 줄이 뜨고 ✕ 로 닫을 수 있어요",
+     "zh": "现在会出现一行电影音乐推荐，可点 ✕ 关闭"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.7",
   "urgent": false,
   "items": [

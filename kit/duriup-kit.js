@@ -1,4 +1,4 @@
-/* Duriup 웹앱 공용 부품 v1.5.7 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
+/* Duriup 웹앱 공용 부품 v1.5.9 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시, 1207 설치 부품·더 보기 줄 목록]
  * 한 파일로 여섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
@@ -118,7 +118,7 @@ function iosPaint(){if(iosPaint.on||!isIOS()||!standalone())return;iosPaint.on=t
 
 /* ── 1) 서로 광고 띠 + 우리 앱 더 보기 ── */
 function pick(list){
- return (list||[]).filter(function(a){return a&&a.live&&a.id!==C.app&&okUrl(a.url)&&a.name;});
+ return (list||[]).filter(function(a){return a&&a.live&&a.id!==C.app&&a.id!=='yt-'+C.app/* 1.5.8 자기 유튜브 채널도 뺌 [Cine 1227] */&&okUrl(a.url)&&a.name;});
 }
 function adHref(a){var u=a.url;try{var x=new URL(u);if(C.app&&!x.searchParams.get('utm_medium'))x.searchParams.set('utm_medium',C.app);u=x.toString();}catch(e){}return u;}
 function renderStrip(){
@@ -297,7 +297,7 @@ function inApp(){if(DKENV)return DKENV==='inapp'||DKENV==='iosin';try{if(standal
 function iosMajor(){var m=/OS (\d+)_/.exec(navigator.userAgent||'');return m?+m[1]:0;}
 function inAppLinks(){ // kit 가 만든 새 창 링크(다른 앱·채널·초대 WhatsApp·소개)만 같은 탭으로. 앱이 먼저 막았으면(defaultPrevented) 손대지 않음
  document.addEventListener('click',function(e){if(e.defaultPrevented||!inApp())return;
-  var a=e.target.closest&&e.target.closest('a[target=_blank]');if(!a||!a.closest('.dk-ov,.dk-strip,.dk-m,.dk-l,.dk-ibar'))return;
+  var a=e.target.closest&&e.target.closest('a[target=_blank]');if(!a||!a.closest('.dk-ov,.dk-strip,.dk-m,.dk-l,.dk-ibar,.dk-next'))return;
   var h=a.getAttribute('href')||'';if(!/^(https?:|mailto:|tel:)/.test(h))return;
   e.preventDefault();tr('inapp_same_tab',{});location.href=a.href;});}
 function shareTxt(){var s=MC.shareText;return typeof s==='function'?String(s(L())||''):(s?lab(s):'');}
@@ -1238,8 +1238,29 @@ function upInit(){if(!('serviceWorker' in navigator))return;if(navigator.service
  sw.addEventListener('controllerchange',function(){setTimeout(upCheck,500);});}
 
 /* ── 밖에서 부르는 것 ── */
-window.DuriupKit={
- version:'1.5.7',
+/* 1.5.9 [KIL 1229] 일을 하나 끝낸 바로 아래 한 줄(안1, 주황 테두리). 앱은 DuriupKit.next('cambio_trip', 결과칸) 만 부름 — 자리(그 칸 바로 뒤)·크기·테두리·글은 여기서.
+ * 1,2초 조용해진 뒤에 뜸(쓰는 중간에는 안 뜸). ✕ = 그날은 안 보임. 결과가 없어지면 DuriupKit.next('cambio_trip', null). 꼬리표 utm_source=next&utm_medium=앱 */
+var NEXT={cambio_trip:{to:'prioriza',name:'Prioriza',s:{pt:'Antes de viajar',es:'Antes de viajar',en:'Before you go',ko:'떠나기 전에',zh:'出发之前'},t:{pt:'Montar a lista da viagem',es:'Armar la lista del viaje',en:'Make your trip checklist',ko:'여행 준비 목록 만들기',zh:'列一份出行准备清单'}},prioriza_done:{to:'cine',name:'Cinema Ballad',s:{pt:'Uma a menos',es:'Una menos',en:'One done',ko:'하나 끝냈어요',zh:'完成一件了'},t:{pt:'Música de cinema para descansar',es:'Música de cine para descansar',en:'Film music to unwind',ko:'쉬면서 들을 영화 음악',zh:'听点电影音乐放松一下'}},orcapix_sent:{to:'prioriza',name:'Prioriza',s:{pt:'Orçamento enviado',es:'Presupuesto enviado',en:'Quote sent',ko:'견적을 보냈어요',zh:'报价已发送'},t:{pt:'Anotar o prazo para não esquecer',es:'Anota la fecha para no olvidarla',en:'Note the date so you don’t forget',ko:'일정 잊지 않게 적어 두기',zh:'记下日期，别忘了'}},sortemax_done:{to:'cambio',name:'Duriup Câmbio',s:{pt:'Jogos prontos',es:'Juegos listos',en:'Numbers ready',ko:'번호를 만들었어요',zh:'号码已生成'},t:{pt:'Ver quanto custa o dólar de verdade',es:'Mira cuánto cuesta de verdad el dólar',en:'See what a dollar really costs',ko:'달러 살 때 실제 값 셈하기',zh:'算算买美元实际要花多少'}}},NXT={timer:0};
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function nextDrop(){clearTimeout(NXT.timer);var o=document.getElementById('dk-next');if(o)o.remove();}
+function next(key,anchor){clearTimeout(NXT.timer);var n=NEXT[key];
+ if(!n||!anchor||n.to===C.app||ls('next_off')===today()){nextDrop();return;}
+ var old=document.getElementById('dk-next');NXT.timer=setTimeout(function(){nextShow(n,anchor);},old?0:1200);}
+function nextShow(n,anchor){if(!anchor.isConnected)return;
+ if(!document.getElementById('dk-next-css')){var st=document.createElement('style');st.id='dk-next-css';
+  st.textContent='.dk-next{display:flex;align-items:center;gap:10px;box-sizing:border-box;margin:10px 0 14px;padding:8px 4px 8px 12px;border:2px solid #f0a400;border-radius:14px;background:rgba(240,164,0,.08);color:inherit;line-height:1.3;text-align:left}'+
+   '.dk-next a{display:flex;flex:1;min-width:0;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:44px}.dk-next img{flex:none;width:38px;height:38px;border-radius:9px}'+
+   '.dk-next small{display:block;font-size:12px;opacity:.75}.dk-next b{display:block;font-size:15px}.dk-next button{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;opacity:.6;font-size:18px;cursor:pointer}';
+  document.head.appendChild(st);}
+ var d=document.getElementById('dk-next'),fresh=!d;if(fresh){d=document.createElement('div');d.id='dk-next';d.className='dk-next';}
+ var base='https://'+n.to+'.duriup.com.br/';
+ d.innerHTML='<a target="_blank" rel="noopener" href="'+base+'?utm_source=next&amp;utm_medium='+esc(C.app)+'"><img alt="" src="'+base+'icons/icon-192.png"><span style="min-width:0"><small>'+esc(lab(n.s))+' · '+esc(n.name)+'</small><b>'+esc(lab(n.t))+' ›</b></span></a><button type="button" aria-label="✕">✕</button>';
+ d.querySelector('a').onclick=function(){tr('house_ad_click',{ad_id:n.to,place:'next'});};
+ d.querySelector('button').onclick=function(){ls('next_off',today());tr('next_close',{to:n.to});d.remove();};
+ if(anchor.nextSibling!==d)anchor.insertAdjacentElement('afterend',d);
+ if(fresh)tr('next_show',{to:n.to});}
+window.DuriupKit={next:next,
+ version:'1.5.9',
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
