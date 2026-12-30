@@ -1,4 +1,26 @@
 [
+{
+ "v": "0.2.9",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Com letra grande ou tela pequena, o aviso de atualização cobria botões e os nomes apareciam cortados",
+    "es": "Con letra grande o pantalla pequeña, el aviso de actualización tapaba botones y los nombres salían cortados",
+    "en": "With large text or a small screen, the update notice covered buttons and names were cut off",
+    "ko": "글씨를 크게 하거나 화면이 작으면 업데이트 알림이 단추를 덮고 이름이 잘렸어요",
+    "zh": "使用大字体或小屏幕时，更新提示会挡住按钮，名称显示不全"
+   },
+   "f": {
+    "pt": "O aviso agora fica no topo sem cobrir nada, e as abas de baixo mostram o nome inteiro",
+    "es": "El aviso ahora está arriba sin tapar nada, y las pestañas de abajo muestran el nombre entero",
+    "en": "The notice now sits at the top without covering anything, and the bottom tabs show full names",
+    "ko": "알림은 이제 맨 위에 자리를 잡아 아무것도 안 가리고, 아래 탭 이름이 다 보여요",
+    "zh": "提示现在位于顶部、不遮挡内容，底部标签名称完整显示"
+   }
+  }
+ ]
+},
  {
   "v": "0.2.8",
   "urgent": false,
