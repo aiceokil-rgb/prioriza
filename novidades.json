@@ -1,86 +1,124 @@
 [
-{
- "v": "0.2.11",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Em tela estreita, ao digitar um texto longo, os botões de adicionar e concluir sumiam atrás do teclado",
-    "es": "En pantalla estrecha, al escribir un texto largo, los botones de añadir y terminar se iban detrás del teclado",
-    "en": "On narrow screens, typing a long text pushed the add and done buttons behind the keyboard",
-    "ko": "좁은 화면에서 긴 글을 치면 추가·완료 단추가 자판 뒤로 사라졌어요",
-    "zh": "窄屏上输入较长文字时，添加和完成按钮会被键盘挡住"
+ {
+  "v": "0.2.12",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Um quadro compartilhado vazio parecia não abrir, e quando a internet falhava a tela ficava parada sem explicar",
+     "es": "Un tablero compartido vacío parecía no abrirse, y si fallaba internet la pantalla se quedaba parada sin explicar",
+     "en": "An empty shared board looked like it did not open, and when the connection failed the screen just stayed there",
+     "ko": "할 일이 없는 공유 보드는 안 열린 것처럼 보였고, 연결이 안 되면 까닭 없이 화면이 멈춰 있었어요",
+     "zh": "空的共享看板看起来像没打开，连接失败时画面停住却不说明原因"
+    },
+    "f": {
+     "pt": "Agora ele mostra o nome, quem está no quadro e um botão para a primeira tarefa; se não carregar, mostra o motivo e “Abrir de novo”",
+     "es": "Ahora muestra el nombre, quién está y un botón para la primera tarea; si no carga, muestra el motivo y “Abrir de nuevo”",
+     "en": "It now shows the name, who is in it and a button for the first task; if it cannot load, it says why and offers “Open again”",
+     "ko": "이제 보드 이름·함께하는 사람·첫 할 일 적기가 크게 보이고, 못 받으면 까닭과 [다시 열기]가 나와요",
+     "zh": "现在会显示看板名称、成员和写第一个待办的按钮；加载失败时会说明原因并可“重新打开”"
+    }
    },
-   "f": {
-    "pt": "Agora os botões ficam sempre acima do teclado",
-    "es": "Ahora los botones quedan siempre encima del teclado",
-    "en": "The buttons now stay above the keyboard",
-    "ko": "이제 단추가 늘 자판 위에 있어요",
-    "zh": "现在按钮始终显示在键盘上方"
+   {
+    "p": {
+     "pt": "No navegador Samsung e em outros, a instalação podia ser bloqueada",
+     "es": "En el navegador Samsung y otros, la instalación podía bloquearse",
+     "en": "In Samsung Internet and other browsers the install could be blocked",
+     "ko": "삼성 인터넷 같은 브라우저에서는 설치가 막힐 수 있었어요",
+     "zh": "在三星浏览器等浏览器中，安装可能被阻止"
+    },
+    "f": {
+     "pt": "Agora o app leva você ao Chrome para instalar, e o convite vai junto",
+     "es": "Ahora la app te lleva a Chrome para instalar, y la invitación va contigo",
+     "en": "The app now takes you to Chrome to install, and your invite comes along",
+     "ko": "이제 크롬에서 열어 설치하게 안내하고, 초대도 그대로 따라가요",
+     "zh": "现在会引导你用 Chrome 安装，邀请也会一起带过去"
+    }
    }
-  }
- ]
-},
-{
- "v": "0.2.10",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Com letra grande ou tela estreita, o texto digitado ficava escondido e nomes e botões apareciam cortados",
-    "es": "Con letra grande o pantalla estrecha, el texto escrito quedaba tapado y nombres y botones salían cortados",
-    "en": "With large text or a narrow screen, typed text was hidden and names and buttons were cut off",
-    "ko": "글씨가 크거나 화면이 좁으면 친 글이 가려지고 이름과 단추가 잘렸어요",
-    "zh": "使用大字体或窄屏时，输入的文字会被挡住，名称和按钮显示不全"
+  ]
+ },
+ {
+  "v": "0.2.11",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Em tela estreita, ao digitar um texto longo, os botões de adicionar e concluir sumiam atrás do teclado",
+     "es": "En pantalla estrecha, al escribir un texto largo, los botones de añadir y terminar se iban detrás del teclado",
+     "en": "On narrow screens, typing a long text pushed the add and done buttons behind the keyboard",
+     "ko": "좁은 화면에서 긴 글을 치면 추가·완료 단추가 자판 뒤로 사라졌어요",
+     "zh": "窄屏上输入较长文字时，添加和完成按钮会被键盘挡住"
+    },
+    "f": {
+     "pt": "Agora os botões ficam sempre acima do teclado",
+     "es": "Ahora los botones quedan siempre encima del teclado",
+     "en": "The buttons now stay above the keyboard",
+     "ko": "이제 단추가 늘 자판 위에 있어요",
+     "zh": "现在按钮始终显示在键盘上方"
+    }
+   }
+  ]
+ },
+ {
+  "v": "0.2.10",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Com letra grande ou tela estreita, o texto digitado ficava escondido e nomes e botões apareciam cortados",
+     "es": "Con letra grande o pantalla estrecha, el texto escrito quedaba tapado y nombres y botones salían cortados",
+     "en": "With large text or a narrow screen, typed text was hidden and names and buttons were cut off",
+     "ko": "글씨가 크거나 화면이 좁으면 친 글이 가려지고 이름과 단추가 잘렸어요",
+     "zh": "使用大字体或窄屏时，输入的文字会被挡住，名称和按钮显示不全"
+    },
+    "f": {
+     "pt": "Agora as linhas quebram em vez de cortar, e o texto que você digita fica visível",
+     "es": "Ahora las líneas saltan en vez de cortarse, y el texto que escribes queda visible",
+     "en": "Lines now wrap instead of being cut, and what you type stays visible",
+     "ko": "이제 잘리지 않고 줄이 바뀌고, 적는 글이 계속 보여요",
+     "zh": "现在会换行而不是截断，输入的文字始终可见"
+    }
    },
-   "f": {
-    "pt": "Agora as linhas quebram em vez de cortar, e o texto que você digita fica visível",
-    "es": "Ahora las líneas saltan en vez de cortarse, y el texto que escribes queda visible",
-    "en": "Lines now wrap instead of being cut, and what you type stays visible",
-    "ko": "이제 잘리지 않고 줄이 바뀌고, 적는 글이 계속 보여요",
-    "zh": "现在会换行而不是截断，输入的文字始终可见"
+   {
+    "p": {
+     "pt": "Quem tem dificuldade para ler não conseguia aumentar a letra do app",
+     "es": "Quien lee con dificultad no podía agrandar la letra de la app",
+     "en": "People who find small text hard to read could not enlarge it in the app",
+     "ko": "작은 글씨가 잘 안 보여도 앱에서 키울 수 없었어요",
+     "zh": "看小字吃力的人无法在应用里放大文字"
+    },
+    "f": {
+     "pt": "Novo botão de tamanho da letra em Mais: normal, grande ou muito grande",
+     "es": "Nuevo botón de tamaño de letra en Más: normal, grande o muy grande",
+     "en": "New text size button under More: normal, large or extra large",
+     "ko": "더 보기에 글자 크기 단추가 생겼어요: 보통·크게·아주 크게",
+     "zh": "“更多”里新增文字大小按钮：标准、大、特大"
+    }
    }
-  },
-  {
-   "p": {
-    "pt": "Quem tem dificuldade para ler não conseguia aumentar a letra do app",
-    "es": "Quien lee con dificultad no podía agrandar la letra de la app",
-    "en": "People who find small text hard to read could not enlarge it in the app",
-    "ko": "작은 글씨가 잘 안 보여도 앱에서 키울 수 없었어요",
-    "zh": "看小字吃力的人无法在应用里放大文字"
-   },
-   "f": {
-    "pt": "Novo botão de tamanho da letra em Mais: normal, grande ou muito grande",
-    "es": "Nuevo botón de tamaño de letra en Más: normal, grande o muy grande",
-    "en": "New text size button under More: normal, large or extra large",
-    "ko": "더 보기에 글자 크기 단추가 생겼어요: 보통·크게·아주 크게",
-    "zh": "“更多”里新增文字大小按钮：标准、大、特大"
+  ]
+ },
+ {
+  "v": "0.2.9",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Com letra grande ou tela pequena, o aviso de atualização cobria botões e os nomes apareciam cortados",
+     "es": "Con letra grande o pantalla pequeña, el aviso de actualización tapaba botones y los nombres salían cortados",
+     "en": "With large text or a small screen, the update notice covered buttons and names were cut off",
+     "ko": "글씨를 크게 하거나 화면이 작으면 업데이트 알림이 단추를 덮고 이름이 잘렸어요",
+     "zh": "使用大字体或小屏幕时，更新提示会挡住按钮，名称显示不全"
+    },
+    "f": {
+     "pt": "O aviso agora fica no topo sem cobrir nada, e as abas de baixo mostram o nome inteiro",
+     "es": "El aviso ahora está arriba sin tapar nada, y las pestañas de abajo muestran el nombre entero",
+     "en": "The notice now sits at the top without covering anything, and the bottom tabs show full names",
+     "ko": "알림은 이제 맨 위에 자리를 잡아 아무것도 안 가리고, 아래 탭 이름이 다 보여요",
+     "zh": "提示现在位于顶部、不遮挡内容，底部标签名称完整显示"
+    }
    }
-  }
- ]
-},
-{
- "v": "0.2.9",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Com letra grande ou tela pequena, o aviso de atualização cobria botões e os nomes apareciam cortados",
-    "es": "Con letra grande o pantalla pequeña, el aviso de actualización tapaba botones y los nombres salían cortados",
-    "en": "With large text or a small screen, the update notice covered buttons and names were cut off",
-    "ko": "글씨를 크게 하거나 화면이 작으면 업데이트 알림이 단추를 덮고 이름이 잘렸어요",
-    "zh": "使用大字体或小屏幕时，更新提示会挡住按钮，名称显示不全"
-   },
-   "f": {
-    "pt": "O aviso agora fica no topo sem cobrir nada, e as abas de baixo mostram o nome inteiro",
-    "es": "El aviso ahora está arriba sin tapar nada, y las pestañas de abajo muestran el nombre entero",
-    "en": "The notice now sits at the top without covering anything, and the bottom tabs show full names",
-    "ko": "알림은 이제 맨 위에 자리를 잡아 아무것도 안 가리고, 아래 탭 이름이 다 보여요",
-    "zh": "提示现在位于顶部、不遮挡内容，底部标签名称完整显示"
-   }
-  }
- ]
-},
+  ]
+ },
  {
   "v": "0.2.8",
   "urgent": false,
