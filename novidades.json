@@ -1,5 +1,43 @@
 [
 {
+ "v": "0.2.10",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Com letra grande ou tela estreita, o texto digitado ficava escondido e nomes e botões apareciam cortados",
+    "es": "Con letra grande o pantalla estrecha, el texto escrito quedaba tapado y nombres y botones salían cortados",
+    "en": "With large text or a narrow screen, typed text was hidden and names and buttons were cut off",
+    "ko": "글씨가 크거나 화면이 좁으면 친 글이 가려지고 이름과 단추가 잘렸어요",
+    "zh": "使用大字体或窄屏时，输入的文字会被挡住，名称和按钮显示不全"
+   },
+   "f": {
+    "pt": "Agora as linhas quebram em vez de cortar, e o texto que você digita fica visível",
+    "es": "Ahora las líneas saltan en vez de cortarse, y el texto que escribes queda visible",
+    "en": "Lines now wrap instead of being cut, and what you type stays visible",
+    "ko": "이제 잘리지 않고 줄이 바뀌고, 적는 글이 계속 보여요",
+    "zh": "现在会换行而不是截断，输入的文字始终可见"
+   }
+  },
+  {
+   "p": {
+    "pt": "Quem tem dificuldade para ler não conseguia aumentar a letra do app",
+    "es": "Quien lee con dificultad no podía agrandar la letra de la app",
+    "en": "People who find small text hard to read could not enlarge it in the app",
+    "ko": "작은 글씨가 잘 안 보여도 앱에서 키울 수 없었어요",
+    "zh": "看小字吃力的人无法在应用里放大文字"
+   },
+   "f": {
+    "pt": "Novo botão de tamanho da letra em Mais: normal, grande ou muito grande",
+    "es": "Nuevo botón de tamaño de letra en Más: normal, grande o muy grande",
+    "en": "New text size button under More: normal, large or extra large",
+    "ko": "더 보기에 글자 크기 단추가 생겼어요: 보통·크게·아주 크게",
+    "zh": "“更多”里新增文字大小按钮：标准、大、特大"
+   }
+  }
+ ]
+},
+{
  "v": "0.2.9",
  "urgent": false,
  "items": [
