@@ -1,5 +1,27 @@
 [
 {
+ "v": "0.2.11",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Em tela estreita, ao digitar um texto longo, os botões de adicionar e concluir sumiam atrás do teclado",
+    "es": "En pantalla estrecha, al escribir un texto largo, los botones de añadir y terminar se iban detrás del teclado",
+    "en": "On narrow screens, typing a long text pushed the add and done buttons behind the keyboard",
+    "ko": "좁은 화면에서 긴 글을 치면 추가·완료 단추가 자판 뒤로 사라졌어요",
+    "zh": "窄屏上输入较长文字时，添加和完成按钮会被键盘挡住"
+   },
+   "f": {
+    "pt": "Agora os botões ficam sempre acima do teclado",
+    "es": "Ahora los botones quedan siempre encima del teclado",
+    "en": "The buttons now stay above the keyboard",
+    "ko": "이제 단추가 늘 자판 위에 있어요",
+    "zh": "现在按钮始终显示在键盘上方"
+   }
+  }
+ ]
+},
+{
  "v": "0.2.10",
  "urgent": false,
  "items": [
