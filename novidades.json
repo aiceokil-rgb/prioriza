@@ -1,5 +1,59 @@
 [
  {
+  "v": "0.2.17",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "No quadro compartilhado, apagar e desfazer perdia fotos, comentários, quem criou e o responsável",
+     "es": "En el tablero compartido, borrar y deshacer perdía fotos, comentarios, autor y responsable",
+     "en": "On a shared board, delete then undo lost photos, comments, the author and the assignee",
+     "ko": "공유 보드에서 지우고 되돌리면 사진·댓글·넣은 사람·맡은 사람이 사라졌어요",
+     "zh": "在共享看板上删除后撤销，照片、评论、创建人和负责人会丢失"
+    },
+    "f": {
+     "pt": "Agora volta tudo",
+     "es": "Ahora vuelve todo",
+     "en": "Everything comes back now",
+     "ko": "이제 모두 그대로 돌아와요",
+     "zh": "现在全部都能恢复"
+    }
+   },
+   {
+    "p": {
+     "pt": "Tarefa de todo dia 31 ficava presa no dia 28 depois de fevereiro",
+     "es": "La tarea de cada día 31 se quedaba en el 28 después de febrero",
+     "en": "A task repeating on the 31st got stuck on the 28th after February",
+     "ko": "매달 31일 일이 2월 뒤에는 28일로 굳었어요",
+     "zh": "每月31日的任务过了二月后一直停在28日"
+    },
+    "f": {
+     "pt": "Só fevereiro usa o último dia; em março volta ao 31",
+     "es": "Solo febrero usa el último día; en marzo vuelve al 31",
+     "en": "Only February uses the last day; March goes back to the 31st",
+     "ko": "2월만 말일이고, 3월에는 다시 31일이에요",
+     "zh": "只有二月用月末，三月回到31日"
+    }
+   },
+   {
+    "p": {
+     "pt": "Ao criar a primeira tarefa dentro do quadro, o campo de escrever ficava escondido embaixo da lista de quadros",
+     "es": "Al crear la primera tarea dentro del tablero, el campo de texto quedaba escondido bajo la lista de tableros",
+     "en": "Adding the first task inside a board hid the text field under the board list",
+     "ko": "보드 안에서 첫 할 일을 적으려면 글 칸이 보드 목록 아래에 숨었어요",
+     "zh": "在看板内添加第一个任务时，输入框被看板列表挡住"
+    },
+    "f": {
+     "pt": "O campo vem primeiro; a lista fica em uma linha",
+     "es": "El campo va primero; la lista queda en una línea",
+     "en": "The field comes first and the list folds into one line",
+     "ko": "글 칸이 맨 위에 오고 보드 목록은 한 줄로 접혀요",
+     "zh": "输入框在最上面，看板列表收成一行"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.16",
   "urgent": false,
   "items": [
