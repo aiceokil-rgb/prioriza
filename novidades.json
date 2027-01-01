@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.15",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Ao escolher outro quadro na janela de nova tarefa, ela podia cair na coluna “Fazendo”",
+     "es": "Al elegir otro tablero en la ventana de nueva tarea, podía caer en la columna “En curso”",
+     "en": "After picking another board in the new task window, the task could land in the “Doing” column",
+     "ko": "새 할 일 창에서 다른 보드를 고르면 “하는 중” 칸으로 들어갈 수 있었어요",
+     "zh": "在新任务窗口换看板后，任务可能进到“进行中”栏"
+    },
+    "f": {
+     "pt": "Agora vai para “A fazer”, e o campo de escrever aparece depois de escolher o quadro",
+     "es": "Ahora va a “Por hacer”, y el campo de texto aparece tras elegir el tablero",
+     "en": "It now goes to “To do”, and the text box comes into view after you pick a board",
+     "ko": "이제 “할 일”로 들어가고, 보드를 고르면 글 적는 칸이 바로 보여요",
+     "zh": "现在会进到“待办”栏，选好看板后输入框会直接显示出来"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.14",
   "urgent": false,
   "items": [
