@@ -1,4 +1,4 @@
-/* dk-antes.js 1.1 [KIL 1231 급함] 초대 링크로 온 사람은 앱이 열리기 전에 크롬으로.
+/* dk-antes.js 1.2 [KIL 1231 급함] 초대 링크로 온 사람은 앱이 열리기 전에 크롬으로.
    까닭: 삼성 인터넷 같은 브라우저는 설치가 막히고, 거기서 들어간 것(보드·가게 연결)은 크롬에 없다.
    쓰는 법: <head> 의 맨 첫 script 로, defer·async 없이.
      <script src="/kit/dk-antes.js?v=1740" data-chaves="join,add" data-tem="turno_link_v1|owner|worker"></script>
@@ -15,7 +15,9 @@
  var keys=(me.getAttribute('data-chaves')||'').split(',').filter(Boolean);
  if(!keys.some(function(k){return q.has(k.trim());}))return;
  try{if((me.getAttribute('data-tem')||'').split(' ').filter(Boolean).some(function(s){var p=s.split('|'),v=localStorage.getItem(p[0]);if(v===null)return false;if(p.length<2)return true;var j=JSON.parse(v);return p.slice(1).some(function(f){return !!(j&&j[f]);});}))return;}catch(e){}
- var L=(n.language||'pt').slice(0,2),T={
+ var S='';try{S=url.searchParams.get('dkl')||localStorage.getItem('dk_lang')||'';}catch(e){} // 1.2: 앱에서 고른 언어(kit 1.7.6 이 적어 둠)
+ if(!/^(pt|es|en|ko|zh)$/.test(S))S='';
+ var L=S||(n.language||'pt').slice(0,2),T={
   pt:['Abra no Chrome para instalar','O convite vai junto. Neste navegador a instalação pode ser bloqueada.','Abrir no Chrome','Continuar aqui mesmo','Se perguntar com o que abrir, toque em Chrome.'],
   es:['Ábrelo en Chrome para instalar','La invitación va contigo. En este navegador la instalación puede bloquearse.','Abrir en Chrome','Seguir aquí','Si pregunta con qué abrir, toca Chrome.'],
   en:['Open in Chrome to install','Your invite comes along. In this browser the install may be blocked.','Open in Chrome','Continue here','If it asks what to open with, tap Chrome.'],
@@ -23,7 +25,7 @@
   zh:['用 Chrome 打开来安装','邀请会一起带过去。在此浏览器中安装可能被阻止。','用 Chrome 打开','就在这里用','如果询问用什么打开，请选 Chrome。']},t=(T[L]||T.pt).slice();
  var K={pt:['Abra no Chrome para continuar','O link vai junto.'],es:['Ábrelo en Chrome para seguir','El enlace va contigo.'],en:['Open in Chrome to continue','The link comes along.'],ko:['크롬에서 열어 이어가요','이 링크는 그대로 따라가요.'],zh:['用 Chrome 打开继续','链接会一起带过去。']};
  if(me.getAttribute('data-tipo')==='link'){var k=K[L]||K.pt;t[0]=k[0];t[1]=k[1];}
- function intent(){var a=new URL(url.href),b=new URL(url.href);a.searchParams.set('dkinst','1');b.searchParams.set('dknoc','1');
+ function intent(){var a=new URL(url.href),b=new URL(url.href);a.searchParams.set('dkinst','1');if(S){a.searchParams.set('dkl',S);b.searchParams.set('dkl',S);}b.searchParams.set('dknoc','1');
   return 'intent://'+a.host+a.pathname+a.search+'#Intent;scheme='+a.protocol.slice(0,-1)+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(b.href)+';end';}
  window.stop(); // 뒤의 앱 코드가 초대를 먼저 써 버리지 않게
  var B='display:block;width:100%;box-sizing:border-box;border-radius:14px;padding:16px;font:600 1.05rem/1.3 system-ui,sans-serif;text-align:center;cursor:pointer;';

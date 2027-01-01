@@ -1,5 +1,43 @@
 [
  {
+  "v": "0.2.16",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Podiam sumir tarefas (quadros com o mesmo nome, mudanças sem internet no quadro compartilhado), e “1.5 kg” ou “1/2 kg” saíam errados",
+     "es": "Podían perderse tareas (tableros con el mismo nombre, cambios sin internet en el tablero compartido), y “1.5 kg” o “1/2 kg” salían mal",
+     "en": "Tasks could disappear (boards with the same name, offline changes on a shared board), and “1.5 kg” or “1/2 kg” came out wrong",
+     "ko": "할 일이 사라질 수 있었어요(같은 이름 보드, 인터넷 없이 고친 공유 보드). “1.5 kg”, “1/2 kg”도 잘못 적혔어요",
+     "zh": "任务可能丢失（同名看板、共享看板的离线修改），“1.5 kg”“1/2 kg”也会记错"
+    },
+    "f": {
+     "pt": "Agora ficam guardadas, os números saem como você escreveu e a tarefa repetida não duplica mais",
+     "es": "Ahora se conservan, los números salen como los escribes y la tarea repetida ya no se duplica",
+     "en": "They are kept now, numbers stay as you type them, and repeating tasks no longer double",
+     "ko": "이제 그대로 남고, 숫자는 적은 대로 들어가며, 반복 할 일이 두 벌 생기지 않아요",
+     "zh": "现在会保留，数字按你输入的记录，重复任务不再出现两份"
+    }
+   },
+   {
+    "p": {
+     "pt": "Ao passar para o Chrome o idioma escolhido se perdia, e quem tinha apagado o app ficava sem botão para instalar",
+     "es": "Al pasar a Chrome se perdía el idioma elegido, y quien había borrado la app se quedaba sin botón para instalarla",
+     "en": "Moving to Chrome lost your chosen language, and right after deleting the app there was no way to install it again",
+     "ko": "크롬으로 넘어가면 고른 언어가 풀렸고, 앱을 지운 직후에는 설치 단추가 없었어요",
+     "zh": "转到 Chrome 后所选语言会丢失，刚删除应用后也没有安装按钮"
+    },
+    "f": {
+     "pt": "O idioma vai junto, aparece “Como instalar”, e no iPhone há um aviso de que as anotações não vão para o ícone",
+     "es": "El idioma va contigo, aparece “Cómo instalar” y en iPhone se avisa de que lo anotado no pasa al icono",
+     "en": "The language carries over, “How to install” appears, and iPhone now says your notes don’t move to the icon",
+     "ko": "언어가 그대로 이어지고 “설치 방법”이 보여요. 아이폰에는 적어 둔 것이 아이콘으로 안 따라간다고 알려요",
+     "zh": "语言会保留，会出现“安装方法”，iPhone 上会提示已记录的内容不会带到图标里"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.15",
   "urgent": false,
   "items": [
