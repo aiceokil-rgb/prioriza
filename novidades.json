@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.18",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "No iPhone mais antigo, o botão de instalar demorava a aparecer na primeira tela do quadro",
+     "es": "En iPhone antiguos, el botón de instalar no aparecía en la primera pantalla del tablero",
+     "en": "On older iPhones the install button did not show on the first board screen",
+     "ko": "옛 아이폰에서는 첫 보드 화면에 설치 단추가 안 보였어요",
+     "zh": "在较旧的 iPhone 上，首个看板页面看不到安装按钮"
+    },
+    "f": {
+     "pt": "Agora aparece",
+     "es": "Ahora aparece",
+     "en": "It shows up now",
+     "ko": "이제 바로 보여요",
+     "zh": "现在可以看到了"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.17",
   "urgent": false,
   "items": [
