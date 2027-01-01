@@ -1331,7 +1331,7 @@ function upInit(){if(!('serviceWorker' in navigator))return;if(navigator.service
  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(C.storePrefix)===0){UP.old=true;break;}}}catch(e){}
  var sw=navigator.serviceWorker;
  function go(){setTimeout(upCheck,800);}
- sw.ready.then(function(reg){go();setInterval(function(){reg.update().catch(function(){});setTimeout(upCheck,3000);},18e5);reg.addEventListener('updatefound',function(){var w=reg.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='activated')setTimeout(upCheck,500);});});
+ sw.ready.then(function(reg){go();reg.update().catch(function(){});setTimeout(upCheck,3000); /* 1.7.4: 열 때도 확인 — 삼성 인터넷은 스스로 미룸 */setInterval(function(){reg.update().catch(function(){});setTimeout(upCheck,3000);},18e5);reg.addEventListener('updatefound',function(){var w=reg.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='activated')setTimeout(upCheck,500);});});
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){reg.update().catch(function(){});setTimeout(upCheck,3000);}});});
  sw.addEventListener('controllerchange',function(){setTimeout(upCheck,500);});}
 

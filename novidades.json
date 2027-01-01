@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.14",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Ao tocar em +, a tarefa ia para o quadro aberto sem perguntar, e coisas do grupo iam parar na lista pessoal",
+     "es": "Al tocar +, la tarea iba al tablero abierto sin preguntar, y las cosas del grupo acababan en la lista personal",
+     "en": "Tapping + put the task into the open board without asking, so group things landed in your own list",
+     "ko": "+ 를 누르면 묻지 않고 보던 보드에 들어가서, 모임 일이 내 할 일에 섞였어요",
+     "zh": "点 + 后不询问就放进当前看板，小组的事会混进自己的清单"
+    },
+    "f": {
+     "pt": "Agora a janela pergunta primeiro em qual quadro, mostra todos e também cria um novo",
+     "es": "Ahora la ventana pregunta primero en qué tablero, muestra todos y también crea uno nuevo",
+     "en": "The window now asks which board first, shows them all, and can create a new one",
+     "ko": "이제 창 맨 위에서 어느 보드에 넣을지 먼저 고르고, 새 보드도 거기서 만들어요",
+     "zh": "现在窗口会先问放进哪个看板，列出全部看板，也可以当场新建"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.13",
   "urgent": false,
   "items": [
