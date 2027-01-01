@@ -1375,8 +1375,45 @@ function nextShow(n,anchor){if(!anchor.isConnected)return;
  if(anchor.nextSibling!==d)anchor.insertAdjacentElement('afterend',d);
  if(fresh)tr('next_show',{to:n.to});}
 try{tsInit();}catch(e){}
+/* ── WhatsApp 열기 (1.7.7) [KIL 0101]: 안드로이드 삼성 인터넷 등은 wa.me 를 앱에 안 넘기고 웹페이지를 열어, WhatsApp Business 만 있는 폰은 "내려받기"로 감.
+ * whatsapp:// 는 두 앱이 다 받으므로 intent 로 부름(OrcaPix web/wa.js 실측). 앱이 자기 wa.js(window.WA)를 실었으면 그쪽에 맡김. PC·아이폰·앱 안 브라우저는 전과 같음 */
+var WT={pt:['Não abriu o WhatsApp','Este celular não tem WhatsApp (nem o Business), ou o navegador bloqueou.','Abrir o WhatsApp','Baixar o WhatsApp','Copiar o texto','Copiado'],
+ es:['No se abrió WhatsApp','Este teléfono no tiene WhatsApp (ni Business), o el navegador lo bloqueó.','Abrir WhatsApp','Descargar WhatsApp','Copiar el texto','Copiado'],
+ en:['WhatsApp did not open','This phone has no WhatsApp (or WhatsApp Business), or the browser blocked it.','Open WhatsApp','Get WhatsApp','Copy the text','Copied'],
+ ko:['WhatsApp 을 못 열었어요','이 폰에 WhatsApp(Business 포함)이 없거나, 브라우저가 막았어요.','WhatsApp 열기','WhatsApp 받기','글 복사','복사했어요'],
+ zh:['无法打开 WhatsApp','这部手机没有 WhatsApp(含 Business),或被浏览器拦截了。','打开 WhatsApp','下载 WhatsApp','复制文字','已复制']};
+var WARE=/^https:\/\/(?:wa\.me\/(\d*)|api\.whatsapp\.com\/send\/?)(?:\?([^#]*))?$/i;
+function waOn(){var u=navigator.userAgent||'';return /Android/i.test(u)&&!/; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|KAKAOTALK|musical_ly|TikTok/.test(u)&&!(window.WA&&window.WA.on);}
+function waParts(url){var m=WARE.exec(String(url||''));if(!m)return null;var q=m[2]||'';
+ var ph=m[1]||(/(?:^|&)phone=(\d+)/.exec(q)||[])[1]||'',tx=(/(?:^|&)text=([^&]*)/.exec(q)||[])[1]||'';return ph||tx?{phone:ph,text:tx}:null;}
+function waIntent(p){var a=[];if(p.phone)a.push('phone='+p.phone);if(p.text)a.push('text='+p.text);return 'intent://send?'+a.join('&')+'#Intent;scheme=whatsapp;end';}
+function waSheet(p,it){var w=WT[L()]||WT.pt,txt='';try{txt=decodeURIComponent(p.text.replace(/\+/g,' '));}catch(e){}
+ css();
+ sheet('<h3>'+esc(w[0])+'</h3><p class="dk-sub">'+esc(w[1])+'</p>'+
+  '<div class="dk-row"><a class="dk-p" data-dk-wago style="flex:1;text-align:center;text-decoration:none" href="'+esc(it)+'">'+esc(w[2])+'</a></div>'+
+  '<div class="dk-row" style="margin-top:6px"><a class="dk-s" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.whatsapp">'+esc(w[3])+'</a>'+
+  (txt?'<button type="button" class="dk-s" style="flex:1" data-dk-wacp>'+esc(w[4])+'</button>':'')+'</div>'+
+  '<div class="dk-row" style="margin-top:6px"><button type="button" class="dk-s" style="flex:1" data-dk-close>'+esc(t('close'))+'</button></div>',
+  function(box){var c=box.querySelector('[data-dk-wacp]');if(c)c.onclick=function(){copyT(txt,function(){c.textContent=w[5];});};});
+ tr('wa_stuck',{});}
+function waOpen(url){var p=waOn()&&waParts(url);if(!p)return false;
+ var it=waIntent(p),left=false,mark=function(){left=true;};
+ window.addEventListener('blur',mark);window.addEventListener('pagehide',mark);document.addEventListener('visibilitychange',mark);
+ location.href=it;
+ setTimeout(function(){window.removeEventListener('blur',mark);window.removeEventListener('pagehide',mark);document.removeEventListener('visibilitychange',mark);
+  if(!left&&document.visibilityState==='visible')waSheet(p,it);},1800);
+ return true;}
+(function(){ // 앱을 고치지 않아도 세 길(링크 누르기·window.open·location.href)이 다 이 길을 씀
+ window.addEventListener('click',function(e){if(e.defaultPrevented||!waOn())return; // 앱·kit 의 누름 처리 뒤(빈 의견 막기 등)
+  var a=e.target.closest&&e.target.closest('a[href]');if(a&&waOpen(a.href))e.preventDefault();});
+ var open0=window.open;
+ window.open=function(u){if(waOn()&&waParts(u)){waOpen(String(u));return {closed:false,focus:function(){},close:function(){},location:{}};}return open0.apply(window,arguments);};
+ if(window.navigation&&window.navigation.addEventListener)window.navigation.addEventListener('navigate',function(e){
+  if(!e.cancelable||!waOn())return;var u=e.destination&&e.destination.url;if(!waParts(u))return;e.preventDefault();setTimeout(function(){waOpen(u);},0);});
+})();
 window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,'app');return tsGet();},
- version:'1.7.6',
+ version:'1.7.7',
+ openWa:function(u){if(!waOpen(u))location.href=u;},
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];

@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.19",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Em alguns celulares Android, enviar pelo WhatsApp abria uma página para baixar o app",
+     "es": "En algunos Android, enviar por WhatsApp abría una página para descargar la app",
+     "en": "On some Android phones, sending to WhatsApp opened a download page",
+     "ko": "일부 안드로이드 폰에서 WhatsApp 으로 보내면 내려받기 페이지가 열렸어요",
+     "zh": "在部分安卓手机上，用 WhatsApp 发送时会打开下载页面"
+    },
+    "f": {
+     "pt": "Agora o WhatsApp ou o WhatsApp Business abre direto",
+     "es": "Ahora se abre directamente WhatsApp o WhatsApp Business",
+     "en": "WhatsApp or WhatsApp Business now opens directly",
+     "ko": "이제 WhatsApp 이나 WhatsApp Business 가 바로 열려요",
+     "zh": "现在会直接打开 WhatsApp 或 WhatsApp Business"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.18",
   "urgent": false,
   "items": [
