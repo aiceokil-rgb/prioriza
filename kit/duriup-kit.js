@@ -766,7 +766,7 @@ function appMarkKind(){var v=String(ls('app')||'').split('|');if(!v[0]||Date.now
 function appUnmark(){try{localStorage.removeItem(C.storePrefix+'app');}catch(e){}}
 function appCheck(){if(DKENV)return;if(guest()&&appMarkKind()==='pwa')appUnmark();var k=inPlayApp()?'play':ownApp()&&/^android-app:/.test(document.referrer)?'twa':(ownApp()&&!selfRef()||startHit())?'pwa':'';if(k)appMark(k);}
 function selfRef(){try{return new URL(document.referrer).origin===location.origin;}catch(e){return false;}} // 새로 고침 뒤엔 깔린 것인지 확실하지 않음 → 30일 표시는 안 남김 // twa = Play 로 깐 앱(playPackage 를 안 준 앱도). 손님으로 와도 지우지 않음
-function hasApp(){return ownApp()||inPlayApp()||!!appMarkKind();}
+function hasApp(){return ownApp()||inPlayApp()||(!otherBr()&&!!appMarkKind());} // 1.7.4: 크롬 아닌 안드로이드의 표시는 안 믿음(막힌 설치에도 남음)
 function storeFor(){var s=C.storeUrl;if(!s)return '';if(typeof s==='string')s={android:s};var u=navigator.userAgent||'';
  if(/Android/i.test(u))return s.android||'';if(isIOS())return s.ios||'';return '';}
 function noIc(){return (/Android/i.test(navigator.userAgent||'')||DKENV)?'<p class="dk-sub dk-noic">'+esc(ti('noIc'))+'</p>':'';} // 1.4.6: 안드로이드 10 은 앱 목록에만 아이콘
@@ -787,7 +787,7 @@ function envKind(skipStore){
  if(DKENV&&!skipStore)return DKENV; // 견본 확인용 (off·store 도 됨) — 이 탭에 남음, ?dkenv=real 로 끝
  if(C.install===false||inPlayApp())return 'off'; // 설치 끔 · Play 앱 안
  var ob=otherBr(); // 크롬 아닌 브라우저: '깔림' 표시를 믿지 않음(막힌 설치에도 appinstalled 가 와서 표시가 남음)
- if(ob?ownApp()||inPlayApp():hasApp())return 'installed';
+ if(hasApp())return 'installed';
  if(!skipStore&&storeFor())return 'store'; // Play 공개 뒤: 안드로이드는 Play 스토어로
  var u=navigator.userAgent||'';
  if(isIOS())return iosKind(); // ios(사파리) · iosbr(크롬·엣지·파이어폭스 iOS) · iosin(앱 안)
@@ -1227,7 +1227,7 @@ function css15(){
  '@keyframes dk5up{from{transform:translateY(100%)}}.dk-sh:has(>.dk-u){animation:dk5up .38s cubic-bezier(.2,.8,.25,1)}'+
  '.dk-u h3{margin:0 0 8px}.dk-u .dk-uv{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:'+T2+';border:1px solid '+BD+';border-radius:999px;padding:5px 12px}.dk-uv b{color:'+T1+'}'+
  '.dk-u ul{list-style:none;margin:14px 0 16px;padding:0;display:flex;flex-direction:column;gap:12px}.dk-u li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.92rem;line-height:1.45}.dk-u li i{font-style:normal;font-size:.72rem;font-weight:700;color:'+T2+';padding-top:3px;white-space:nowrap}.dk-u li i.on{color:'+G+'}.dk-u li p{margin:0;word-break:keep-all;overflow-wrap:anywhere}.dk-u li p.was{color:'+T2+'}'+
- '.dk-ua{min-height:104px;display:flex;flex-direction:column;gap:8px}.dk-up{min-height:52px;border:0;border-radius:999px;background:'+G+';color:'+ON+';font:inherit;font-size:1rem;font-weight:700;cursor:pointer}.dk-lt{min-height:44px;border:0;background:none;color:'+T2+';font:inherit;font-weight:600;cursor:pointer}'+
+ '.dk-ua{min-height:104px;display:flex;flex-direction:column;gap:8px}.dk-u .dk-ua{position:sticky;bottom:-16px;margin:0 -16px -16px;padding:8px 16px 16px;background:var(--bg2,var(--surf,#fff))}.dk-up{min-height:52px;border:0;border-radius:999px;background:'+G+';color:'+ON+';font:inherit;font-size:1rem;font-weight:700;cursor:pointer}.dk-lt{min-height:44px;border:0;background:none;color:'+T2+';font:inherit;font-weight:600;cursor:pointer}'+
  '.dk-bar{height:14px;margin-top:20px;border-radius:999px;background:rgba(127,127,127,.22);overflow:hidden}.dk-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,'+G2+','+G+')}.dk-ok{margin-top:18px;text-align:center;font-weight:700;font-size:1.05rem}.dk-uf{margin:6px 0 0;text-align:center;color:'+T2+'}'+
  '#dk-upbar{display:block;position:static;margin:8px auto;order:-1;grid-column:1/-1;flex:none;align-self:center;min-height:44px;max-width:calc(100% - 24px);width:max-content;border:0;border-radius:999px;background:'+G+';color:'+ON+';font:inherit;font-size:calc(.85rem * var(--dk-ft,1));font-weight:700;line-height:1.3;padding:6px 18px;cursor:pointer}'+
  '@supports (color:color-mix(in srgb,red 50%,blue)){.dk-ibar:not(.dk-ibar-mini){border-color:transparent;background:linear-gradient(115deg,color-mix(in srgb,'+G+' 20%,transparent),color-mix(in srgb,'+G+' 5%,transparent) 70%),'+SOLID+'}.dk-u .dk-uv{border-color:transparent;background:color-mix(in srgb,'+G+' 13%,transparent)}.dk-bar{background:color-mix(in srgb,'+G+' 18%,transparent)}html.dk-dock #dk-nv.dk-nv-solo{background:color-mix(in srgb,'+BG+' 72%,transparent)!important}}'+

@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.13",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Na janela de atualização o botão podia sair da tela, e o aviso podia achar que o app já estava instalado",
+     "es": "En la ventana de actualización el botón podía quedar fuera de la pantalla, y el aviso podía creer que la app ya estaba instalada",
+     "en": "In the update window the button could go off screen, and the app could be wrongly seen as already installed",
+     "ko": "업데이트 창에서 단추가 화면 밖으로 나갈 수 있었고, 앱이 이미 깔린 것으로 잘못 볼 수 있었어요",
+     "zh": "更新窗口里的按钮可能跑到屏幕外，应用也可能被误认为已安装"
+    },
+    "f": {
+     "pt": "O botão Atualizar fica sempre visível e só o que está instalado de verdade conta",
+     "es": "El botón Actualizar queda siempre visible y solo cuenta lo que está instalado de verdad",
+     "en": "The Update button always stays visible, and only a real install counts",
+     "ko": "[업데이트] 단추가 늘 보이고, 실제로 깔린 것만 깔린 것으로 봐요",
+     "zh": "“更新”按钮始终可见，只有真正安装了才算已安装"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.12",
   "urgent": false,
   "items": [
