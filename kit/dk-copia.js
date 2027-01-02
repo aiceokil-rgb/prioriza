@@ -1,11 +1,11 @@
-/* dk-copia 1.0.0 — 폰 안 자료 사본 [KIL 0102 "사본 ok"]
+/* dk-copia 1.0.1 — 폰 안 자료 사본 [KIL 0102 "사본 ok"]
  * 반드시 앱 코드보다 먼저 돈다(<head> 맨 앞, defer·async 없이. 묶음 도구를 쓰면 이 글을 그대로 script 태그 안에 넣는다).
  * (script 태그) src="kit/dk-copia.js?v=100"
  *   data-app="prioriza"                         앱 이름(사본 저장 자리 dk-copia:{app})
  *   data-v="0.2.20"                             앱 판 번호. 바뀌면 앱이 자료를 읽기 전에 사본을 남김
  *   data-ls="prioriza:guest:v1,prioriza:memo"   localStorage 에서 남길 이름(내 것만. 함께 쓰는 서버 자료는 넣지 않음)
  *   data-idb="orcapix:docs|clients|kv"          IndexedDB 에서 남길 DB:저장칸. 여러 DB 는 ; 로. 사진처럼 한 번 쓰고 안 고치는 칸은 끝에 :add
- *   data-n="prioriza:guest:v1#ws.tasks"         셈("23개")과 '갑자기 줄었다' 판단에 쓸 자리. LS이름#속.길 또는 DB/저장칸, 여러 개는 ,
+ *   data-n="prioriza:guest:v1#ws.tasks"         셈("23개")과 '갑자기 줄었다' 판단에 쓸 자리. LS이름#속.길, DB/저장칸(기록 수), DB/저장칸/열쇠#속.길, 여러 개는 ,
  * (태그 끝. 이 설명에 닫는 태그 글자를 적지 않는다 — 통째로 넣을 때 거기서 끊긴다)
  * 사본은 폰 밖으로 보내지 않는다. 저장이 안 되면 조용히 그만두고 앱은 그대로 돈다.
  */
@@ -105,9 +105,19 @@
     NP.forEach(function (p) {
       var i = p.indexOf('#');
       if (i > 0) {
-        var raw = data.ls[p.slice(0, i)];
-        if (raw === undefined || raw === null) return;
-        try { var o = JSON.parse(raw); p.slice(i + 1).split('.').forEach(function (k) { if (k) o = o[k]; }); n += len(o); seen = true; } catch (e) {}
+        var src = p.slice(0, i), o, r = src.split('/');
+        try {
+          if (r.length === 3) { // DB/저장칸/열쇠#속.길 — 자료를 한 기록에 통째로 담는 앱
+            var box = data.idb[r[0]] && data.idb[r[0]][r[1]], at = box ? box.keys.indexOf(r[2]) : -1;
+            if (at < 0) return;
+            o = box.vals[at];
+          } else {
+            var raw = data.ls[src];
+            if (raw === undefined || raw === null) return;
+            o = JSON.parse(raw);
+          }
+          p.slice(i + 1).split('.').forEach(function (k) { if (k) o = o[k]; }); n += len(o); seen = true;
+        } catch (e) {}
       } else {
         var q = p.split('/'), st = data.idb[q[0]] && data.idb[q[0]][q[1]];
         if (st) { n += st.keys.length; seen = true; }
@@ -245,7 +255,7 @@
   }
 
   var api = W.DuriupCopia = {
-    version: '1.0.0',
+    version: '1.0.1',
     on: !!(W.indexedDB && (LSK.length || IDB.length)),
     restored: false, // 되돌린 바로 다음 화면에서 true (로그인 동기화가 있는 앱은 이때 '이 폰 것이 새것'으로 표시)
     list: function () {

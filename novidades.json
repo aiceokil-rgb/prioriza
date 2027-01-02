@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.21",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Quem recebia um convite no navegador Samsung e instalava pelo Chrome perdia o convite",
+     "es": "Quien recibía una invitación en el navegador Samsung e instalaba con Chrome perdía la invitación",
+     "en": "If you got an invite in Samsung Internet and installed through Chrome, the invite was lost",
+     "ko": "삼성 인터넷에서 초대를 받고 크롬으로 설치하면 초대가 사라졌어요",
+     "zh": "在三星浏览器收到邀请后用 Chrome 安装，邀请会丢失"
+    },
+    "f": {
+     "pt": "Agora o convite vai junto e continua ali quando você abre pelo ícone",
+     "es": "Ahora la invitación te acompaña y sigue ahí al abrir desde el ícono",
+     "en": "The invite now comes along and is still there when you open from the icon",
+     "ko": "이제 초대가 따라가고, 아이콘으로 열어도 그대로 있어요",
+     "zh": "现在邀请会一起带过去，从图标打开时仍然在"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.20",
   "urgent": false,
   "items": [
