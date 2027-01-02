@@ -50,7 +50,7 @@ var T={
  ko:{how:'방법 보기',more:'앱 더 보기',moreTitle:'Duriup 앱 더 보기',site:'사이트에서 모두 보기 ›',open:'열기',close:'닫기',fb:'의견 보내기',fbTitle:'의견 보내기',fbSub:'쉬웠던 것, 어려웠던 것, 있었으면 하는 것 — 한 줄이면 충분해요.',fbPh:'여기에 적어 주세요…',fbSend:'보내기',fbOk:'고맙습니다! 의견을 받았어요.',fbFail:'지금은 보내지 못했어요. WhatsApp 이나 이메일로 보내 주세요.',fbFirst:'먼저 의견을 써 주세요.',fbEmpty:'몇 글자라도 적어 주세요.',fbWa:'WhatsApp',fbMail:'이메일',fbOr:'또는',insTitle:'아이폰에 설치하기',insSub:'홈 화면에서 앱처럼 바로 열 수 있어요:',ins1:'공유 버튼을 누르세요',ins1b:'(Safari 아래나 위의 네모에 화살표)',ins2:'"홈 화면에 추가"를 고르세요',ins2b:'(안 보이면 목록을 아래로 내리세요)',ins3:'"추가"를 누르세요',ins3b:'홈 화면에 아이콘이 생겨요.',later:'나중에',ok:'알겠어요',insSafari:'아이폰에서는 Safari 로 이 사이트를 열어야 설치할 수 있어요.'},
  zh:{how:'查看方法',more:'更多应用',moreTitle:'Duriup 的更多应用',site:'在网站上查看全部 ›',open:'打开',close:'关闭',fb:'发送意见',fbTitle:'您的意见',fbSub:'哪里好用、哪里难用、还缺什么?一句话就很有帮助。',fbPh:'在这里写…',fbSend:'发送',fbOk:'谢谢!我们收到了您的意见。',fbFail:'暂时无法发送。请通过 WhatsApp 或电子邮件发送。',fbFirst:'请先写下您的意见。',fbEmpty:'请至少写几个字。',fbWa:'WhatsApp',fbMail:'电子邮件',fbOr:'或',insTitle:'在 iPhone 上安装',insSub:'像应用一样从主屏幕直接打开:',ins1:'点"分享"',ins1b:'(Safari 底部或顶部带箭头的方框)',ins2:'选择"添加到主屏幕"',ins2b:'(看不到就把列表往下滑)',ins3:'点"添加"',ins3b:'图标会出现在主屏幕上。',later:'以后再说',ok:'知道了',insSafari:'在 iPhone 上请用 Safari 打开本网站来安装。'}
 };
-var C={app:'',appName:'',lang:function(){return 'pt';},track:function(){},houseUrl:'',houseFallback:null,formUrl:'',whatsapp:'5511955994522',email:'',stripMount:null,fbMount:null,iosGuide:true,rotateMs:6000,storePrefix:'dk_'};
+var C={app:'',appName:'',lang:function(){return (document.documentElement.lang||'pt').slice(0,2).toLowerCase();}, /* 1.7.8: init 없이 stats 만 부르는 쪽은 <html lang> */track:function(){},houseUrl:'',houseFallback:null,formUrl:'',whatsapp:'5511955994522',email:'',stripMount:null,fbMount:null,iosGuide:true,rotateMs:6000,storePrefix:'dk_'};
 var ADS=[],idx=0,timer=null;
 function L(){var l=(C.lang&&C.lang())||'pt';return T[l]?l:'pt';}
 function t(k){return T[L()][k]||T.pt[k]||k;}
@@ -1012,7 +1012,7 @@ function renderMais(){
  if(tsCan()){tsCss();g1.push(tsRow());}
  (MC.settings||[]).forEach(function(x,i){g1.push(lrow(x.icon||'⚙️',lab(x.label),x.sub?lab(x.sub):'','set'+i,{href:x.href}));});
  h+=lgrp(ti('gThis'),g1);
- if(MC.data){var d=[];if(MC.data.backup)d.push(lrow('💾',ti('bk'),'','bk'));if(MC.data.restore)d.push(lrow('📥',ti('bkIn'),'','bkIn'));if(MC.data.wipe)d.push(lrow('🗑️',ti('wipe'),'','wipe'));h+=lgrp(ti('gData'),d);}
+ if(MC.data||cpOn()){var d=[],md=MC.data||{};if(md.backup)d.push(lrow('💾',ti('bk'),'','bk'));if(md.restore)d.push(lrow('📥',ti('bkIn'),'','bkIn'));if(cpOn())d.push(lrow('🕘',cpT('row'),'','copia'));if(md.wipe)d.push(lrow('🗑️',ti('wipe'),'','wipe'));h+=lgrp(ti('gData'),d);}
  var g3=[];if(hwSteps().length)g3.push(lrow('🧭',ti('howto'),ti('hwSub'),'howto'));else if(MC.guide)g3.push(lrow('🧭',ti('guide'),'','guide'));
  if(MC.aboutUrl)g3.push(lrow('ℹ️',ti('about'),ti('aboutSub'),'about',{href:MC.aboutUrl,ext:true}));
  g3.push(lrow('💬',t('fb'),ti('fbSub'),'fb'));if(C.email)g3.push(lrow('✉️',ti('ct'),C.email,'ct'));
@@ -1034,7 +1034,7 @@ function renderMais(){
   if(a==='about')return;if(a.indexOf('set')===0){var x=MC.settings[+a.slice(3)];if(x&&x.onClick){e.preventDefault();x.onClick();}return;}
   e.preventDefault();maisAct(a);});});
 }
-/* 1.4.10 [기획부 1213] 색 바탕 위 글 대비: 바탕(그라데이션이면 가장 나쁜 칸)과 흰 글·짙은 글 대비를 재서 큰 쪽(.dk-ink-d = 짙은 글). 앱 색·테마가 무엇이든 4.5:1 쪽으로 */
+/* 1.4.10 [기획부 1213] 색 바탕 위 글 대비: 바탕(그라데이션이면 가장 나쁜 칸)과 흰 글·짙은 글 대비를 잼. 1.7.8 [KIL 1231 '다른 초록 단추처럼 흰색']: 흰 글 대비 3:1 이상이면 흰 글 그대로(업데이트 단추와 같은 색), 3 미만일 때만 짙은 글(.dk-ink-d) */
 var INK_SEL='.dk-l-inst .dk-l-box,.dk-p:not([data-dk-tsy]),.dk-m-p,.dk-hw-ft .dk-p';
 function _rgb(x){var m=String(x).match(/rgba?\(([^)]+)\)/);if(!m)return null;var a=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return {r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1};}
 function _lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b);}
@@ -1045,8 +1045,8 @@ function inkFix(){try{var W={r:255,g:255,b:255},D={r:13,g:23,b:18};
   if(!cs.length){var c=_rgb(st.backgroundColor);if(c&&c.a>.5)cs.push(c);}
   if(!cs.length)return;
   var w=Math.min.apply(null,cs.map(function(c){return _cr(W,c);})),d=Math.min.apply(null,cs.map(function(c){return _cr(D,c);}));
-  var dk=d>w;e.classList.toggle('dk-ink-d',dk);
-  if(Math.max(w,d)<4.5){var ink=dk?D:W,best=cs[0];cs.forEach(function(c){if(_cr(ink,c)>_cr(ink,best))best=c;}); // 어느 쪽도 4.5 못 넘으면: 대비 좋은 끝 색 하나로, 그래도 모자라면 그 색을 조금씩 짙게(흰 글)·옅게(짙은 글)
+  var dk=w<3&&d>w;e.classList.toggle('dk-ink-d',dk);
+  if((dk?d:w)<4.5&&!(!dk&&w>=3)){var ink=dk?D:W,best=cs[0];cs.forEach(function(c){if(_cr(ink,c)>_cr(ink,best))best=c;}); // 어느 쪽도 4.5 못 넘으면: 대비 좋은 끝 색 하나로, 그래도 모자라면 그 색을 조금씩 짙게(흰 글)·옅게(짙은 글)
    var c={r:best.r,g:best.g,b:best.b};for(var i=0;i<20&&_cr(ink,c)<4.6;i++){c=dk?{r:c.r+(255-c.r)*.08,g:c.g+(255-c.g)*.08,b:c.b+(255-c.b)*.08}:{r:c.r*.94,g:c.g*.94,b:c.b*.94};}
    e.style.background='rgb('+Math.round(c.r)+','+Math.round(c.g)+','+Math.round(c.b)+')';e.dataset.dkInkBg='1';}});}catch(x){}}
 var _inkT=0;function inkSoon(){if(_inkT)return;_inkT=setTimeout(function(){_inkT=0;inkFix();},60);}
@@ -1178,6 +1178,7 @@ function maisAct(a){
  if(a==='theme'&&MC.theme&&MC.theme.set)return toggleTheme();
  if(a==='theme'&&MC.theme&&MC.theme.onClick)return MC.theme.onClick();
  if(a==='howto')return openHowto(0);
+ if(a==='copia')return openCopies();
  if(a==='bk')return MC.data.backup();if(a==='bkIn')return MC.data.restore();if(a==='wipe')return MC.data.wipe();
  if(a==='guide')return MC.guide();
  if(a==='fb')return openFeedback('mais');
@@ -1411,13 +1412,45 @@ function waOpen(url){var p=waOn()&&waParts(url);if(!p)return false;
  if(window.navigation&&window.navigation.addEventListener)window.navigation.addEventListener('navigate',function(e){
   if(!e.cancelable||!waOn())return;var u=e.destination&&e.destination.url;if(!waParts(u))return;e.preventDefault();setTimeout(function(){waOpen(u);},0);});
 })();
+/* ---- 1.8.0 이전 자료로 되돌리기 (dk-copia.js 를 넣은 앱만) [KIL 0102] ---- */
+var CP={pt:{row:'Voltar para dados anteriores',h:'Voltar para quando?',none:'Ainda não há cópia guardada. A primeira é feita amanhã ou na próxima versão.',ver:'antes da atualização',undo:'antes de voltar',n:'{n} itens',note:'As cópias ficam só neste aparelho. Se você perder o celular ou apagar os dados do navegador, elas somem também.',q:'Voltar para esta data?',q2:'O que está agora também fica guardado, para você poder desfazer.',yes:'Voltar',no:'Cancelar',done:'Pronto, seus dados voltaram.',fail:'Não deu certo. Nada foi mudado.'},
+ es:{row:'Volver a datos anteriores',h:'¿A cuándo quieres volver?',none:'Todavía no hay copia guardada. La primera se hace mañana o en la próxima versión.',ver:'antes de actualizar',undo:'antes de volver',n:'{n} elementos',note:'Las copias quedan solo en este teléfono. Si lo pierdes o borras los datos del navegador, también desaparecen.',q:'¿Volver a esta fecha?',q2:'Lo que hay ahora también se guarda, para que puedas deshacerlo.',yes:'Volver',no:'Cancelar',done:'Listo, tus datos volvieron.',fail:'No se pudo. No se cambió nada.'},
+ en:{row:'Go back to earlier data',h:'Go back to when?',none:'No copy yet. The first one is made tomorrow or with the next version.',ver:'before the update',undo:'before going back',n:'{n} items',note:'Copies stay only on this phone. If you lose it or clear the browser’s data, they are gone too.',q:'Go back to this date?',q2:'What you have now is saved too, so you can undo this.',yes:'Go back',no:'Cancel',done:'Done, your data is back.',fail:'That didn’t work. Nothing was changed.'},
+ ko:{row:'이전 자료로 되돌리기',h:'언제로 되돌릴까요?',none:'아직 남긴 사본이 없어요. 내일이나 다음 새 판 때 처음 남겨요.',ver:'새 판 바뀌기 전',undo:'되돌리기 전',n:'{n}개',note:'사본은 이 폰 안에만 있어요. 폰을 잃거나 브라우저 자료를 지우면 같이 없어져요.',q:'이 날로 되돌릴까요?',q2:'지금 상태도 사본으로 남아서 다시 돌아올 수 있어요.',yes:'되돌리기',no:'취소',done:'이전 자료로 되돌렸어요.',fail:'되돌리지 못했어요. 바뀐 것은 없어요.'},
+ zh:{row:'恢复到以前的数据',h:'恢复到什么时候？',none:'还没有副本。明天或下次更新时会第一次保存。',ver:'更新之前',undo:'恢复之前',n:'{n} 项',note:'副本只保存在这部手机里。手机丢失或清除浏览器数据后，副本也会一起消失。',q:'恢复到这一天吗？',q2:'现在的数据也会保存一份，可以再改回来。',yes:'恢复',no:'取消',done:'数据已恢复。',fail:'没有恢复成功，内容没有改动。'}};
+function cpT(k){return (CP[L()]||CP.pt)[k];}
+function cpOn(){return !!(window.DuriupCopia&&window.DuriupCopia.on);}
+function cpCount(n){if(n===null||n===undefined)return '';var f=C.copia&&C.copia.label;return f?String(f(n,L())):cpT('n').replace('{n}',n);}
+function cpDate(at){var d=new Date(at);try{return d.toLocaleString(L(),{month:'short',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return d.toLocaleString();}}
+function openCopies(){
+ tr('copia_open',{});
+ window.DuriupCopia.list().then(function(l){
+  var head='<h3 style="margin-bottom:10px">'+esc(cpT('h'))+'</h3>',note='<p class="dk-m-sub" style="margin:10px 0 0">'+esc(cpT('note'))+'</p>';
+  var rows=l.map(function(x,i){var why=x.why==='ver'?cpT('ver'):x.why==='undo'?cpT('undo'):'';
+   return '<button type="button" class="dk-btn" data-dk-cp="'+i+'" style="width:100%;text-align:left;margin-top:8px;line-height:1.35"><b style="display:block">'+esc(cpDate(x.at))+'</b><span style="font-weight:400">'+esc([cpCount(x.n),why].filter(Boolean).join(' · '))+'</span></button>';}).join('');
+  var list=head+(rows?'<div style="max-height:52vh;overflow-y:auto">'+rows+'</div>':'<p>'+esc(cpT('none'))+'</p>')+note+'<div class="dk-row" style="margin-top:12px"><button type="button" class="dk-btn" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>';
+  sheet('<div data-dk-cpbox>'+list+'</div>',function(b,close){
+   var box=b.querySelector('[data-dk-cpbox]');
+   function bind(){box.querySelectorAll('[data-dk-cp]').forEach(function(btn){btn.onclick=function(){ask(l[+btn.getAttribute('data-dk-cp')]);};});
+    box.querySelectorAll('[data-dk-close]').forEach(function(x){x.onclick=close;});}
+   function ask(x){box.innerHTML='<h3 style="margin-bottom:6px">'+esc(cpT('q'))+'</h3><p><b>'+esc(cpDate(x.at))+'</b> '+esc(cpCount(x.n))+'</p><p class="dk-m-sub">'+esc(cpT('q2'))+'</p><div class="dk-row" style="margin-top:12px;gap:8px"><button type="button" class="dk-btn" data-dk-cpno style="flex:1">'+esc(cpT('no'))+'</button><button type="button" class="dk-p" data-dk-cpyes style="flex:1">'+esc(cpT('yes'))+'</button></div>';
+    box.querySelector('[data-dk-cpno]').onclick=function(){box.innerHTML=list;bind();};
+    var yes=box.querySelector('[data-dk-cpyes]');
+    yes.onclick=function(){yes.disabled=true;tr('copia_restore',{why:x.why});
+     window.DuriupCopia.restore(x.id).then(null,function(){box.innerHTML='<p>'+esc(cpT('fail'))+'</p>';});};}
+   bind();});
+ });
+}
+function cpDone(){if(!cpOn()||!window.DuriupCopia.restored)return;setTimeout(function(){
+ sheet('<h3 style="margin-bottom:12px">'+esc(cpT('done'))+'</h3><div class="dk-row"><button type="button" class="dk-p" data-dk-close style="width:100%">'+esc(t('close'))+'</button></div>');},900);}
 window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,'app');return tsGet();},
- version:'1.7.7',
+ version:'1.8.0',
  openWa:function(u){if(!waOpen(u))location.href=u;},
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   markFresh(); // 1.7.5: kit 가 무엇이든 적기 전에
+   cpDone();
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
   if(typeof C.fbMount==='string')C.fbMount=document.querySelector(C.fbMount);
   if(C.tabs)dockInit();

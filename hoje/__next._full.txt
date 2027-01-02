@@ -1,25 +1,334 @@
 1:"$Sreact.fragment"
-c:"/_next/static/chunks/1nwnakk4h2-74.js"
-d:I[68027,["$c"],"default",1]
+13:"/_next/static/chunks/1nwnakk4h2-74.js"
+14:I[68027,["$13"],"default",1]
 :HL["/_next/static/chunks/1jm83zy9g_kyq.css","style"]
-2:T8bd,(function(){function lg(){try{var l=localStorage.getItem("prioriza:lang");if(["pt","es","en","ko","zh"].indexOf(l)>=0)return l}catch(e){}var n=(navigator.language||"pt").slice(0,2).toLowerCase();return ["pt","es","en","ko","zh"].indexOf(n)>=0?n:"pt"}var p=location.pathname;var tab=p.indexOf("/hoje")===0?"today":p.indexOf("/mais")===0?"more":"board";window.__pzTab=tab;var im=document.createElement("div");im.id="dkInstall";window.__pzInstallEl=im;document.addEventListener("DOMContentLoaded",function(){try{var hs=history.state;if(hs&&hs.dkTab&&hs.dkTab!==tab)history.replaceState(Object.assign({},hs,{dkTab:tab}),"")}catch(e){}try{DuriupKit.init({app:"prioriza",temDados:function(){try{var g=JSON.parse(localStorage.getItem("prioriza:guest:v1")||"null"),h=JSON.parse(localStorage.getItem("prioriza:shared:v1")||"null");return !!((g&&g.ws&&g.ws.tasks&&g.ws.tasks.length)||localStorage.getItem("prioriza:memo")||(h&&h.boards&&Object.keys(h.boards).length))}catch(e){return false}},appName:"Prioriza",lang:lg,setLang:function(c){try{localStorage.setItem("prioriza:lang",c)}catch(e){}if(window.__pzSetLang)window.__pzSetLang(c);setTimeout(function(){try{DuriupKit.relang()}catch(e){}},0)},houseUrl:"https://sortemax.duriup.com.br/house-ads.json",email:"contato@duriup.com.br",storePrefix:"pz_dk_",houseFallback:[{id:"duriup-apps",kind:"site",live:true,name:"Apps Duriup",line:{pt:"Todos os apps grátis da Duriup"},url:"https://duriup.com.br/apps/?utm_source=house",icon:"https://sortemax.duriup.com.br/icons/duriup-yt.png"}],tabs:"nav[aria-label=Prioriza]",dockHide:function(){return !!document.querySelector("[data-pz-join]")},updates:{notes:"/novidades.json",busy:function(){return !document.querySelector("[data-pz-tab]")||!!document.querySelector("[data-pz-join],[aria-modal=true]:not(.dk-ov):not(.dk-ovn)")},state:function(){return window.__pzUpState?window.__pzUpState():Promise.resolve(null)},apply:function(){return window.__pzApplyUpdate?window.__pzApplyUpdate():Promise.resolve({ok:false})}},stats:true,installMount:im,icon:"/icons/icon-192.png",appStart:"src=pwa",nav:{home:"board",hist:true,lateGuard:true,tab:tab,showTab:function(id){if(window.__pzShowTab)window.__pzShowTab(id)}}});window.__pzKitReady=true}catch(e){}})})()8:X
-9:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$La","p":false,"v":null}}]]
-6:[["children",{"s":"hoje","h":512,"d":{"r":"$L7","p":false,"v":"$8"},"c":"$Q9"}]]
-0:{"P":null,"c":["","hoje",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jm83zy9g_kyq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1nwnakk4h2-74.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#ffffff"}],["$","script",null,{"src":"/kit/dk-antes.js?v=1760","data-chaves":"e,b","data-tem":"prioriza:onboarded prioriza:guest:v1 prioriza:shared:v1"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var t=\"\";try{t=localStorage.getItem(\"prioriza:theme\")}catch(e){}if(t!==\"light\"&&t!==\"dark\")t=window.matchMedia&&matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.content=t===\"dark\"?\"#15171c\":\"#ffffff\"})()"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var u=new URL(location.href),p=u.searchParams,o={},n=0;[\"e\",\"b\",\"t\"].forEach(function(k){var v=p.get(k);if(v){o[k]=v;n++;p.delete(k)}});if(o.e||o.b){sessionStorage.setItem(\"pz-link\",JSON.stringify(o));history.replaceState(history.state,\"\",u.pathname+u.search+u.hash)}}catch(e){}})()"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var bad=false;function go(){if(!bad||!navigator.onLine)return;try{var t=+sessionStorage.getItem(\"pz-heal\")||0;if(Date.now()-t<15000)return;sessionStorage.setItem(\"pz-heal\",Date.now())}catch(e){return}location.reload()}window.addEventListener(\"error\",function(e){var x=e.target;if(x&&x.tagName===\"SCRIPT\"&&x.src.indexOf(\"/_next/\")>0){bad=true;setTimeout(go,1500)}},true);window.addEventListener(\"online\",function(){setTimeout(go,1000)});document.addEventListener(\"visibilitychange\",function(){if(document.visibilityState===\"visible\")go()})})()"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){if(navigator.standalone!==true)return;function f(){document.documentElement.toggleAttribute(\"data-pz-top\",innerHeight>innerWidth&&innerHeight>=screen.height)}f();window.addEventListener(\"resize\",f);window.addEventListener(\"load\",f);document.addEventListener(\"visibilitychange\",f);setInterval(f,1000)})()"}}],["$","script",null,{"defer":true,"src":"/kit/duriup-kit.js?v=1770"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4"]}],"$L5"]}]]}],"p":false,"v":null},"c":"$Q6"},"h":{"r":"$Lb","p":false,"v":null}},"m":"$undefined","G":["$d",["$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"VAPdSozMZykdJLUY6xQWA"}
-10:I[39756,["$c"],"default"]
-11:I[37457,["$c"],"default"]
-12:"/_next/static/chunks/2c-mpfr1nyji8.js"
-13:"/_next/static/chunks/2kc6gum-ez-l4.js"
-14:"/_next/static/chunks/2e4ah2vwccji7.js"
-15:I[63141,["$c","$12","$13","$14"],"AppShell"]
-16:I[97367,["$c"],"OutletBoundary"]
-17:"$Sreact.suspense"
-19:"ViewportBoundary"
-1a:I[97367,["$c"],"$19"]
-1c:"MetadataBoundary"
-1d:I[97367,["$c"],"$1c"]
+2:T3bda,/* dk-copia 1.0.0 — 폰 안 자료 사본 [KIL 0102 "사본 ok"]
+ * 반드시 앱 코드보다 먼저 돈다(<head> 맨 앞, defer·async 없이. 묶음 도구를 쓰면 이 글을 그대로 script 태그 안에 넣는다).
+ * (script 태그) src="kit/dk-copia.js?v=100"
+ *   data-app="prioriza"                         앱 이름(사본 저장 자리 dk-copia:{app})
+ *   data-v="0.2.20"                             앱 판 번호. 바뀌면 앱이 자료를 읽기 전에 사본을 남김
+ *   data-ls="prioriza:guest:v1,prioriza:memo"   localStorage 에서 남길 이름(내 것만. 함께 쓰는 서버 자료는 넣지 않음)
+ *   data-idb="orcapix:docs|clients|kv"          IndexedDB 에서 남길 DB:저장칸. 여러 DB 는 ; 로. 사진처럼 한 번 쓰고 안 고치는 칸은 끝에 :add
+ *   data-n="prioriza:guest:v1#ws.tasks"         셈("23개")과 '갑자기 줄었다' 판단에 쓸 자리. LS이름#속.길 또는 DB/저장칸, 여러 개는 ,
+ * (태그 끝. 이 설명에 닫는 태그 글자를 적지 않는다 — 통째로 넣을 때 거기서 끊긴다)
+ * 사본은 폰 밖으로 보내지 않는다. 저장이 안 되면 조용히 그만두고 앱은 그대로 돈다.
+ */
+(function () {
+  'use strict';
+  var W = window, D = document, me = D.currentScript;
+  if (W.DuriupCopia || !me) return;
+  function at(n) { return (me.getAttribute('data-' + n) || '').trim(); }
+  var APP = at('app'), VER = at('v');
+  if (!APP) return;
+  var LSK = at('ls').split(',').map(trim).filter(Boolean);
+  var IDB = at('idb').split(';').map(trim).filter(Boolean).map(function (s) {
+    var p = s.split(':');
+    return { db: p[0], stores: (p[1] || '').split('|').filter(Boolean), add: p[2] === 'add' };
+  });
+  var NP = at('n').split(',').map(trim).filter(Boolean);
+  var NAME = 'dk-copia:' + APP, STAMP = NAME, GO = NAME + ':go', DONE = NAME + ':done', SIG = NAME + ':r';
+  var KEEP = { day: 7, ver: 3, undo: 2 }, MAXB = 30 * 1048576, POOLB = 30 * 1048576;
+  function trim(s) { return s.trim(); }
+  function day() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function stamp() { try { return JSON.parse(lsGet(STAMP)) || {}; } catch (e) { return {}; } }
+  function mark() { lsSet(STAMP, JSON.stringify({ v: VER, day: day() })); }
+
+  /* ---------- IndexedDB 도구 ---------- */
+  function done(t) { return new Promise(function (res, rej) { t.oncomplete = function () { res(); }; t.onerror = t.onabort = function () { rej(t.error || new Error('abort')); }; }); }
+  function mine() { // 사본 DB
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open(NAME, 1);
+      r.onupgradeneeded = function () {
+        r.result.createObjectStore('s', { keyPath: 'id', autoIncrement: true });
+        r.result.createObjectStore('p');
+      };
+      r.onsuccess = function () { var d = r.result; d.onversionchange = function () { d.close(); }; res(d); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  // 앱 DB: 없으면 만들지 않는다(빈 DB 를 만들면 앱의 처음 만들기가 깨짐). 열기 요청을 앱보다 먼저 줄 세워, 읽기 거래가 앱의 첫 쓰기보다 앞선다.
+  function theirs(name, fn) {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open(name), none = false;
+      r.onupgradeneeded = function (e) { if (e.oldVersion === 0) { none = true; r.transaction.abort(); } };
+      r.onerror = function (e) { if (none) { e.preventDefault(); res(null); } else rej(r.error); };
+      r.onsuccess = function () {
+        var d = r.result, p;
+        d.onversionchange = function () { d.close(); };
+        try { p = fn(d); } catch (e) { d.close(); rej(e); return; }
+        p.then(function (x) { d.close(); res(x); }, function (e) { d.close(); rej(e); });
+      };
+    });
+  }
+  function readDb(c) {
+    return theirs(c.db, function (d) {
+      var names = c.stores.filter(function (s) { return d.objectStoreNames.contains(s); });
+      if (!names.length) return Promise.resolve({});
+      var t = d.transaction(names, 'readonly'), out = {};
+      names.forEach(function (n) {
+        var s = t.objectStore(n), rows = out[n] = { add: c.add, keys: [], vals: [] };
+        var k = s.getAllKeys(); k.onsuccess = function () { rows.keys = k.result; };
+        var v = s.getAll(); v.onsuccess = function () { rows.vals = v.result; };
+      });
+      return done(t).then(function () { return out; });
+    });
+  }
+
+  /* ---------- 지금 상태 읽기 ---------- */
+  function readNow() {
+    var ls = {};
+    LSK.forEach(function (k) { ls[k] = lsGet(k); }); // 여기까지는 바로(동기) — 앱보다 먼저
+    var jobs = IDB.map(function (c) { return readDb(c).then(function (x) { return { db: c.db, st: x }; }); });
+    return Promise.all(jobs).then(function (a) {
+      var idb = {};
+      a.forEach(function (x) { if (x.st) idb[x.db] = x.st; });
+      return { ls: ls, idb: idb };
+    });
+  }
+  function empty(data) {
+    for (var k in data.ls) if (data.ls[k] !== null) return false;
+    for (var d in data.idb) for (var s in data.idb[d]) if (data.idb[d][s].keys.length) return false;
+    return true;
+  }
+  function text(data) { // 같은지·크기 재기
+    var blob = 0;
+    var t = JSON.stringify(data, function (k, v) {
+      if (typeof Blob !== 'undefined' && v instanceof Blob) { blob += v.size; return 'blob:' + v.size + ':' + v.type; }
+      if (v instanceof ArrayBuffer) { blob += v.byteLength; return 'buf:' + v.byteLength; }
+      return v;
+    });
+    var h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return { hash: h + ':' + t.length + ':' + blob, bytes: t.length + blob };
+  }
+  function count(data) {
+    function len(x) { return Array.isArray(x) ? x.length : x && typeof x === 'object' ? Object.keys(x).length : x ? 1 : 0; }
+    var n = 0, seen = false;
+    NP.forEach(function (p) {
+      var i = p.indexOf('#');
+      if (i > 0) {
+        var raw = data.ls[p.slice(0, i)];
+        if (raw === undefined || raw === null) return;
+        try { var o = JSON.parse(raw); p.slice(i + 1).split('.').forEach(function (k) { if (k) o = o[k]; }); n += len(o); seen = true; } catch (e) {}
+      } else {
+        var q = p.split('/'), st = data.idb[q[0]] && data.idb[q[0]][q[1]];
+        if (st) { n += st.keys.length; seen = true; }
+      }
+    });
+    return seen ? n : null;
+  }
+
+  /* ---------- 사본 남기기 ---------- */
+  function all(db) {
+    var t = db.transaction('s', 'readonly'), r = t.objectStore('s').getAll();
+    return done(t).then(function () { return r.result; });
+  }
+  function pool(db, data) { // add 칸(사진)은 한 장을 한 번만 따로 담고, 사본에는 넣지 않음
+    var rows = [];
+    for (var d in data.idb) for (var s in data.idb[d]) {
+      var st = data.idb[d][s];
+      if (!st.add) continue;
+      for (var i = 0; i < st.keys.length; i++) rows.push({ k: d + '/' + s + '/' + JSON.stringify(st.keys[i]), key: st.keys[i], db: d, s: s, v: st.vals[i] });
+      data.idb[d][s] = { add: true, keys: [], vals: [] };
+    }
+    if (!rows.length) return Promise.resolve();
+    var t = db.transaction('p', 'readwrite'), p = t.objectStore('p'), k = p.getAllKeys();
+    k.onsuccess = function () {
+      var have = {};
+      k.result.forEach(function (x) { have[x] = 1; });
+      var c = p.getAll();
+      c.onsuccess = function () {
+        var size = 0;
+        c.result.forEach(function (x) { size += x.b || 0; });
+        rows.forEach(function (r) {
+          if (have[r.k]) return;
+          var b = text(r.v).bytes;
+          if (size + b > POOLB) return;
+          size += b;
+          p.put({ db: r.db, s: r.s, key: r.key, v: r.v, b: b }, r.k);
+        });
+      };
+    };
+    return done(t);
+  }
+  function drop(list) { // 버릴 id 들
+    var out = [], by = { day: [], ver: [], undo: [] }, kept = 0, total = 0;
+    list.slice().sort(function (a, b) { return b.id - a.id; }).forEach(function (x, i) {
+      var g = by[x.why] || by.day;
+      g.push(x);
+      var protect = x.big && ++kept <= 2; // 자료가 갑자기 줄기 전 사본
+      total += x.bytes;
+      if (i === 0 || protect) return;
+      if (g.length > KEEP[x.why] || (total > MAXB && i > 1)) { out.push(x.id); total -= x.bytes; }
+    });
+    return out;
+  }
+  function put(db, rec) {
+    var t = db.transaction('s', 'readwrite'), s = t.objectStore('s');
+    s.put(rec);
+    return done(t);
+  }
+  function del(db, ids) {
+    if (!ids.length) return Promise.resolve();
+    var t = db.transaction('s', 'readwrite'), s = t.objectStore('s');
+    ids.forEach(function (i) { s['delete'](i); });
+    return done(t);
+  }
+  var gone = false; // [모두 지우기] 뒤에는 이 화면에서 더 남기지 않음
+  function save(why, from, got) {
+    return got.then(function (data) {
+      if (gone) return null;
+      if (empty(data)) return null;
+      return mine().then(function (db) {
+        return pool(db, data).then(function () { return all(db); }).then(function (list) {
+          var last = list[list.length - 1], t = text(data), n = count(data);
+          if (last && last.hash === t.hash) {
+            if (why === 'ver' && last.why === 'day') { last.why = 'ver'; last.from = from; last.ver = VER; return put(db, last).then(function () { return last.id; }); }
+            return null;
+          }
+          var big = [];
+          if (last && last.n !== null && n !== null && last.n - n >= 3 && n < last.n * 0.7) { last.big = true; big.push(put(db, last)); }
+          var rec = { at: Date.now(), why: why, from: from || '', ver: VER, n: n, bytes: t.bytes, hash: t.hash, data: data };
+          function write(tries) {
+            return put(db, rec)['catch'](function (e) { // 자리 모자람: 오래된 것부터 버리고 다시, 그래도 안 되면 포기
+              var old = list.filter(function (x) { return !x.big; })[0];
+              if (!old || tries > 5 || !e || e.name !== 'QuotaExceededError') throw e; // 다른 까닭이면 옛 사본을 건드리지 않음
+              list.splice(list.indexOf(old), 1);
+              delete rec.id;
+              return del(db, [old.id]).then(function () { return write(tries + 1); });
+            });
+          }
+          return Promise.all(big).then(function () { return write(0); }).then(function () { return all(db); }).then(function (l) { return del(db, drop(l)); }).then(function () { return true; });
+        }).then(function (x) { db.close(); return x; }, function (e) { db.close(); throw e; });
+      });
+    });
+  }
+  function auto() {
+    if (gone) return Promise.resolve();
+    var s = stamp(), why = s.v !== VER ? 'ver' : s.day !== day() ? 'day' : '';
+    if (!why || !W.indexedDB) return Promise.resolve();
+    return save(why, s.v || '', readNow()).then(mark, function () {});
+  }
+
+  /* ---------- 되돌리기 ---------- */
+  function writeDb(name, stores, extra) {
+    return theirs(name, function (d) {
+      var names = Object.keys(stores).filter(function (s) { return d.objectStoreNames.contains(s); });
+      if (!names.length) return Promise.resolve();
+      var t = d.transaction(names, 'readwrite');
+      names.forEach(function (n) {
+        var s = t.objectStore(n), rows = stores[n];
+        function one(v, k, add) {
+          var r = s.keyPath === null ? s[add ? 'add' : 'put'](v, k) : s[add ? 'add' : 'put'](v);
+          if (add) r.onerror = function (e) { e.preventDefault(); e.stopPropagation(); }; // 이미 있으면 그대로
+        }
+        if (rows.add) extra.forEach(function (x) { if (x.db === name && x.s === n) one(x.v, x.key, true); });
+        else { s.clear(); for (var i = 0; i < rows.keys.length; i++) one(rows.vals[i], rows.keys[i]); }
+      });
+      return done(t);
+    });
+  }
+  function apply(id) {
+    return mine().then(function (db) {
+      var t = db.transaction(['s', 'p'], 'readonly'), a = t.objectStore('s').get(id), b = t.objectStore('p').getAll();
+      return done(t).then(function () {
+        db.close();
+        var rec = a.result;
+        if (!rec) throw new Error('no copy');
+        var jobs = Object.keys(rec.data.idb).map(function (n) { return writeDb(n, rec.data.idb[n], b.result); });
+        return Promise.all(jobs).then(function () {
+          Object.keys(rec.data.ls).forEach(function (k) {
+            if (LSK.indexOf(k) < 0) return;
+            if (rec.data.ls[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, rec.data.ls[k]);
+          });
+        });
+      });
+    });
+  }
+
+  var api = W.DuriupCopia = {
+    version: '1.0.0',
+    on: !!(W.indexedDB && (LSK.length || IDB.length)),
+    restored: false, // 되돌린 바로 다음 화면에서 true (로그인 동기화가 있는 앱은 이때 '이 폰 것이 새것'으로 표시)
+    list: function () {
+      return mine().then(function (db) {
+        return all(db).then(function (l) {
+          db.close();
+          return l.reverse().map(function (x) { return { id: x.id, at: x.at, why: x.why, ver: x.ver, from: x.from, n: x.n, bytes: x.bytes, big: !!x.big }; });
+        });
+      });
+    },
+    restore: function (id) { // 지금 상태를 먼저 남기고, 앱 코드가 돌기 전에 바꿔 넣도록 다시 연다
+      return save('undo', '', readNow()).then(function () {
+        sessionStorage.setItem(GO, String(id));
+        location.reload();
+      });
+    },
+    wipe: function () { // 앱의 [모두 지우기]에서 확인을 받은 뒤 부른다
+      gone = true;
+      try { localStorage.removeItem(STAMP); } catch (e) {}
+      return new Promise(function (res) {
+        if (!W.indexedDB) return res();
+        mine().then(function (db) {
+          var t = db.transaction(['s', 'p'], 'readwrite');
+          t.objectStore('s').clear(); t.objectStore('p').clear();
+          done(t).then(function () { db.close(); res(); }, function () { db.close(); res(); });
+        }, function () { res(); });
+      });
+    }
+  };
+
+  var go = null;
+  try { go = sessionStorage.getItem(GO); if (go) sessionStorage.removeItem(GO); if (sessionStorage.getItem(DONE)) { sessionStorage.removeItem(DONE); api.restored = true; } } catch (e) {}
+
+  if (go && api.on) {
+    // 앱 코드가 돌지 않게 여기서 멈추고, 바꿔 넣은 뒤 다시 연다
+    try { W.stop(); } catch (e) {}
+    var root = D.documentElement;
+    var wait = D.createElement('div');
+    wait.setAttribute('style', 'position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:2147483647;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font:600 20px system-ui,sans-serif');
+    wait.textContent = '⏳';
+    root.appendChild(wait);
+    apply(+go).then(function () {
+      mark();
+      sessionStorage.setItem(DONE, '1');
+      lsSet(SIG, String(Date.now()));
+    }, function () {}).then(function () { location.reload(); });
+    api.ready = new Promise(function () {});
+    return;
+  }
+
+  api.ready = auto();
+  D.addEventListener('visibilitychange', function () { if (D.visibilityState === 'visible') auto(); }); // 며칠 안 닫은 앱
+  W.addEventListener('storage', function (e) { if (e.key === SIG && e.newValue) location.reload(); }); // 다른 창에서 되돌렸으면 옛 화면이 덮어쓰지 않게
+})();
+f:X
+10:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L11","p":false,"v":null}}]]
+d:[["children",{"s":"hoje","h":512,"d":{"r":"$Le","p":false,"v":"$f"},"c":"$Q10"}]]
+0:{"P":null,"c":["","hoje",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jm83zy9g_kyq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1nwnakk4h2-74.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"theme-color","content":"#ffffff"}],["$","script",null,{"data-app":"prioriza","data-v":"0.2.20","data-ls":"prioriza:guest:v1,prioriza:memo","data-idb":"prioriza-img:img:add","data-n":"prioriza:guest:v1#ws.tasks","dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb"]}],"$Lc"]}]]}],"p":false,"v":null},"c":"$Qd"},"h":{"r":"$L12","p":false,"v":null}},"m":"$undefined","G":["$14",["$L15"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"bvtds7mhSEg7PZaRCpbI8"}
+18:I[39756,["$13"],"default"]
+19:I[37457,["$13"],"default"]
+1a:"/_next/static/chunks/2c-mpfr1nyji8.js"
+1b:"/_next/static/chunks/0z2ltuaw5uefv.js"
+1c:"/_next/static/chunks/0cwumk125_unf.js"
+1d:I[63141,["$13","$1a","$1b","$1c"],"AppShell"]
+1e:I[97367,["$13"],"OutletBoundary"]
+1f:"$Sreact.suspense"
+21:"ViewportBoundary"
+22:I[97367,["$13"],"$21"]
+24:"MetadataBoundary"
+25:I[97367,["$13"],"$24"]
 :HL["https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css","style"]
-f:Tc7c,(function(){var sw=navigator.serviceWorker;if(!sw)return;var no={ok:false};
+3:["$","script",null,{"src":"/kit/dk-antes.js?v=1760","data-chaves":"e,b","data-tem":"prioriza:onboarded prioriza:guest:v1 prioriza:shared:v1"}]
+4:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var t=\"\";try{t=localStorage.getItem(\"prioriza:theme\")}catch(e){}if(t!==\"light\"&&t!==\"dark\")t=window.matchMedia&&matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.content=t===\"dark\"?\"#15171c\":\"#ffffff\"})()"}}]
+5:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var u=new URL(location.href),p=u.searchParams,o={},n=0;[\"e\",\"b\",\"t\"].forEach(function(k){var v=p.get(k);if(v){o[k]=v;n++;p.delete(k)}});if(o.e||o.b){sessionStorage.setItem(\"pz-link\",JSON.stringify(o));history.replaceState(history.state,\"\",u.pathname+u.search+u.hash)}}catch(e){}})()"}}]
+6:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var bad=false;function go(){if(!bad||!navigator.onLine)return;try{var t=+sessionStorage.getItem(\"pz-heal\")||0;if(Date.now()-t<15000)return;sessionStorage.setItem(\"pz-heal\",Date.now())}catch(e){return}location.reload()}window.addEventListener(\"error\",function(e){var x=e.target;if(x&&x.tagName===\"SCRIPT\"&&x.src.indexOf(\"/_next/\")>0){bad=true;setTimeout(go,1500)}},true);window.addEventListener(\"online\",function(){setTimeout(go,1000)});document.addEventListener(\"visibilitychange\",function(){if(document.visibilityState===\"visible\")go()})})()"}}]
+7:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){if(navigator.standalone!==true)return;function f(){document.documentElement.toggleAttribute(\"data-pz-top\",innerHeight>innerWidth&&innerHeight>=screen.height)}f();window.addEventListener(\"resize\",f);window.addEventListener(\"load\",f);document.addEventListener(\"visibilitychange\",f);setInterval(f,1000)})()"}}]
+8:["$","script",null,{"defer":true,"src":"/kit/duriup-kit.js?v=1800"}]
+16:T97e,(function(){function lg(){try{var l=localStorage.getItem("prioriza:lang");if(["pt","es","en","ko","zh"].indexOf(l)>=0)return l}catch(e){}var n=(navigator.language||"pt").slice(0,2).toLowerCase();return ["pt","es","en","ko","zh"].indexOf(n)>=0?n:"pt"}var p=location.pathname;var tab=p.indexOf("/hoje")===0?"today":p.indexOf("/mais")===0?"more":"board";window.__pzTab=tab;var im=document.createElement("div");im.id="dkInstall";window.__pzInstallEl=im;document.addEventListener("DOMContentLoaded",function(){try{var hs=history.state;if(hs&&hs.dkTab&&hs.dkTab!==tab)history.replaceState(Object.assign({},hs,{dkTab:tab}),"")}catch(e){}try{DuriupKit.init({app:"prioriza",temDados:function(){try{var g=JSON.parse(localStorage.getItem("prioriza:guest:v1")||"null"),h=JSON.parse(localStorage.getItem("prioriza:shared:v1")||"null");return !!((g&&g.ws&&g.ws.tasks&&g.ws.tasks.length)||localStorage.getItem("prioriza:memo")||(h&&h.boards&&Object.keys(h.boards).length))}catch(e){return false}},appName:"Prioriza",copia:{label:function(n,l){return l==="ko"?"할 일 "+n+"개":l==="zh"?n+" 项任务":l==="en"?n+(n===1?" task":" tasks"):l==="es"?n+(n===1?" tarea":" tareas"):n+(n===1?" tarefa":" tarefas")}},lang:lg,setLang:function(c){try{localStorage.setItem("prioriza:lang",c)}catch(e){}if(window.__pzSetLang)window.__pzSetLang(c);setTimeout(function(){try{DuriupKit.relang()}catch(e){}},0)},houseUrl:"https://sortemax.duriup.com.br/house-ads.json",email:"contato@duriup.com.br",storePrefix:"pz_dk_",houseFallback:[{id:"duriup-apps",kind:"site",live:true,name:"Apps Duriup",line:{pt:"Todos os apps grátis da Duriup"},url:"https://duriup.com.br/apps/?utm_source=house",icon:"https://sortemax.duriup.com.br/icons/duriup-yt.png"}],tabs:"nav[aria-label=Prioriza]",dockHide:function(){return !!document.querySelector("[data-pz-join]")},updates:{notes:"/novidades.json",busy:function(){return !document.querySelector("[data-pz-tab]")||!!document.querySelector("[data-pz-join],[aria-modal=true]:not(.dk-ov):not(.dk-ovn)")},state:function(){return window.__pzUpState?window.__pzUpState():Promise.resolve(null)},apply:function(){return window.__pzApplyUpdate?window.__pzApplyUpdate():Promise.resolve({ok:false})}},stats:true,installMount:im,icon:"/icons/icon-192.png",appStart:"src=pwa",nav:{home:"board",hist:true,lateGuard:true,tab:tab,showTab:function(id){if(window.__pzShowTab)window.__pzShowTab(id)}}});window.__pzKitReady=true}catch(e){}})})()9:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$16"}}]
+17:Tc7c,(function(){var sw=navigator.serviceWorker;if(!sw)return;var no={ok:false};
 function at(){try{return +localStorage.getItem("prioriza:upAt")||0}catch(e){return 0}}
 function ask(w,m){return new Promise(function(res){if(!w)return res(null);var c=new MessageChannel(),t=setTimeout(function(){res(null)},4000);c.port1.onmessage=function(e){clearTimeout(t);res(e.data)};try{w.postMessage(m,[c.port2])}catch(e){clearTimeout(t);res(null)}})}
 function poke(){setTimeout(function(){sw.dispatchEvent(new Event("controllerchange"))},1500)}
@@ -28,15 +337,15 @@ function activated(w){return new Promise(function(res){var end=false,t;function 
 window.__pzApplyUpdate=function(){function fail(){window.__pzApplying=false;return no}return sw.getRegistration().then(function(q){if(!q)return no;var w=q.waiting||q.installing;window.__pzApplying=true;try{localStorage.setItem("prioriza:upAt",Date.now())}catch(e){}return ask(w||q.active,"pz-ver").then(function(want){try{localStorage.setItem("prioriza:upV",want?want.app:"")}catch(e){}return(w?activated(w):Promise.resolve(q.active)).then(function(a){return ask(a,"pz-pin")}).then(function(x){if(!x||!x.ok||want&&x.v!==want.app)return fail();return{ok:true,v:x.v,reload:function(){location.reload()}}})})}).catch(fail)};
 window.addEventListener("load",function(){sw.register("/sw.js").then(function(r){function ww(w){if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&sw.controller)poke()})}
 var recent=Date.now()-at()<60000;try{if(!recent)sessionStorage.removeItem("pz-again");else if(!sessionStorage.getItem("pz-again")){var upv=localStorage.getItem("prioriza:upV");ask(r.waiting||r.active,"pz-ver").then(function(c){if(!c||c.app!==upv||!r.waiting&&c.moved)return;sessionStorage.setItem("pz-again","1");window.__pzApplyUpdate().then(function(x){if(x.ok)setTimeout(x.reload,1000);else poke()})})}}catch(e){}
-ww(r.installing);r.addEventListener("updatefound",function(){ww(r.installing)});function chk(){r.update().catch(function(){})}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,18e5)}).catch(function(){})})})()3:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$f"}}]
-4:["$","link",null,{"rel":"stylesheet","href":"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"}]
-5:["$","body",null,{"children":["$","$L10",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L11",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]
-7:["$","$1","c",{"children":[null,["$","$L10",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L11",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-a:["$","$1","c",{"children":[["$","$L15",null,{"tab":"today"}],[["$","script","script-0",{"src":"/_next/static/chunks/2c-mpfr1nyji8.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2kc6gum-ez-l4.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/2e4ah2vwccji7.js","async":true,"nonce":"$undefined"}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}]
-b:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":"$L1b"}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":"$L1e"}]}],null]}],null]}]
-e:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jm83zy9g_kyq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-8:C
-1b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
-1f:I[27201,["$c"],"IconMark"]
-18:null
-1e:[["$","title","0",{"children":"Hoje · Prioriza"}],["$","meta","1",{"name":"description","content":"Organize o que precisa fazer e foque no mais importante. Grátis, sem cadastro."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex"}],["$","link","4",{"rel":"icon","href":"/favicon.ico?favicon.0r3f9k78kt9h4.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","5",{"rel":"icon","href":"/logo/prioriza-symbol.svg"}],["$","link","6",{"rel":"apple-touch-icon","href":"/icons/apple-touch-icon.png"}],["$","$L1f","7",{}]]
+ww(r.installing);r.addEventListener("updatefound",function(){ww(r.installing)});function chk(){r.update().catch(function(){})}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,18e5)}).catch(function(){})})})()a:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$17"}}]
+b:["$","link",null,{"rel":"stylesheet","href":"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"}]
+c:["$","body",null,{"children":["$","$L18",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L19",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]
+e:["$","$1","c",{"children":[null,["$","$L18",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L19",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+11:["$","$1","c",{"children":[["$","$L1d",null,{"tab":"today"}],[["$","script","script-0",{"src":"/_next/static/chunks/2c-mpfr1nyji8.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0z2ltuaw5uefv.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/0cwumk125_unf.js","async":true,"nonce":"$undefined"}]],["$","$L1e",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]]}]
+12:["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":"$L26"}]}],null]}],null]}]
+15:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1jm83zy9g_kyq.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+f:C
+23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}]]
+27:I[27201,["$13"],"IconMark"]
+20:null
+26:[["$","title","0",{"children":"Hoje · Prioriza"}],["$","meta","1",{"name":"description","content":"Organize o que precisa fazer e foque no mais importante. Grátis, sem cadastro."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex"}],["$","link","4",{"rel":"icon","href":"/favicon.ico?favicon.0r3f9k78kt9h4.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","5",{"rel":"icon","href":"/logo/prioriza-symbol.svg"}],["$","link","6",{"rel":"apple-touch-icon","href":"/icons/apple-touch-icon.png"}],["$","$L27","7",{}]]

@@ -1,5 +1,27 @@
 [
  {
+  "v": "0.2.20",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Se algo fosse apagado por engano, não havia como voltar",
+     "es": "Si algo se borraba por error, no había forma de recuperarlo",
+     "en": "If something was deleted by mistake, there was no way back",
+     "ko": "잘못 지워지면 되살릴 길이 없었어요",
+     "zh": "误删的内容无法找回"
+    },
+    "f": {
+     "pt": "Agora o app guarda cópias no aparelho: Mais → Voltar para dados anteriores",
+     "es": "Ahora la app guarda copias en el dispositivo: Mais → Volver a datos anteriores",
+     "en": "The app now keeps copies on your phone: More → Go back to earlier data",
+     "ko": "이제 폰 안에 사본이 남아요: 더 보기 → 이전 자료로 되돌리기",
+     "zh": "现在手机内会保存副本：更多 → 恢复到以前的数据"
+    }
+   }
+  ]
+ },
+ {
   "v": "0.2.19",
   "urgent": false,
   "items": [
